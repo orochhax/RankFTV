@@ -1,5 +1,13 @@
 # Estado atual resumido
 
+## Central de Evolução - Atualização Completa do Rocha Tech e Concorrentes (28/11/2026)
+
+- Coleta oficial via YouTube Data API v3 nos **24 canais concorrentes** concluída: **4.018 vídeos** monitorados na janela de 365 dias (246 vídeos novos catalogados, 3.512 visualizações atualizadas, zero falhas e zero fallbacks manuais).
+- Resumo oficial de coleta salvo em `Rocha Tech - YT/Concorrentes/ultima-coleta-2026-11-28.json`.
+- Radar de notícias ampliado com 3 novidades verificadas de fontes primárias: **Google lança Gemini 4 Neon e libera MCP Apps interativos no Google Antigravity** (`https://blog.google`), **OpenAI unifica Chat e Work no ChatGPT e detalha arquitetura do Codex Sandbox** (`https://openai.com/pt-BR/news`), e **Anthropic conclui IPO histórico na Nasdaq (ANT) e revela migração da API do Claude para Rust** (`https://www.anthropic.com/news`).
+- Sincronização em produção no Supabase (Run ID: `ef336bd5-0857-45c4-b41a-2a68dc4b83d5`): 57 conteúdos (3 novos e 54 atualizados), 20 tendências e 18 ideias ativas (nota de corte $\ge 80$) reavaliadas pela Fórmula de 5 Pilares com 72 abordagens e regra de ouro editorial.
+- Snapshot seguro (`lib/evolution/intelligence-snapshot.json`) atualizado com 4.018 vídeos, 24 canais e Top 15 oportunidades lideradas por Sanji Nai-Chien (#1, 2,013M views, 90 pts), Money Talk With Leon (#2, 1,119M views, 90 pts) e Sanji Nai-Chien (#3, 1,734M views, 87 pts).
+
 ## Central de Evolução - Transição para Engenharia de IA Aplicada, Silex Solutions e Purga Rigorosa de Shorts (13/11/2026)
 
 - **Reposicionamento Estratégico Canônico**:

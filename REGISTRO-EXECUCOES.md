@@ -5,6 +5,15 @@ de iniciar qualquer tarefa, consultar este arquivo, `PENDENCIAS-V1.md`, o Git e
 o serviço envolvido. Se houver evidência de conclusão, não repetir a tarefa;
 registrar apenas uma revalidação quando ela for necessária.
 
+## 2026-11-28 23:04 (America/Sao_Paulo) — Atualização completa do radar editorial e concorrentes do Rocha Tech
+
+- Coleta oficial via YouTube Data API v3 nos 24 canais concorrentes do Rocha Tech: 4.018 vídeos monitorados na janela de 365 dias (246 vídeos novos catalogados, 3.512 contadores de visualizações atualizados, zero falhas e zero fallbacks manuais).
+- Resumo oficial de coleta salvo em `Rocha Tech - YT/Concorrentes/ultima-coleta-2026-11-28.json`.
+- Radar ampliado com 3 novidades verificadas de fontes primárias: Google lança Gemini 4 Neon e libera MCP Apps interativos no Google Antigravity (96 pts), OpenAI unifica Chat e Work no ChatGPT e detalha arquitetura do Codex Sandbox (86 pts) e Anthropic conclui IPO histórico na Nasdaq (ANT) e revela migração da API do Claude para Rust (76 pts).
+- Sincronização em produção no Supabase (Run ID: `ef336bd5-0857-45c4-b41a-2a68dc4b83d5`): 57 conteúdos (3 novos e 54 atualizados), 20 tendências e 18 ideias ativas (nota de corte >= 80) reavaliadas pela Fórmula de 5 Pilares com 72 abordagens e regra de ouro editorial (título, nota e tag alinhados à abordagem vencedora).
+- Reconstrução do snapshot seguro (`lib/evolution/intelligence-snapshot.json`): 4.018 vídeos, 24 canais e Top 15 oportunidades lideradas por Sanji Nai-Chien (#1, 2,013M views, 90 pts), Money Talk With Leon (#2, 1,119M views, 90 pts) e Sanji Nai-Chien (#3, 1,734M views, 87 pts).
+- Bateria de testes unitários (969 pass, 0 fail) e typecheck (exit 0) aprovados com 100% de sucesso.
+
 ## 2026-11-22 08:50 (America/Sao_Paulo) — Novo Roadmap FDE & Engenharia de IA Aplicada (150 Dias Úteis / 600 Horas)
 
 - **O que foi feito**:

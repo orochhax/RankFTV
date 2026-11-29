@@ -1,122 +1,8 @@
 {
-  "observedAt": "2026-11-12T21:00:32.290Z",
+  "observedAt": "2026-11-29T01:58:14.314Z",
   "channels": [],
   "videos": [],
   "topVideos": [
-    {
-      "id": "-pp851qDmOY",
-      "channel": "Money Talk With Leon",
-      "title": "A maneira mais simples de ganhar dinheiro online com o Claude em 2027",
-      "originalTitle": "The SIMPLEST Way To Make Money Online With Claude AI In 2027",
-      "url": "https://www.youtube.com/watch?v=-pp851qDmOY",
-      "thumbnail": "https://i.ytimg.com/vi/-pp851qDmOY/maxresdefault.jpg",
-      "thumbnailUrl": "/api/admin/youtube/research?asset=thumbnail&channel=Money%20Talk%20With%20Leon&video=-pp851qDmOY",
-      "views": 1047866,
-      "likes": 20849,
-      "comments": 4432,
-      "durationSeconds": 894,
-      "isLive": false,
-      "publishedAt": "2026-09-10T19:43:29Z",
-      "publishedText": "10 de set. de 2026",
-      "observedAt": "2026-11-12T21:00:32.290Z",
-      "previousObservations": [
-        {
-          "observedAt": "2026-10-22T15:40:08.726Z",
-          "views": 918000,
-          "title": "A Maneira MAIS SIMPLES de Ganhar Dinheiro Online com Claude AI em 2027",
-          "publishedAt": null
-        },
-        {
-          "observedAt": "2026-10-29T16:19:18.772Z",
-          "views": 962927,
-          "title": "The SIMPLEST Way To Make Money Online With Claude AI In 2027",
-          "publishedAt": "2026-09-10T12:43:29-07:00"
-        },
-        {
-          "observedAt": "2026-10-30T13:02:11.826Z",
-          "views": 967471,
-          "title": "The SIMPLEST Way To Make Money Online With Claude AI In 2027",
-          "publishedAt": "2026-09-10T12:43:29-07:00"
-        },
-        {
-          "observedAt": "2026-11-01T01:57:14.093Z",
-          "views": 976506,
-          "title": "The SIMPLEST Way To Make Money Online With Claude AI In 2027",
-          "publishedAt": "2026-09-10T12:43:29-07:00"
-        },
-        {
-          "observedAt": "2026-11-03T00:58:19.429Z",
-          "views": 992876,
-          "title": "The SIMPLEST Way To Make Money Online With Claude AI In 2027",
-          "publishedAt": "2026-09-10T12:43:29-07:00"
-        },
-        {
-          "observedAt": "2026-11-03T16:14:03.667Z",
-          "views": 993501,
-          "title": "The SIMPLEST Way To Make Money Online With Claude AI In 2027",
-          "publishedAt": "2026-09-10T12:43:29-07:00"
-        },
-        {
-          "observedAt": "2026-11-04T12:39:09.169Z",
-          "views": 999199,
-          "title": "The SIMPLEST Way To Make Money Online With Claude AI In 2027",
-          "publishedAt": "2026-09-10T19:43:29Z"
-        },
-        {
-          "observedAt": "2026-11-05T19:04:00.280Z",
-          "views": 1006530,
-          "title": "The SIMPLEST Way To Make Money Online With Claude AI In 2027",
-          "publishedAt": "2026-09-10T19:43:29Z"
-        },
-        {
-          "observedAt": "2026-11-06T19:03:14.019Z",
-          "views": 1011919,
-          "title": "The SIMPLEST Way To Make Money Online With Claude AI In 2027",
-          "publishedAt": "2026-09-10T19:43:29Z"
-        },
-        {
-          "observedAt": "2026-11-07T21:13:51.035Z",
-          "views": 1017939,
-          "title": "The SIMPLEST Way To Make Money Online With Claude AI In 2027",
-          "publishedAt": "2026-09-10T19:43:29Z"
-        },
-        {
-          "observedAt": "2026-11-09T15:19:15.280Z",
-          "views": 1028057,
-          "title": "The SIMPLEST Way To Make Money Online With Claude AI In 2027",
-          "publishedAt": "2026-09-10T19:43:29Z"
-        },
-        {
-          "observedAt": "2026-11-10T13:23:53.782Z",
-          "views": 1033806,
-          "title": "The SIMPLEST Way To Make Money Online With Claude AI In 2027",
-          "publishedAt": "2026-09-10T19:43:29Z"
-        },
-        {
-          "observedAt": "2026-11-11T13:15:23.338Z",
-          "views": 1040124,
-          "title": "The SIMPLEST Way To Make Money Online With Claude AI In 2027",
-          "publishedAt": "2026-09-10T19:43:29Z"
-        }
-      ],
-      "opportunityScore": 90,
-      "breakdown": {
-        "outlierExplosion": 32,
-        "audienceScale": 24,
-        "activeTraction": 15,
-        "relativeEngagement": 9,
-        "replicabilityAndValidity": 10
-      },
-      "channelMedianViews": 27450.5,
-      "relativePerformanceMultiple": 38.17292945483689,
-      "recentViewsPerDay": 6119,
-      "engagementMultiple": 3.52,
-      "formatLabel": "Tutorial aplicável",
-      "topicLabel": "Negócios e monetização",
-      "editorialPillar": "ai_applied",
-      "editorialPillarLabel": "IA aplicada a resultados",
-      "rationale": "38,2× a mediana do canal · 6.119 views/dia de tração ativa; 3,52× mais comentários que o normal; alta replicabilidade na sua stack (≤ R$ 200). Sinal: Negócios e monetização."
-    },
     {
       "id": "iJiBJAJRRkk",
       "channel": "Sanji Nai-Chien",
@@ -125,14 +11,14 @@
       "url": "https://www.youtube.com/watch?v=iJiBJAJRRkk",
       "thumbnail": "https://i.ytimg.com/vi/iJiBJAJRRkk/fhddefault.jpg",
       "thumbnailUrl": "/api/admin/youtube/research?asset=thumbnail&channel=Sanji%20Nai-Chien&video=iJiBJAJRRkk",
-      "views": 1377081,
-      "likes": 30376,
-      "comments": 972,
+      "views": 2013366,
+      "likes": 45409,
+      "comments": 1246,
       "durationSeconds": 808,
       "isLive": false,
       "publishedAt": "2026-07-25T13:00:03Z",
       "publishedText": "25 de jul. de 2026",
-      "observedAt": "2026-11-12T21:00:32.290Z",
+      "observedAt": "2026-11-29T01:58:14.314Z",
       "previousObservations": [
         {
           "observedAt": "2026-10-22T15:40:08.726Z",
@@ -211,25 +97,151 @@
           "views": 1308185,
           "title": "The $30K/Month Al Faceless Shorts Method Nobody's Talking About (Full Workflow)",
           "publishedAt": "2026-07-25T13:00:03Z"
+        },
+        {
+          "observedAt": "2026-11-12T21:00:32.290Z",
+          "views": 1377081,
+          "title": "The $30K/Month Al Faceless Shorts Method Nobody's Talking About (Full Workflow)",
+          "publishedAt": "2026-07-25T13:00:03Z"
         }
       ],
-      "opportunityScore": 89,
+      "opportunityScore": 90,
       "breakdown": {
         "outlierExplosion": 32,
-        "audienceScale": 25,
+        "audienceScale": 26,
         "activeTraction": 18,
         "relativeEngagement": 5,
         "replicabilityAndValidity": 9
       },
-      "channelMedianViews": 69595.5,
-      "relativePerformanceMultiple": 19.786925878828374,
-      "recentViewsPerDay": 35626,
-      "engagementMultiple": 0.97,
+      "channelMedianViews": 92812.5,
+      "relativePerformanceMultiple": 21.692832323232324,
+      "recentViewsPerDay": 37200,
+      "engagementMultiple": 0.91,
       "formatLabel": "Tutorial aplicável",
       "topicLabel": "Negócios e monetização",
       "editorialPillar": "ai_applied",
       "editorialPillarLabel": "IA aplicada a resultados",
-      "rationale": "19,8× a mediana do canal · 35.626 views/dia de tração ativa; alta replicabilidade na sua stack (≤ R$ 200). Sinal: Negócios e monetização."
+      "rationale": "21,7× a mediana do canal · 37.200 views/dia de tração ativa; alta replicabilidade na sua stack (≤ R$ 200). Sinal: Negócios e monetização."
+    },
+    {
+      "id": "-pp851qDmOY",
+      "channel": "Money Talk With Leon",
+      "title": "A maneira mais simples de ganhar dinheiro online com o Claude em 2027",
+      "originalTitle": "The SIMPLEST Way To Make Money Online With Claude AI In 2027",
+      "url": "https://www.youtube.com/watch?v=-pp851qDmOY",
+      "thumbnail": "https://i.ytimg.com/vi/-pp851qDmOY/maxresdefault.jpg",
+      "thumbnailUrl": "/api/admin/youtube/research?asset=thumbnail&channel=Money%20Talk%20With%20Leon&video=-pp851qDmOY",
+      "views": 1119023,
+      "likes": 21713,
+      "comments": 4521,
+      "durationSeconds": 894,
+      "isLive": false,
+      "publishedAt": "2026-09-10T19:43:29Z",
+      "publishedText": "10 de set. de 2026",
+      "observedAt": "2026-11-29T01:58:14.314Z",
+      "previousObservations": [
+        {
+          "observedAt": "2026-10-22T15:40:08.726Z",
+          "views": 918000,
+          "title": "A Maneira MAIS SIMPLES de Ganhar Dinheiro Online com Claude AI em 2027",
+          "publishedAt": null
+        },
+        {
+          "observedAt": "2026-10-29T16:19:18.772Z",
+          "views": 962927,
+          "title": "The SIMPLEST Way To Make Money Online With Claude AI In 2027",
+          "publishedAt": "2026-09-10T12:43:29-07:00"
+        },
+        {
+          "observedAt": "2026-10-30T13:02:11.826Z",
+          "views": 967471,
+          "title": "The SIMPLEST Way To Make Money Online With Claude AI In 2027",
+          "publishedAt": "2026-09-10T12:43:29-07:00"
+        },
+        {
+          "observedAt": "2026-11-01T01:57:14.093Z",
+          "views": 976506,
+          "title": "The SIMPLEST Way To Make Money Online With Claude AI In 2027",
+          "publishedAt": "2026-09-10T12:43:29-07:00"
+        },
+        {
+          "observedAt": "2026-11-03T00:58:19.429Z",
+          "views": 992876,
+          "title": "The SIMPLEST Way To Make Money Online With Claude AI In 2027",
+          "publishedAt": "2026-09-10T12:43:29-07:00"
+        },
+        {
+          "observedAt": "2026-11-03T16:14:03.667Z",
+          "views": 993501,
+          "title": "The SIMPLEST Way To Make Money Online With Claude AI In 2027",
+          "publishedAt": "2026-09-10T12:43:29-07:00"
+        },
+        {
+          "observedAt": "2026-11-04T12:39:09.169Z",
+          "views": 999199,
+          "title": "The SIMPLEST Way To Make Money Online With Claude AI In 2027",
+          "publishedAt": "2026-09-10T19:43:29Z"
+        },
+        {
+          "observedAt": "2026-11-05T19:04:00.280Z",
+          "views": 1006530,
+          "title": "The SIMPLEST Way To Make Money Online With Claude AI In 2027",
+          "publishedAt": "2026-09-10T19:43:29Z"
+        },
+        {
+          "observedAt": "2026-11-06T19:03:14.019Z",
+          "views": 1011919,
+          "title": "The SIMPLEST Way To Make Money Online With Claude AI In 2027",
+          "publishedAt": "2026-09-10T19:43:29Z"
+        },
+        {
+          "observedAt": "2026-11-07T21:13:51.035Z",
+          "views": 1017939,
+          "title": "The SIMPLEST Way To Make Money Online With Claude AI In 2027",
+          "publishedAt": "2026-09-10T19:43:29Z"
+        },
+        {
+          "observedAt": "2026-11-09T15:19:15.280Z",
+          "views": 1028057,
+          "title": "The SIMPLEST Way To Make Money Online With Claude AI In 2027",
+          "publishedAt": "2026-09-10T19:43:29Z"
+        },
+        {
+          "observedAt": "2026-11-10T13:23:53.782Z",
+          "views": 1033806,
+          "title": "The SIMPLEST Way To Make Money Online With Claude AI In 2027",
+          "publishedAt": "2026-09-10T19:43:29Z"
+        },
+        {
+          "observedAt": "2026-11-11T13:15:23.338Z",
+          "views": 1040124,
+          "title": "The SIMPLEST Way To Make Money Online With Claude AI In 2027",
+          "publishedAt": "2026-09-10T19:43:29Z"
+        },
+        {
+          "observedAt": "2026-11-12T21:00:32.290Z",
+          "views": 1047866,
+          "title": "The SIMPLEST Way To Make Money Online With Claude AI In 2027",
+          "publishedAt": "2026-09-10T19:43:29Z"
+        }
+      ],
+      "opportunityScore": 90,
+      "breakdown": {
+        "outlierExplosion": 32,
+        "audienceScale": 24,
+        "activeTraction": 15,
+        "relativeEngagement": 9,
+        "replicabilityAndValidity": 10
+      },
+      "channelMedianViews": 28989,
+      "relativePerformanceMultiple": 38.60164200213874,
+      "recentViewsPerDay": 5371,
+      "engagementMultiple": 3.37,
+      "formatLabel": "Tutorial aplicável",
+      "topicLabel": "Negócios e monetização",
+      "editorialPillar": "ai_applied",
+      "editorialPillarLabel": "IA aplicada a resultados",
+      "rationale": "38,6× a mediana do canal · 5.371 views/dia de tração ativa; 3,37× mais comentários que o normal; alta replicabilidade na sua stack (≤ R$ 200). Sinal: Negócios e monetização."
     },
     {
       "id": "8Rf0xna31xg",
@@ -239,14 +251,14 @@
       "url": "https://www.youtube.com/watch?v=8Rf0xna31xg",
       "thumbnail": "https://i.ytimg.com/vi/8Rf0xna31xg/uhddefault.jpg",
       "thumbnailUrl": "/api/admin/youtube/research?asset=thumbnail&channel=Sanji%20Nai-Chien&video=8Rf0xna31xg",
-      "views": 1678683,
-      "likes": 38263,
-      "comments": 1259,
+      "views": 1734825,
+      "likes": 38902,
+      "comments": 1254,
       "durationSeconds": 1430,
       "isLive": false,
       "publishedAt": "2026-08-24T11:34:17Z",
       "publishedText": "24 de ago. de 2026",
-      "observedAt": "2026-11-12T21:00:32.290Z",
+      "observedAt": "2026-11-29T01:58:14.314Z",
       "previousObservations": [
         {
           "observedAt": "2026-10-22T15:40:08.726Z",
@@ -325,25 +337,31 @@
           "views": 1672828,
           "title": "How a Faceless Channel Made $39K With Claude + ChatGPT",
           "publishedAt": "2026-08-24T11:34:17Z"
+        },
+        {
+          "observedAt": "2026-11-12T21:00:32.290Z",
+          "views": 1678683,
+          "title": "How a Faceless Channel Made $39K With Claude + ChatGPT",
+          "publishedAt": "2026-08-24T11:34:17Z"
         }
       ],
-      "opportunityScore": 88,
+      "opportunityScore": 87,
       "breakdown": {
         "outlierExplosion": 32,
         "audienceScale": 26,
-        "activeTraction": 16,
+        "activeTraction": 15,
         "relativeEngagement": 6,
         "replicabilityAndValidity": 8
       },
-      "channelMedianViews": 69595.5,
-      "relativePerformanceMultiple": 24.120568140181476,
-      "recentViewsPerDay": 8420,
-      "engagementMultiple": 1.03,
+      "channelMedianViews": 92812.5,
+      "relativePerformanceMultiple": 18.691717171717173,
+      "recentViewsPerDay": 6274,
+      "engagementMultiple": 1.06,
       "formatLabel": "Tese explicativa",
       "topicLabel": "Negócios e monetização",
       "editorialPillar": "ai_applied",
       "editorialPillarLabel": "IA aplicada a resultados",
-      "rationale": "24,1× a mediana do canal · 8.420 views/dia de tração ativa; formato adaptável. Sinal: Negócios e monetização."
+      "rationale": "18,7× a mediana do canal · 6.274 views/dia de tração ativa; formato adaptável. Sinal: Negócios e monetização."
     },
     {
       "id": "wtDDjBOfTZo",
@@ -353,14 +371,14 @@
       "url": "https://www.youtube.com/watch?v=wtDDjBOfTZo",
       "thumbnail": "https://i.ytimg.com/vi/wtDDjBOfTZo/maxresdefault.jpg",
       "thumbnailUrl": "/api/admin/youtube/research?asset=thumbnail&channel=Iman%20Gadzhi&video=wtDDjBOfTZo",
-      "views": 1906022,
-      "likes": 47886,
-      "comments": 5442,
+      "views": 2031268,
+      "likes": 49363,
+      "comments": 5400,
       "durationSeconds": 1587,
       "isLive": false,
       "publishedAt": "2026-07-22T16:14:52Z",
       "publishedText": "22 de jul. de 2026",
-      "observedAt": "2026-11-12T21:00:32.290Z",
+      "observedAt": "2026-11-29T01:58:14.314Z",
       "previousObservations": [
         {
           "observedAt": "2026-10-22T15:40:08.726Z",
@@ -439,120 +457,12 @@
           "views": 1892559,
           "title": "⁠Give Me 26 minutes, I'll Give You 10,000 hours of Claude Knowledge",
           "publishedAt": "2026-07-22T16:14:52Z"
-        }
-      ],
-      "opportunityScore": 87,
-      "breakdown": {
-        "outlierExplosion": 27,
-        "audienceScale": 26,
-        "activeTraction": 16,
-        "relativeEngagement": 8,
-        "replicabilityAndValidity": 10
-      },
-      "channelMedianViews": 301712,
-      "relativePerformanceMultiple": 6.317355623906241,
-      "recentViewsPerDay": 9708,
-      "engagementMultiple": 2.57,
-      "formatLabel": "Tutorial aplicável",
-      "topicLabel": "Ferramentas de IA",
-      "editorialPillar": "ai_applied",
-      "editorialPillarLabel": "IA aplicada a resultados",
-      "rationale": "6,3× a mediana do canal · 9.708 views/dia de tração ativa; 2,57× mais comentários que o normal; alta replicabilidade na sua stack (≤ R$ 200). Sinal: Ferramentas de IA."
-    },
-    {
-      "id": "DZoeGR_tatA",
-      "channel": "Iman Gadzhi",
-      "title": "5 formas comprovadas de ganhar dinheiro com IA (sem experiência)",
-      "originalTitle": "5 Proven Ways To Make Money With AI (No Experience)",
-      "url": "https://www.youtube.com/watch?v=DZoeGR_tatA",
-      "thumbnail": "https://i.ytimg.com/vi/DZoeGR_tatA/fhddefault.jpg",
-      "thumbnailUrl": "/api/admin/youtube/research?asset=thumbnail&channel=Iman%20Gadzhi&video=DZoeGR_tatA",
-      "views": 1677761,
-      "likes": 53728,
-      "comments": 4340,
-      "durationSeconds": 2191,
-      "isLive": false,
-      "publishedAt": "2026-07-09T17:15:59Z",
-      "publishedText": "9 de jul. de 2026",
-      "observedAt": "2026-11-12T21:00:32.290Z",
-      "previousObservations": [
-        {
-          "observedAt": "2026-10-22T15:40:08.726Z",
-          "views": 1500000,
-          "title": "5 Maneiras Comprovadas de Ganhar Dinheiro com IA (Sem Experiência)",
-          "publishedAt": null
         },
         {
-          "observedAt": "2026-10-29T16:19:18.772Z",
-          "views": 1624251,
-          "title": "5 Proven Ways To Make Money With AI (No Experience)",
-          "publishedAt": "2026-07-09T10:15:59-07:00"
-        },
-        {
-          "observedAt": "2026-10-30T13:02:11.826Z",
-          "views": 1627452,
-          "title": "5 Proven Ways To Make Money With AI (No Experience)",
-          "publishedAt": "2026-07-09T10:15:59-07:00"
-        },
-        {
-          "observedAt": "2026-11-01T01:57:14.093Z",
-          "views": 1632715,
-          "title": "5 Proven Ways To Make Money With AI (No Experience)",
-          "publishedAt": "2026-07-09T10:15:59-07:00"
-        },
-        {
-          "observedAt": "2026-11-03T00:58:19.429Z",
-          "views": 1641433,
-          "title": "5 Proven Ways To Make Money With AI (No Experience)",
-          "publishedAt": "2026-07-09T10:15:59-07:00"
-        },
-        {
-          "observedAt": "2026-11-03T16:14:03.667Z",
-          "views": 1643766,
-          "title": "5 Proven Ways To Make Money With AI (No Experience)",
-          "publishedAt": "2026-07-09T10:15:59-07:00"
-        },
-        {
-          "observedAt": "2026-11-04T12:39:09.169Z",
-          "views": 1647871,
-          "title": "5 Proven Ways To Make Money With AI (No Experience)",
-          "publishedAt": "2026-07-09T17:15:59Z"
-        },
-        {
-          "observedAt": "2026-11-05T19:04:00.280Z",
-          "views": 1653925,
-          "title": "5 Proven Ways To Make Money With AI (No Experience)",
-          "publishedAt": "2026-07-09T17:15:59Z"
-        },
-        {
-          "observedAt": "2026-11-06T19:03:14.019Z",
-          "views": 1657683,
-          "title": "5 Proven Ways To Make Money With AI (No Experience)",
-          "publishedAt": "2026-07-09T17:15:59Z"
-        },
-        {
-          "observedAt": "2026-11-07T21:13:51.035Z",
-          "views": 1663537,
-          "title": "5 Proven Ways To Make Money With AI (No Experience)",
-          "publishedAt": "2026-07-09T17:15:59Z"
-        },
-        {
-          "observedAt": "2026-11-09T15:19:15.280Z",
-          "views": 1670732,
-          "title": "5 Proven Ways To Make Money With AI (No Experience)",
-          "publishedAt": "2026-07-09T17:15:59Z"
-        },
-        {
-          "observedAt": "2026-11-10T13:23:53.782Z",
-          "views": 1673279,
-          "title": "5 Proven Ways To Make Money With AI (No Experience)",
-          "publishedAt": "2026-07-09T17:15:59Z"
-        },
-        {
-          "observedAt": "2026-11-11T13:15:23.338Z",
-          "views": 1675149,
-          "title": "5 Proven Ways To Make Money With AI (No Experience)",
-          "publishedAt": "2026-07-09T17:15:59Z"
+          "observedAt": "2026-11-12T21:00:32.290Z",
+          "views": 1906022,
+          "title": "⁠Give Me 26 minutes, I'll Give You 10,000 hours of Claude Knowledge",
+          "publishedAt": "2026-07-22T16:14:52Z"
         }
       ],
       "opportunityScore": 85,
@@ -563,237 +473,15 @@
         "relativeEngagement": 8,
         "replicabilityAndValidity": 10
       },
-      "channelMedianViews": 301712,
-      "relativePerformanceMultiple": 5.5608030174471015,
-      "recentViewsPerDay": 8376,
-      "engagementMultiple": 2.33,
+      "channelMedianViews": 364528.5,
+      "relativePerformanceMultiple": 5.572316019186428,
+      "recentViewsPerDay": 8851,
+      "engagementMultiple": 2.65,
       "formatLabel": "Tutorial aplicável",
-      "topicLabel": "Negócios e monetização",
-      "editorialPillar": "ai_applied",
-      "editorialPillarLabel": "IA aplicada a resultados",
-      "rationale": "5,6× a mediana do canal · 8.376 views/dia de tração ativa; 2,33× mais comentários que o normal; alta replicabilidade na sua stack (≤ R$ 200). Sinal: Negócios e monetização."
-    },
-    {
-      "id": "vOBKA8n15vg",
-      "channel": "Iman Gadzhi",
-      "title": "Como ganhar US$ 10.000/mês com Higgsfield (sem experiência)",
-      "originalTitle": "How To Make $10,000/Month With Higgsfield (No Experience)",
-      "url": "https://www.youtube.com/watch?v=vOBKA8n15vg",
-      "thumbnail": "https://i.ytimg.com/vi/vOBKA8n15vg/maxresdefault.jpg",
-      "thumbnailUrl": "/api/admin/youtube/research?asset=thumbnail&channel=Iman%20Gadzhi&video=vOBKA8n15vg",
-      "views": 1334300,
-      "likes": 22832,
-      "comments": 3797,
-      "durationSeconds": 1316,
-      "isLive": false,
-      "publishedAt": "2026-10-28T16:54:25Z",
-      "publishedText": "28 de out. de 2026",
-      "observedAt": "2026-11-12T21:00:32.290Z",
-      "previousObservations": [
-        {
-          "observedAt": "2026-10-29T16:19:18.772Z",
-          "views": 200668,
-          "title": "How To Make $10,000/Month With Higgsfield (No Experience)",
-          "publishedAt": "2026-10-28T09:54:25-07:00"
-        },
-        {
-          "observedAt": "2026-10-30T13:02:11.826Z",
-          "views": 299681,
-          "title": "How To Make $10,000/Month With Higgsfield (No Experience)",
-          "publishedAt": "2026-10-28T09:54:25-07:00"
-        },
-        {
-          "observedAt": "2026-11-01T01:57:14.093Z",
-          "views": 528031,
-          "title": "How To Make $10,000/Month With Higgsfield (No Experience)",
-          "publishedAt": "2026-10-28T09:54:25-07:00"
-        },
-        {
-          "observedAt": "2026-11-03T00:58:19.429Z",
-          "views": 862340,
-          "title": "How To Make $10,000/Month With Higgsfield (No Experience)",
-          "publishedAt": "2026-10-28T09:54:25-07:00"
-        },
-        {
-          "observedAt": "2026-11-03T16:14:03.667Z",
-          "views": 917718,
-          "title": "How To Make $10,000/Month With Higgsfield (No Experience)",
-          "publishedAt": "2026-10-28T09:54:25-07:00"
-        },
-        {
-          "observedAt": "2026-11-04T12:39:09.169Z",
-          "views": 988586,
-          "title": "How To Make $10,000/Month With Higgsfield (No Experience)",
-          "publishedAt": "2026-10-28T16:54:25Z"
-        },
-        {
-          "observedAt": "2026-11-05T19:04:00.280Z",
-          "views": 1058617,
-          "title": "How To Make $10,000/Month With Higgsfield (No Experience)",
-          "publishedAt": "2026-10-28T16:54:25Z"
-        },
-        {
-          "observedAt": "2026-11-06T19:03:14.019Z",
-          "views": 1103546,
-          "title": "How To Make $10,000/Month With Higgsfield (No Experience)",
-          "publishedAt": "2026-10-28T16:54:25Z"
-        },
-        {
-          "observedAt": "2026-11-07T21:13:51.035Z",
-          "views": 1183283,
-          "title": "How To Make $10,000/Month With Higgsfield (No Experience)",
-          "publishedAt": "2026-10-28T16:54:25Z"
-        },
-        {
-          "observedAt": "2026-11-09T15:19:15.280Z",
-          "views": 1276860,
-          "title": "How To Make $10,000/Month With Higgsfield (No Experience)",
-          "publishedAt": "2026-10-28T16:54:25Z"
-        },
-        {
-          "observedAt": "2026-11-10T13:23:53.782Z",
-          "views": 1302578,
-          "title": "How To Make $10,000/Month With Higgsfield (No Experience)",
-          "publishedAt": "2026-10-28T16:54:25Z"
-        },
-        {
-          "observedAt": "2026-11-11T13:15:23.338Z",
-          "views": 1318118,
-          "title": "How To Make $10,000/Month With Higgsfield (No Experience)",
-          "publishedAt": "2026-10-28T16:54:25Z"
-        }
-      ],
-      "opportunityScore": 84,
-      "breakdown": {
-        "outlierExplosion": 25,
-        "audienceScale": 25,
-        "activeTraction": 21,
-        "relativeEngagement": 8,
-        "replicabilityAndValidity": 5
-      },
-      "channelMedianViews": 301712,
-      "relativePerformanceMultiple": 4.422429336585883,
-      "recentViewsPerDay": 79860,
-      "engagementMultiple": 2.56,
-      "formatLabel": "Tutorial aplicável",
-      "topicLabel": "Negócios e monetização",
-      "editorialPillar": "ai_applied",
-      "editorialPillarLabel": "IA aplicada a resultados",
-      "rationale": "4,4× a mediana do canal · 79.860 views/dia de tração ativa; 2,56× mais comentários que o normal; exige ferramenta/créditos acima da stack básica. Sinal: Negócios e monetização."
-    },
-    {
-      "id": "J5EbL1UaqG8",
-      "channel": "Ben AI",
-      "title": "Claude 2.0 é insano (todas as atualizações explicadas)",
-      "originalTitle": "Claude 2.0 is Insane (All Updates Explained)",
-      "url": "https://www.youtube.com/watch?v=J5EbL1UaqG8",
-      "thumbnail": "https://i.ytimg.com/vi/J5EbL1UaqG8/maxresdefault.jpg",
-      "thumbnailUrl": "/api/admin/youtube/research?asset=thumbnail&channel=Ben%20AI&video=J5EbL1UaqG8",
-      "views": 762800,
-      "likes": 10582,
-      "comments": 284,
-      "durationSeconds": 820,
-      "isLive": false,
-      "publishedAt": "2026-10-25T09:45:01Z",
-      "publishedText": "25 de out. de 2026",
-      "observedAt": "2026-11-12T21:00:32.290Z",
-      "previousObservations": [
-        {
-          "observedAt": "2026-10-25T18:04:22.104Z",
-          "views": 107117,
-          "title": "Claude 2.0 is Insane (All Updates Explained)",
-          "publishedAt": "2026-10-25T02:45:01-07:00"
-        },
-        {
-          "observedAt": "2026-10-29T16:19:18.772Z",
-          "views": 689079,
-          "title": "Claude 2.0 is Insane (All Updates Explained)",
-          "publishedAt": "2026-10-25T02:45:01-07:00"
-        },
-        {
-          "observedAt": "2026-10-30T13:02:11.826Z",
-          "views": 707809,
-          "title": "Claude 2.0 is Insane (All Updates Explained)",
-          "publishedAt": "2026-10-25T02:45:01-07:00"
-        },
-        {
-          "observedAt": "2026-11-01T01:57:14.093Z",
-          "views": 727975,
-          "title": "Claude 2.0 is Insane (All Updates Explained)",
-          "publishedAt": "2026-10-25T02:45:01-07:00"
-        },
-        {
-          "observedAt": "2026-11-03T00:58:19.429Z",
-          "views": 741631,
-          "title": "Claude 2.0 is Insane (All Updates Explained)",
-          "publishedAt": "2026-10-25T02:45:01-07:00"
-        },
-        {
-          "observedAt": "2026-11-03T16:14:03.667Z",
-          "views": 744497,
-          "title": "Claude 2.0 is Insane (All Updates Explained)",
-          "publishedAt": "2026-10-25T02:45:01-07:00"
-        },
-        {
-          "observedAt": "2026-11-04T12:39:09.169Z",
-          "views": 747929,
-          "title": "Claude 2.0 is Insane (All Updates Explained)",
-          "publishedAt": "2026-10-25T09:45:01Z"
-        },
-        {
-          "observedAt": "2026-11-05T19:04:00.280Z",
-          "views": 751532,
-          "title": "Claude 2.0 is Insane (All Updates Explained)",
-          "publishedAt": "2026-10-25T09:45:01Z"
-        },
-        {
-          "observedAt": "2026-11-06T19:03:14.019Z",
-          "views": 753542,
-          "title": "Claude 2.0 is Insane (All Updates Explained)",
-          "publishedAt": "2026-10-25T09:45:01Z"
-        },
-        {
-          "observedAt": "2026-11-07T21:13:51.035Z",
-          "views": 755585,
-          "title": "Claude 2.0 is Insane (All Updates Explained)",
-          "publishedAt": "2026-10-25T09:45:01Z"
-        },
-        {
-          "observedAt": "2026-11-09T15:19:15.280Z",
-          "views": 758523,
-          "title": "Claude 2.0 is Insane (All Updates Explained)",
-          "publishedAt": "2026-10-25T09:45:01Z"
-        },
-        {
-          "observedAt": "2026-11-10T13:23:53.782Z",
-          "views": 759964,
-          "title": "Claude 2.0 is Insane (All Updates Explained)",
-          "publishedAt": "2026-10-25T09:45:01Z"
-        },
-        {
-          "observedAt": "2026-11-11T13:15:23.338Z",
-          "views": 761179,
-          "title": "Claude 2.0 is Insane (All Updates Explained)",
-          "publishedAt": "2026-10-25T09:45:01Z"
-        }
-      ],
-      "opportunityScore": 84,
-      "breakdown": {
-        "outlierExplosion": 31,
-        "audienceScale": 22,
-        "activeTraction": 19,
-        "relativeEngagement": 4,
-        "replicabilityAndValidity": 8
-      },
-      "channelMedianViews": 36204.5,
-      "relativePerformanceMultiple": 21.069204104462152,
-      "recentViewsPerDay": 36181,
-      "engagementMultiple": 0.56,
-      "formatLabel": "Notícia explicada",
       "topicLabel": "Ferramentas de IA",
-      "editorialPillar": "news",
-      "editorialPillarLabel": "Notícia relevante",
-      "rationale": "21,1× a mediana do canal · 36.181 views/dia de tração ativa; formato adaptável. Sinal: Ferramentas de IA."
+      "editorialPillar": "ai_applied",
+      "editorialPillarLabel": "IA aplicada a resultados",
+      "rationale": "5,6× a mediana do canal · 8.851 views/dia de tração ativa; 2,65× mais comentários que o normal; alta replicabilidade na sua stack (≤ R$ 200). Sinal: Ferramentas de IA."
     },
     {
       "id": "Fys4oHlXQmQ",
@@ -803,14 +491,14 @@
       "url": "https://www.youtube.com/watch?v=Fys4oHlXQmQ",
       "thumbnail": "https://i.ytimg.com/vi/Fys4oHlXQmQ/maxresdefault.jpg",
       "thumbnailUrl": "/api/admin/youtube/research?asset=thumbnail&channel=AI%20Master&video=Fys4oHlXQmQ",
-      "views": 1065825,
-      "likes": 9146,
-      "comments": 170,
+      "views": 1290482,
+      "likes": 10285,
+      "comments": 186,
       "durationSeconds": 6293,
       "isLive": false,
       "publishedAt": "2026-07-13T11:55:46Z",
       "publishedText": "13 de jul. de 2026",
-      "observedAt": "2026-11-12T21:00:32.290Z",
+      "observedAt": "2026-11-29T01:58:14.314Z",
       "previousObservations": [
         {
           "observedAt": "2026-10-22T15:40:08.726Z",
@@ -889,25 +577,31 @@
           "views": 1046366,
           "title": "FULL Claude Course for Beginners in 2026! (Become a PRO!)",
           "publishedAt": "2026-07-13T11:55:46Z"
+        },
+        {
+          "observedAt": "2026-11-12T21:00:32.290Z",
+          "views": 1065825,
+          "title": "FULL Claude Course for Beginners in 2026! (Become a PRO!)",
+          "publishedAt": "2026-07-13T11:55:46Z"
         }
       ],
-      "opportunityScore": 83,
+      "opportunityScore": 84,
       "breakdown": {
         "outlierExplosion": 32,
-        "audienceScale": 24,
+        "audienceScale": 25,
         "activeTraction": 15,
         "relativeEngagement": 2,
         "replicabilityAndValidity": 10
       },
-      "channelMedianViews": 19632,
-      "relativePerformanceMultiple": 54.29018948655257,
-      "recentViewsPerDay": 11018,
-      "engagementMultiple": 0.26,
+      "channelMedianViews": 20797,
+      "relativePerformanceMultiple": 62.051353560609705,
+      "recentViewsPerDay": 12249,
+      "engagementMultiple": 0.25,
       "formatLabel": "Tutorial aplicável",
       "topicLabel": "Ferramentas de IA",
       "editorialPillar": "ai_applied",
       "editorialPillarLabel": "IA aplicada a resultados",
-      "rationale": "54,3× a mediana do canal · 11.018 views/dia de tração ativa; alta replicabilidade na sua stack (≤ R$ 200). Sinal: Ferramentas de IA."
+      "rationale": "62,1× a mediana do canal · 12.249 views/dia de tração ativa; alta replicabilidade na sua stack (≤ R$ 200). Sinal: Ferramentas de IA."
     },
     {
       "id": "bcM9dP_uXJU",
@@ -917,14 +611,14 @@
       "url": "https://www.youtube.com/watch?v=bcM9dP_uXJU",
       "thumbnail": "https://i.ytimg.com/vi/bcM9dP_uXJU/maxresdefault.jpg",
       "thumbnailUrl": "/api/admin/youtube/research?asset=thumbnail&channel=AI%20Master&video=bcM9dP_uXJU",
-      "views": 990926,
-      "likes": 6278,
-      "comments": 183,
+      "views": 1152524,
+      "likes": 6951,
+      "comments": 191,
       "durationSeconds": 1328,
       "isLive": false,
       "publishedAt": "2026-06-30T14:26:45Z",
       "publishedText": "30 de jun. de 2026",
-      "observedAt": "2026-11-12T21:00:32.290Z",
+      "observedAt": "2026-11-29T01:58:14.314Z",
       "previousObservations": [
         {
           "observedAt": "2026-10-22T15:40:08.726Z",
@@ -1003,25 +697,468 @@
           "views": 977227,
           "title": "How to Build an AI Agent with Claude Code (Claude AI Agent Tutorial)",
           "publishedAt": "2026-06-30T14:26:45Z"
+        },
+        {
+          "observedAt": "2026-11-12T21:00:32.290Z",
+          "views": 990926,
+          "title": "How to Build an AI Agent with Claude Code (Claude AI Agent Tutorial)",
+          "publishedAt": "2026-06-30T14:26:45Z"
         }
       ],
-      "opportunityScore": 82,
+      "opportunityScore": 83,
       "breakdown": {
         "outlierExplosion": 32,
-        "audienceScale": 23,
+        "audienceScale": 24,
         "activeTraction": 15,
         "relativeEngagement": 2,
         "replicabilityAndValidity": 10
       },
-      "channelMedianViews": 19632,
-      "relativePerformanceMultiple": 50.47504074979625,
-      "recentViewsPerDay": 10222,
-      "engagementMultiple": 0.3,
+      "channelMedianViews": 20797,
+      "relativePerformanceMultiple": 55.4178006443237,
+      "recentViewsPerDay": 10113,
+      "engagementMultiple": 0.28,
       "formatLabel": "Tutorial aplicável",
       "topicLabel": "Agentes e automação",
       "editorialPillar": "ai_applied",
       "editorialPillarLabel": "IA aplicada a resultados",
-      "rationale": "50,5× a mediana do canal · 10.222 views/dia de tração ativa; alta replicabilidade na sua stack (≤ R$ 200). Sinal: Agentes e automação."
+      "rationale": "55,4× a mediana do canal · 10.113 views/dia de tração ativa; alta replicabilidade na sua stack (≤ R$ 200). Sinal: Agentes e automação."
+    },
+    {
+      "id": "DZoeGR_tatA",
+      "channel": "Iman Gadzhi",
+      "title": "5 formas comprovadas de ganhar dinheiro com IA (sem experiência)",
+      "originalTitle": "5 Proven Ways To Make Money With AI (No Experience)",
+      "url": "https://www.youtube.com/watch?v=DZoeGR_tatA",
+      "thumbnail": "https://i.ytimg.com/vi/DZoeGR_tatA/fhddefault.jpg",
+      "thumbnailUrl": "/api/admin/youtube/research?asset=thumbnail&channel=Iman%20Gadzhi&video=DZoeGR_tatA",
+      "views": 1719960,
+      "likes": 54274,
+      "comments": 4218,
+      "durationSeconds": 2191,
+      "isLive": false,
+      "publishedAt": "2026-07-09T17:15:59Z",
+      "publishedText": "9 de jul. de 2026",
+      "observedAt": "2026-11-29T01:58:14.314Z",
+      "previousObservations": [
+        {
+          "observedAt": "2026-10-22T15:40:08.726Z",
+          "views": 1500000,
+          "title": "5 Maneiras Comprovadas de Ganhar Dinheiro com IA (Sem Experiência)",
+          "publishedAt": null
+        },
+        {
+          "observedAt": "2026-10-29T16:19:18.772Z",
+          "views": 1624251,
+          "title": "5 Proven Ways To Make Money With AI (No Experience)",
+          "publishedAt": "2026-07-09T10:15:59-07:00"
+        },
+        {
+          "observedAt": "2026-10-30T13:02:11.826Z",
+          "views": 1627452,
+          "title": "5 Proven Ways To Make Money With AI (No Experience)",
+          "publishedAt": "2026-07-09T10:15:59-07:00"
+        },
+        {
+          "observedAt": "2026-11-01T01:57:14.093Z",
+          "views": 1632715,
+          "title": "5 Proven Ways To Make Money With AI (No Experience)",
+          "publishedAt": "2026-07-09T10:15:59-07:00"
+        },
+        {
+          "observedAt": "2026-11-03T00:58:19.429Z",
+          "views": 1641433,
+          "title": "5 Proven Ways To Make Money With AI (No Experience)",
+          "publishedAt": "2026-07-09T10:15:59-07:00"
+        },
+        {
+          "observedAt": "2026-11-03T16:14:03.667Z",
+          "views": 1643766,
+          "title": "5 Proven Ways To Make Money With AI (No Experience)",
+          "publishedAt": "2026-07-09T10:15:59-07:00"
+        },
+        {
+          "observedAt": "2026-11-04T12:39:09.169Z",
+          "views": 1647871,
+          "title": "5 Proven Ways To Make Money With AI (No Experience)",
+          "publishedAt": "2026-07-09T17:15:59Z"
+        },
+        {
+          "observedAt": "2026-11-05T19:04:00.280Z",
+          "views": 1653925,
+          "title": "5 Proven Ways To Make Money With AI (No Experience)",
+          "publishedAt": "2026-07-09T17:15:59Z"
+        },
+        {
+          "observedAt": "2026-11-06T19:03:14.019Z",
+          "views": 1657683,
+          "title": "5 Proven Ways To Make Money With AI (No Experience)",
+          "publishedAt": "2026-07-09T17:15:59Z"
+        },
+        {
+          "observedAt": "2026-11-07T21:13:51.035Z",
+          "views": 1663537,
+          "title": "5 Proven Ways To Make Money With AI (No Experience)",
+          "publishedAt": "2026-07-09T17:15:59Z"
+        },
+        {
+          "observedAt": "2026-11-09T15:19:15.280Z",
+          "views": 1670732,
+          "title": "5 Proven Ways To Make Money With AI (No Experience)",
+          "publishedAt": "2026-07-09T17:15:59Z"
+        },
+        {
+          "observedAt": "2026-11-10T13:23:53.782Z",
+          "views": 1673279,
+          "title": "5 Proven Ways To Make Money With AI (No Experience)",
+          "publishedAt": "2026-07-09T17:15:59Z"
+        },
+        {
+          "observedAt": "2026-11-11T13:15:23.338Z",
+          "views": 1675149,
+          "title": "5 Proven Ways To Make Money With AI (No Experience)",
+          "publishedAt": "2026-07-09T17:15:59Z"
+        },
+        {
+          "observedAt": "2026-11-12T21:00:32.290Z",
+          "views": 1677761,
+          "title": "5 Proven Ways To Make Money With AI (No Experience)",
+          "publishedAt": "2026-07-09T17:15:59Z"
+        }
+      ],
+      "opportunityScore": 82,
+      "breakdown": {
+        "outlierExplosion": 24,
+        "audienceScale": 26,
+        "activeTraction": 14,
+        "relativeEngagement": 8,
+        "replicabilityAndValidity": 10
+      },
+      "channelMedianViews": 364528.5,
+      "relativePerformanceMultiple": 4.718314205885137,
+      "recentViewsPerDay": 5877,
+      "engagementMultiple": 2.45,
+      "formatLabel": "Tutorial aplicável",
+      "topicLabel": "Negócios e monetização",
+      "editorialPillar": "ai_applied",
+      "editorialPillarLabel": "IA aplicada a resultados",
+      "rationale": "4,7× a mediana do canal · 5.877 views/dia de tração ativa; 2,45× mais comentários que o normal; alta replicabilidade na sua stack (≤ R$ 200). Sinal: Negócios e monetização."
+    },
+    {
+      "id": "vOBKA8n15vg",
+      "channel": "Iman Gadzhi",
+      "title": "Como ganhar US$ 10.000/mês com Higgsfield (sem experiência)",
+      "originalTitle": "How To Make $10,000/Month With Higgsfield (No Experience)",
+      "url": "https://www.youtube.com/watch?v=vOBKA8n15vg",
+      "thumbnail": "https://i.ytimg.com/vi/vOBKA8n15vg/maxresdefault.jpg",
+      "thumbnailUrl": "/api/admin/youtube/research?asset=thumbnail&channel=Iman%20Gadzhi&video=vOBKA8n15vg",
+      "views": 1486548,
+      "likes": 25469,
+      "comments": 3714,
+      "durationSeconds": 1244,
+      "isLive": false,
+      "publishedAt": "2026-10-28T16:54:25Z",
+      "publishedText": "28 de out. de 2026",
+      "observedAt": "2026-11-29T01:58:14.314Z",
+      "previousObservations": [
+        {
+          "observedAt": "2026-10-29T16:19:18.772Z",
+          "views": 200668,
+          "title": "How To Make $10,000/Month With Higgsfield (No Experience)",
+          "publishedAt": "2026-10-28T09:54:25-07:00"
+        },
+        {
+          "observedAt": "2026-10-30T13:02:11.826Z",
+          "views": 299681,
+          "title": "How To Make $10,000/Month With Higgsfield (No Experience)",
+          "publishedAt": "2026-10-28T09:54:25-07:00"
+        },
+        {
+          "observedAt": "2026-11-01T01:57:14.093Z",
+          "views": 528031,
+          "title": "How To Make $10,000/Month With Higgsfield (No Experience)",
+          "publishedAt": "2026-10-28T09:54:25-07:00"
+        },
+        {
+          "observedAt": "2026-11-03T00:58:19.429Z",
+          "views": 862340,
+          "title": "How To Make $10,000/Month With Higgsfield (No Experience)",
+          "publishedAt": "2026-10-28T09:54:25-07:00"
+        },
+        {
+          "observedAt": "2026-11-03T16:14:03.667Z",
+          "views": 917718,
+          "title": "How To Make $10,000/Month With Higgsfield (No Experience)",
+          "publishedAt": "2026-10-28T09:54:25-07:00"
+        },
+        {
+          "observedAt": "2026-11-04T12:39:09.169Z",
+          "views": 988586,
+          "title": "How To Make $10,000/Month With Higgsfield (No Experience)",
+          "publishedAt": "2026-10-28T16:54:25Z"
+        },
+        {
+          "observedAt": "2026-11-05T19:04:00.280Z",
+          "views": 1058617,
+          "title": "How To Make $10,000/Month With Higgsfield (No Experience)",
+          "publishedAt": "2026-10-28T16:54:25Z"
+        },
+        {
+          "observedAt": "2026-11-06T19:03:14.019Z",
+          "views": 1103546,
+          "title": "How To Make $10,000/Month With Higgsfield (No Experience)",
+          "publishedAt": "2026-10-28T16:54:25Z"
+        },
+        {
+          "observedAt": "2026-11-07T21:13:51.035Z",
+          "views": 1183283,
+          "title": "How To Make $10,000/Month With Higgsfield (No Experience)",
+          "publishedAt": "2026-10-28T16:54:25Z"
+        },
+        {
+          "observedAt": "2026-11-09T15:19:15.280Z",
+          "views": 1276860,
+          "title": "How To Make $10,000/Month With Higgsfield (No Experience)",
+          "publishedAt": "2026-10-28T16:54:25Z"
+        },
+        {
+          "observedAt": "2026-11-10T13:23:53.782Z",
+          "views": 1302578,
+          "title": "How To Make $10,000/Month With Higgsfield (No Experience)",
+          "publishedAt": "2026-10-28T16:54:25Z"
+        },
+        {
+          "observedAt": "2026-11-11T13:15:23.338Z",
+          "views": 1318118,
+          "title": "How To Make $10,000/Month With Higgsfield (No Experience)",
+          "publishedAt": "2026-10-28T16:54:25Z"
+        },
+        {
+          "observedAt": "2026-11-12T21:00:32.290Z",
+          "views": 1334300,
+          "title": "How To Make $10,000/Month With Higgsfield (No Experience)",
+          "publishedAt": "2026-10-28T16:54:25Z"
+        }
+      ],
+      "opportunityScore": 80,
+      "breakdown": {
+        "outlierExplosion": 23,
+        "audienceScale": 25,
+        "activeTraction": 19,
+        "relativeEngagement": 8,
+        "replicabilityAndValidity": 5
+      },
+      "channelMedianViews": 364528.5,
+      "relativePerformanceMultiple": 4.078002131520581,
+      "recentViewsPerDay": 42296,
+      "engagementMultiple": 2.49,
+      "formatLabel": "Tutorial aplicável",
+      "topicLabel": "Negócios e monetização",
+      "editorialPillar": "ai_applied",
+      "editorialPillarLabel": "IA aplicada a resultados",
+      "rationale": "4,1× a mediana do canal · 42.296 views/dia de tração ativa; 2,49× mais comentários que o normal; exige ferramenta/créditos acima da stack básica. Sinal: Negócios e monetização."
+    },
+    {
+      "id": "J5EbL1UaqG8",
+      "channel": "Ben AI",
+      "title": "Claude 2.0 é insano (todas as atualizações explicadas)",
+      "originalTitle": "Claude 2.0 is Insane (All Updates Explained)",
+      "url": "https://www.youtube.com/watch?v=J5EbL1UaqG8",
+      "thumbnail": "https://i.ytimg.com/vi/J5EbL1UaqG8/maxresdefault.jpg",
+      "thumbnailUrl": "/api/admin/youtube/research?asset=thumbnail&channel=Ben%20AI&video=J5EbL1UaqG8",
+      "views": 773264,
+      "likes": 10663,
+      "comments": 282,
+      "durationSeconds": 820,
+      "isLive": false,
+      "publishedAt": "2026-10-25T09:45:01Z",
+      "publishedText": "25 de out. de 2026",
+      "observedAt": "2026-11-29T01:58:14.314Z",
+      "previousObservations": [
+        {
+          "observedAt": "2026-10-25T18:04:22.104Z",
+          "views": 107117,
+          "title": "Claude 2.0 is Insane (All Updates Explained)",
+          "publishedAt": "2026-10-25T02:45:01-07:00"
+        },
+        {
+          "observedAt": "2026-10-29T16:19:18.772Z",
+          "views": 689079,
+          "title": "Claude 2.0 is Insane (All Updates Explained)",
+          "publishedAt": "2026-10-25T02:45:01-07:00"
+        },
+        {
+          "observedAt": "2026-10-30T13:02:11.826Z",
+          "views": 707809,
+          "title": "Claude 2.0 is Insane (All Updates Explained)",
+          "publishedAt": "2026-10-25T02:45:01-07:00"
+        },
+        {
+          "observedAt": "2026-11-01T01:57:14.093Z",
+          "views": 727975,
+          "title": "Claude 2.0 is Insane (All Updates Explained)",
+          "publishedAt": "2026-10-25T02:45:01-07:00"
+        },
+        {
+          "observedAt": "2026-11-03T00:58:19.429Z",
+          "views": 741631,
+          "title": "Claude 2.0 is Insane (All Updates Explained)",
+          "publishedAt": "2026-10-25T02:45:01-07:00"
+        },
+        {
+          "observedAt": "2026-11-03T16:14:03.667Z",
+          "views": 744497,
+          "title": "Claude 2.0 is Insane (All Updates Explained)",
+          "publishedAt": "2026-10-25T02:45:01-07:00"
+        },
+        {
+          "observedAt": "2026-11-04T12:39:09.169Z",
+          "views": 747929,
+          "title": "Claude 2.0 is Insane (All Updates Explained)",
+          "publishedAt": "2026-10-25T09:45:01Z"
+        },
+        {
+          "observedAt": "2026-11-05T19:04:00.280Z",
+          "views": 751532,
+          "title": "Claude 2.0 is Insane (All Updates Explained)",
+          "publishedAt": "2026-10-25T09:45:01Z"
+        },
+        {
+          "observedAt": "2026-11-06T19:03:14.019Z",
+          "views": 753542,
+          "title": "Claude 2.0 is Insane (All Updates Explained)",
+          "publishedAt": "2026-10-25T09:45:01Z"
+        },
+        {
+          "observedAt": "2026-11-07T21:13:51.035Z",
+          "views": 755585,
+          "title": "Claude 2.0 is Insane (All Updates Explained)",
+          "publishedAt": "2026-10-25T09:45:01Z"
+        },
+        {
+          "observedAt": "2026-11-09T15:19:15.280Z",
+          "views": 758523,
+          "title": "Claude 2.0 is Insane (All Updates Explained)",
+          "publishedAt": "2026-10-25T09:45:01Z"
+        },
+        {
+          "observedAt": "2026-11-10T13:23:53.782Z",
+          "views": 759964,
+          "title": "Claude 2.0 is Insane (All Updates Explained)",
+          "publishedAt": "2026-10-25T09:45:01Z"
+        },
+        {
+          "observedAt": "2026-11-11T13:15:23.338Z",
+          "views": 761179,
+          "title": "Claude 2.0 is Insane (All Updates Explained)",
+          "publishedAt": "2026-10-25T09:45:01Z"
+        },
+        {
+          "observedAt": "2026-11-12T21:00:32.290Z",
+          "views": 762800,
+          "title": "Claude 2.0 is Insane (All Updates Explained)",
+          "publishedAt": "2026-10-25T09:45:01Z"
+        }
+      ],
+      "opportunityScore": 78,
+      "breakdown": {
+        "outlierExplosion": 29,
+        "audienceScale": 22,
+        "activeTraction": 17,
+        "relativeEngagement": 4,
+        "replicabilityAndValidity": 6
+      },
+      "channelMedianViews": 41530,
+      "relativePerformanceMultiple": 18.61940765711534,
+      "recentViewsPerDay": 19405,
+      "engagementMultiple": 0.64,
+      "formatLabel": "Notícia explicada",
+      "topicLabel": "Ferramentas de IA",
+      "editorialPillar": "news",
+      "editorialPillarLabel": "Notícia relevante",
+      "rationale": "18,6× a mediana do canal · 19.405 views/dia de tração ativa; formato adaptável. Sinal: Ferramentas de IA."
+    },
+    {
+      "id": "WuzMxEKJHkQ",
+      "channel": "Maestros da IA",
+      "title": "CLAUDE FABLE 5.2 Produziu Este Vídeo Para Te Ensinar Como a IA Edita Vídeos",
+      "originalTitle": "CLAUDE FABLE 5.2 Produziu Este Vídeo Para Te Ensinar Como a IA Edita Vídeos",
+      "url": "https://www.youtube.com/watch?v=WuzMxEKJHkQ",
+      "thumbnail": "https://i.ytimg.com/vi/WuzMxEKJHkQ/maxresdefault.jpg",
+      "thumbnailUrl": "/api/admin/youtube/research?asset=thumbnail&channel=Maestros%20da%20IA&video=WuzMxEKJHkQ",
+      "views": 263900,
+      "likes": 5973,
+      "comments": 328,
+      "durationSeconds": 456,
+      "isLive": false,
+      "publishedAt": "2026-11-11T11:00:27Z",
+      "publishedText": "11 de nov. de 2026",
+      "observedAt": "2026-11-29T01:58:14.314Z",
+      "previousObservations": [
+        {
+          "observedAt": "2026-11-11T13:15:23.338Z",
+          "views": 1076,
+          "title": "CLAUDE FABLE 5.2 Produziu Este Vídeo Para Te Ensinar Como a IA Edita Vídeos",
+          "publishedAt": "2026-11-11T11:00:27Z"
+        },
+        {
+          "observedAt": "2026-11-12T21:00:32.290Z",
+          "views": 116226,
+          "title": "CLAUDE FABLE 5.2 Produziu Este Vídeo Para Te Ensinar Como a IA Edita Vídeos",
+          "publishedAt": "2026-11-11T11:00:27Z"
+        }
+      ],
+      "opportunityScore": 76,
+      "breakdown": {
+        "outlierExplosion": 27,
+        "audienceScale": 18,
+        "activeTraction": 16,
+        "relativeEngagement": 5,
+        "replicabilityAndValidity": 10
+      },
+      "channelMedianViews": 19198,
+      "relativePerformanceMultiple": 13.746223564954683,
+      "recentViewsPerDay": 14993,
+      "engagementMultiple": 1.04,
+      "formatLabel": "Tutorial aplicável",
+      "topicLabel": "Ferramentas de IA",
+      "editorialPillar": "ai_applied",
+      "editorialPillarLabel": "IA aplicada a resultados",
+      "rationale": "13,7× a mediana do canal · 14.993 views/dia de tração ativa; alta replicabilidade na sua stack (≤ R$ 200). Sinal: Ferramentas de IA."
+    },
+    {
+      "id": "jjGMGqf63ww",
+      "channel": "Brock Mesarich | AI for Non Techies",
+      "title": "Anthropic Just Dropped Claude Apps (HUGE UPDATE)",
+      "originalTitle": "Anthropic Just Dropped Claude Apps (HUGE UPDATE)",
+      "url": "https://www.youtube.com/watch?v=jjGMGqf63ww",
+      "thumbnail": "https://i.ytimg.com/vi/jjGMGqf63ww/maxresdefault.jpg",
+      "thumbnailUrl": "/api/admin/youtube/research?asset=thumbnail&channel=Brock%20Mesarich%20AI%20for%20Non%20Techies&video=jjGMGqf63ww",
+      "views": 300824,
+      "likes": 3837,
+      "comments": 199,
+      "durationSeconds": 720,
+      "isLive": false,
+      "publishedAt": "2026-11-25T03:06:06Z",
+      "publishedText": "25 de nov. de 2026",
+      "observedAt": "2026-11-29T01:58:14.314Z",
+      "previousObservations": [],
+      "opportunityScore": 75,
+      "breakdown": {
+        "outlierExplosion": 24,
+        "audienceScale": 18,
+        "activeTraction": 21,
+        "relativeEngagement": 4,
+        "replicabilityAndValidity": 8
+      },
+      "channelMedianViews": 38930,
+      "relativePerformanceMultiple": 7.727305419984588,
+      "recentViewsPerDay": 76061,
+      "engagementMultiple": 0.55,
+      "formatLabel": "Notícia explicada",
+      "topicLabel": "Ferramentas de IA",
+      "editorialPillar": "news",
+      "editorialPillarLabel": "Notícia relevante",
+      "rationale": "7,7× a mediana do canal · 76.061 views/dia de tração ativa; formato adaptável. Sinal: Ferramentas de IA."
     },
     {
       "id": "Y9sYXgGxohw",
@@ -1031,14 +1168,14 @@
       "url": "https://www.youtube.com/watch?v=Y9sYXgGxohw",
       "thumbnail": "https://i.ytimg.com/vi/Y9sYXgGxohw/maxresdefault.jpg",
       "thumbnailUrl": "/api/admin/youtube/research?asset=thumbnail&channel=Rafa%20Voss%20IA%20na%20Pr%C3%A1tica&video=Y9sYXgGxohw",
-      "views": 479719,
-      "likes": 21729,
-      "comments": 375,
+      "views": 491953,
+      "likes": 21868,
+      "comments": 377,
       "durationSeconds": 1175,
       "isLive": false,
       "publishedAt": "2026-02-16T13:04:00Z",
       "publishedText": "16 de fev. de 2026",
-      "observedAt": "2026-11-12T21:00:32.290Z",
+      "observedAt": "2026-11-29T01:58:14.314Z",
       "previousObservations": [
         {
           "observedAt": "2026-10-22T15:40:08.726Z",
@@ -1117,181 +1254,66 @@
           "views": 478790,
           "title": "Claude Cowork: Tutorial COMPLETO Para Iniciantes (O fim do Saas)",
           "publishedAt": "2026-02-16T13:04:00Z"
+        },
+        {
+          "observedAt": "2026-11-12T21:00:32.290Z",
+          "views": 479719,
+          "title": "Claude Cowork: Tutorial COMPLETO Para Iniciantes (O fim do Saas)",
+          "publishedAt": "2026-02-16T13:04:00Z"
         }
       ],
-      "opportunityScore": 75,
+      "opportunityScore": 72,
       "breakdown": {
-        "outlierExplosion": 32,
+        "outlierExplosion": 29,
         "audienceScale": 20,
         "activeTraction": 8,
         "relativeEngagement": 5,
         "replicabilityAndValidity": 10
       },
-      "channelMedianViews": 18695,
-      "relativePerformanceMultiple": 25.660283498261567,
-      "recentViewsPerDay": 411,
-      "engagementMultiple": 0.65,
+      "channelMedianViews": 24713.5,
+      "relativePerformanceMultiple": 19.906245574281265,
+      "recentViewsPerDay": 560,
+      "engagementMultiple": 0.64,
       "formatLabel": "Tutorial aplicável",
       "topicLabel": "Negócios e monetização",
       "editorialPillar": "ai_applied",
       "editorialPillarLabel": "IA aplicada a resultados",
-      "rationale": "25,7× a mediana do canal · 411 views/dia de tração ativa; alta replicabilidade na sua stack (≤ R$ 200). Sinal: Negócios e monetização."
+      "rationale": "19,9× a mediana do canal · 560 views/dia de tração ativa; alta replicabilidade na sua stack (≤ R$ 200). Sinal: Negócios e monetização."
     },
     {
-      "id": "7LLCexpekZI",
-      "channel": "Brock Mesarich | AI for Non Techies",
-      "title": "Anthropic Just Dropped Claude Whiteboard, Sheets and Data",
-      "originalTitle": "Anthropic Just Dropped Claude Whiteboard, Sheets and Data",
-      "url": "https://www.youtube.com/watch?v=7LLCexpekZI",
-      "thumbnail": "https://i.ytimg.com/vi/7LLCexpekZI/maxresdefault.jpg",
-      "thumbnailUrl": "/api/admin/youtube/research?asset=thumbnail&channel=Brock%20Mesarich%20AI%20for%20Non%20Techies&video=7LLCexpekZI",
-      "views": 273763,
-      "likes": 1939,
-      "comments": 76,
-      "durationSeconds": 589,
+      "id": "81Jg17dQz1A",
+      "channel": "Ben AI",
+      "title": "Anthropic’s Study Just Revealed How The Top 1% Uses AI differently",
+      "originalTitle": "Anthropic’s Study Just Revealed How The Top 1% Uses AI differently",
+      "url": "https://www.youtube.com/watch?v=81Jg17dQz1A",
+      "thumbnail": "https://i.ytimg.com/vi/81Jg17dQz1A/maxresdefault.jpg",
+      "thumbnailUrl": "/api/admin/youtube/research?asset=thumbnail&channel=Ben%20AI&video=81Jg17dQz1A",
+      "views": 334033,
+      "likes": 4696,
+      "comments": 176,
+      "durationSeconds": 1147,
       "isLive": false,
-      "publishedAt": "2026-11-10T23:28:53Z",
-      "publishedText": "10 de nov. de 2026",
-      "observedAt": "2026-11-12T21:00:32.290Z",
-      "previousObservations": [
-        {
-          "observedAt": "2026-11-11T13:15:23.338Z",
-          "views": 127159,
-          "title": "Anthropic Just Dropped Claude Whiteboard, Sheets and Data",
-          "publishedAt": "2026-11-10T23:28:53Z"
-        }
-      ],
-      "opportunityScore": 74,
+      "publishedAt": "2026-11-21T15:23:12Z",
+      "publishedText": "21 de nov. de 2026",
+      "observedAt": "2026-11-29T01:58:14.314Z",
+      "previousObservations": [],
+      "opportunityScore": 72,
       "breakdown": {
-        "outlierExplosion": 24,
-        "audienceScale": 18,
-        "activeTraction": 22,
-        "relativeEngagement": 2,
-        "replicabilityAndValidity": 8
-      },
-      "channelMedianViews": 36393,
-      "relativePerformanceMultiple": 7.522408155414503,
-      "recentViewsPerDay": 110810,
-      "engagementMultiple": 0.23,
-      "formatLabel": "Notícia explicada",
-      "topicLabel": "Ferramentas de IA",
-      "editorialPillar": "news",
-      "editorialPillarLabel": "Notícia relevante",
-      "rationale": "7,5× a mediana do canal · 110.810 views/dia de tração ativa; formato adaptável. Sinal: Ferramentas de IA."
-    },
-    {
-      "id": "lr7m3qGivto",
-      "channel": "Rafa Voss | IA na Prática",
-      "title": "APRENDA a CLONAR qualquer SOFTWARE em MINUTOS! (IMPRESSIONANTE!)",
-      "originalTitle": "APRENDA a CLONAR qualquer SOFTWARE em MINUTOS! (IMPRESSIONANTE!)",
-      "url": "https://www.youtube.com/watch?v=lr7m3qGivto",
-      "thumbnail": "https://i.ytimg.com/vi/lr7m3qGivto/maxresdefault.jpg",
-      "thumbnailUrl": "/api/admin/youtube/research?asset=thumbnail&channel=Rafa%20Voss%20IA%20na%20Pr%C3%A1tica&video=lr7m3qGivto",
-      "views": 290528,
-      "likes": 7197,
-      "comments": 281,
-      "durationSeconds": 592,
-      "isLive": false,
-      "publishedAt": "2026-10-13T13:04:17Z",
-      "publishedText": "13 de out. de 2026",
-      "observedAt": "2026-11-12T21:00:32.290Z",
-      "previousObservations": [
-        {
-          "observedAt": "2026-10-22T15:40:08.726Z",
-          "views": 189000,
-          "title": "APRENDA a CLONAR qualquer SOFTWARE em MINUTOS! (IMPRESSIONANTE!)",
-          "publishedAt": null
-        },
-        {
-          "observedAt": "2026-10-29T16:19:18.772Z",
-          "views": 231433,
-          "title": "APRENDA a CLONAR qualquer SOFTWARE em MINUTOS! (IMPRESSIONANTE!)",
-          "publishedAt": "2026-10-13T06:04:17-07:00"
-        },
-        {
-          "observedAt": "2026-10-30T13:02:11.826Z",
-          "views": 236751,
-          "title": "APRENDA a CLONAR qualquer SOFTWARE em MINUTOS! (IMPRESSIONANTE!)",
-          "publishedAt": "2026-10-13T06:04:17-07:00"
-        },
-        {
-          "observedAt": "2026-11-01T01:57:14.093Z",
-          "views": 246505,
-          "title": "APRENDA a CLONAR qualquer SOFTWARE em MINUTOS! (IMPRESSIONANTE!)",
-          "publishedAt": "2026-10-13T06:04:17-07:00"
-        },
-        {
-          "observedAt": "2026-11-03T00:58:19.429Z",
-          "views": 258515,
-          "title": "APRENDA a CLONAR qualquer SOFTWARE em MINUTOS! (IMPRESSIONANTE!)",
-          "publishedAt": "2026-10-13T06:04:17-07:00"
-        },
-        {
-          "observedAt": "2026-11-03T16:14:03.667Z",
-          "views": 261272,
-          "title": "APRENDA a CLONAR qualquer SOFTWARE em MINUTOS! (IMPRESSIONANTE!)",
-          "publishedAt": "2026-10-13T06:04:17-07:00"
-        },
-        {
-          "observedAt": "2026-11-04T12:39:09.169Z",
-          "views": 265482,
-          "title": "APRENDA a CLONAR qualquer SOFTWARE em MINUTOS! (IMPRESSIONANTE!)",
-          "publishedAt": "2026-10-13T13:04:17Z"
-        },
-        {
-          "observedAt": "2026-11-05T19:04:00.280Z",
-          "views": 270853,
-          "title": "APRENDA a CLONAR qualquer SOFTWARE em MINUTOS! (IMPRESSIONANTE!)",
-          "publishedAt": "2026-10-13T13:04:17Z"
-        },
-        {
-          "observedAt": "2026-11-06T19:03:14.019Z",
-          "views": 273951,
-          "title": "APRENDA a CLONAR qualquer SOFTWARE em MINUTOS! (IMPRESSIONANTE!)",
-          "publishedAt": "2026-10-13T13:04:17Z"
-        },
-        {
-          "observedAt": "2026-11-07T21:13:51.035Z",
-          "views": 276795,
-          "title": "APRENDA a CLONAR qualquer SOFTWARE em MINUTOS! (IMPRESSIONANTE!)",
-          "publishedAt": "2026-10-13T13:04:17Z"
-        },
-        {
-          "observedAt": "2026-11-09T15:19:15.280Z",
-          "views": 281264,
-          "title": "APRENDA a CLONAR qualquer SOFTWARE em MINUTOS! (IMPRESSIONANTE!)",
-          "publishedAt": "2026-10-13T13:04:17Z"
-        },
-        {
-          "observedAt": "2026-11-10T13:23:53.782Z",
-          "views": 283905,
-          "title": "APRENDA a CLONAR qualquer SOFTWARE em MINUTOS! (IMPRESSIONANTE!)",
-          "publishedAt": "2026-10-13T13:04:17Z"
-        },
-        {
-          "observedAt": "2026-11-11T13:15:23.338Z",
-          "views": 286764,
-          "title": "APRENDA a CLONAR qualquer SOFTWARE em MINUTOS! (IMPRESSIONANTE!)",
-          "publishedAt": "2026-10-13T13:04:17Z"
-        }
-      ],
-      "opportunityScore": 73,
-      "breakdown": {
-        "outlierExplosion": 27,
-        "audienceScale": 18,
-        "activeTraction": 14,
+        "outlierExplosion": 23,
+        "audienceScale": 19,
+        "activeTraction": 19,
         "relativeEngagement": 5,
-        "replicabilityAndValidity": 9
+        "replicabilityAndValidity": 6
       },
-      "channelMedianViews": 18695,
-      "relativePerformanceMultiple": 15.540411874832843,
-      "recentViewsPerDay": 4784,
-      "engagementMultiple": 0.81,
-      "formatLabel": "Tutorial aplicável",
-      "topicLabel": "Negócios e monetização",
+      "channelMedianViews": 41530,
+      "relativePerformanceMultiple": 8.04317360943896,
+      "recentViewsPerDay": 44878,
+      "engagementMultiple": 0.92,
+      "formatLabel": "Tese explicativa",
+      "topicLabel": "Ferramentas de IA",
       "editorialPillar": "ai_applied",
       "editorialPillarLabel": "IA aplicada a resultados",
-      "rationale": "15,5× a mediana do canal · 4.784 views/dia de tração ativa; alta replicabilidade na sua stack (≤ R$ 200). Sinal: Negócios e monetização."
+      "rationale": "8× a mediana do canal · 44.878 views/dia de tração ativa; formato adaptável. Sinal: Ferramentas de IA."
     },
     {
       "id": "3cUQxnCMD2Y",
@@ -1301,14 +1323,14 @@
       "url": "https://www.youtube.com/watch?v=3cUQxnCMD2Y",
       "thumbnail": "https://i.ytimg.com/vi/3cUQxnCMD2Y/maxresdefault.jpg",
       "thumbnailUrl": "/api/admin/youtube/research?asset=thumbnail&channel=Victor%20Baggio%20IA%20para%20Vendas&video=3cUQxnCMD2Y",
-      "views": 172886,
-      "likes": 3236,
-      "comments": 99,
+      "views": 206831,
+      "likes": 3802,
+      "comments": 116,
       "durationSeconds": 1767,
       "isLive": false,
       "publishedAt": "2026-09-16T15:00:33Z",
       "publishedText": "16 de set. de 2026",
-      "observedAt": "2026-11-12T21:00:32.290Z",
+      "observedAt": "2026-11-29T01:58:14.314Z",
       "previousObservations": [
         {
           "observedAt": "2026-10-22T15:40:08.726Z",
@@ -1387,25 +1409,31 @@
           "views": 169137,
           "title": "Como eu uso o Claude pra tocar minha empresa inteira (Segundo Cérebro)",
           "publishedAt": "2026-09-16T15:00:33Z"
+        },
+        {
+          "observedAt": "2026-11-12T21:00:32.290Z",
+          "views": 172886,
+          "title": "Como eu uso o Claude pra tocar minha empresa inteira (Segundo Cérebro)",
+          "publishedAt": "2026-09-16T15:00:33Z"
         }
       ],
-      "opportunityScore": 73,
+      "opportunityScore": 72,
       "breakdown": {
         "outlierExplosion": 32,
         "audienceScale": 16,
-        "activeTraction": 12,
+        "activeTraction": 11,
         "relativeEngagement": 3,
         "replicabilityAndValidity": 10
       },
-      "channelMedianViews": 5092,
-      "relativePerformanceMultiple": 33.95247446975648,
-      "recentViewsPerDay": 3199,
-      "engagementMultiple": 0.48,
+      "channelMedianViews": 7628,
+      "relativePerformanceMultiple": 27.114708966963818,
+      "recentViewsPerDay": 2721,
+      "engagementMultiple": 0.47,
       "formatLabel": "Tutorial aplicável",
       "topicLabel": "Ferramentas de IA",
       "editorialPillar": "ai_applied",
       "editorialPillarLabel": "IA aplicada a resultados",
-      "rationale": "34× a mediana do canal · 3.199 views/dia de tração ativa; alta replicabilidade na sua stack (≤ R$ 200). Sinal: Ferramentas de IA."
+      "rationale": "27,1× a mediana do canal · 2.721 views/dia de tração ativa; alta replicabilidade na sua stack (≤ R$ 200). Sinal: Ferramentas de IA."
     },
     {
       "id": "Vo5ePeM3C3U",
@@ -1415,14 +1443,14 @@
       "url": "https://www.youtube.com/watch?v=Vo5ePeM3C3U",
       "thumbnail": "https://i.ytimg.com/vi/Vo5ePeM3C3U/maxresdefault.jpg",
       "thumbnailUrl": "/api/admin/youtube/research?asset=thumbnail&channel=Vagner%20Mazzeo&video=Vo5ePeM3C3U",
-      "views": 423998,
-      "likes": 1420,
+      "views": 424603,
+      "likes": 1439,
       "comments": 155,
       "durationSeconds": 2115,
       "isLive": false,
       "publishedAt": "2026-05-22T15:30:10Z",
       "publishedText": "22 de mai. de 2026",
-      "observedAt": "2026-11-12T21:00:32.290Z",
+      "observedAt": "2026-11-29T01:58:14.314Z",
       "previousObservations": [
         {
           "observedAt": "2026-10-22T15:40:08.726Z",
@@ -1501,111 +1529,75 @@
           "views": 423916,
           "title": "Claude Code Tutorial Completo em Português: Do Zero ao Primeiro Projeto",
           "publishedAt": "2026-05-22T15:30:10Z"
+        },
+        {
+          "observedAt": "2026-11-12T21:00:32.290Z",
+          "views": 423998,
+          "title": "Claude Code Tutorial Completo em Português: Do Zero ao Primeiro Projeto",
+          "publishedAt": "2026-05-22T15:30:10Z"
         }
       ],
-      "opportunityScore": 72,
+      "opportunityScore": 71,
       "breakdown": {
-        "outlierExplosion": 32,
+        "outlierExplosion": 31,
         "audienceScale": 20,
         "activeTraction": 8,
         "relativeEngagement": 2,
         "replicabilityAndValidity": 10
       },
-      "channelMedianViews": 15881,
-      "relativePerformanceMultiple": 26.69844468232479,
-      "recentViewsPerDay": 47,
+      "channelMedianViews": 17361,
+      "relativePerformanceMultiple": 24.45728932665169,
+      "recentViewsPerDay": 43,
       "engagementMultiple": 0.3,
       "formatLabel": "Tutorial aplicável",
       "topicLabel": "Ferramentas de IA",
       "editorialPillar": "ai_applied",
       "editorialPillarLabel": "IA aplicada a resultados",
-      "rationale": "26,7× a mediana do canal · 47 views/dia de tração ativa; alta replicabilidade na sua stack (≤ R$ 200). Sinal: Ferramentas de IA."
-    },
-    {
-      "id": "WuzMxEKJHkQ",
-      "channel": "Maestros da IA",
-      "title": "CLAUDE FABLE 5.2 Produziu Este Vídeo Para Te Ensinar Como a IA Edita Vídeos",
-      "originalTitle": "CLAUDE FABLE 5.2 Produziu Este Vídeo Para Te Ensinar Como a IA Edita Vídeos",
-      "url": "https://www.youtube.com/watch?v=WuzMxEKJHkQ",
-      "thumbnail": "https://i.ytimg.com/vi/WuzMxEKJHkQ/maxresdefault.jpg",
-      "thumbnailUrl": "/api/admin/youtube/research?asset=thumbnail&channel=Maestros%20da%20IA&video=WuzMxEKJHkQ",
-      "views": 116226,
-      "likes": 2906,
-      "comments": 201,
-      "durationSeconds": 456,
-      "isLive": false,
-      "publishedAt": "2026-11-11T11:00:27Z",
-      "publishedText": "11 de nov. de 2026",
-      "observedAt": "2026-11-12T21:00:32.290Z",
-      "previousObservations": [
-        {
-          "observedAt": "2026-11-11T13:15:23.338Z",
-          "views": 1076,
-          "title": "CLAUDE FABLE 5.2 Produziu Este Vídeo Para Te Ensinar Como a IA Edita Vídeos",
-          "publishedAt": "2026-11-11T11:00:27Z"
-        }
-      ],
-      "opportunityScore": 72,
-      "breakdown": {
-        "outlierExplosion": 21,
-        "audienceScale": 14,
-        "activeTraction": 21,
-        "relativeEngagement": 6,
-        "replicabilityAndValidity": 10
-      },
-      "channelMedianViews": 19983,
-      "relativePerformanceMultiple": 5.816243807236151,
-      "recentViewsPerDay": 87036,
-      "engagementMultiple": 1.44,
-      "formatLabel": "Tutorial aplicável",
-      "topicLabel": "Ferramentas de IA",
-      "editorialPillar": "ai_applied",
-      "editorialPillarLabel": "IA aplicada a resultados",
-      "rationale": "5,8× a mediana do canal · 87.036 views/dia de tração ativa; 1,44× mais comentários que o normal; alta replicabilidade na sua stack (≤ R$ 200). Sinal: Ferramentas de IA."
+      "rationale": "24,5× a mediana do canal · 43 views/dia de tração ativa; alta replicabilidade na sua stack (≤ R$ 200). Sinal: Ferramentas de IA."
     }
   ],
   "topics": [
     {
       "label": "Modelos e lançamentos",
-      "count": 1073,
-      "averageViews": 42149.7045666356,
-      "medianViews": 14243
+      "count": 1097,
+      "averageViews": 45023.678213309024,
+      "medianViews": 15890
     },
     {
       "label": "Tutoriais práticos",
-      "count": 222,
-      "averageViews": 41639.27927927928,
-      "medianViews": 9901
+      "count": 236,
+      "averageViews": 43152.254237288136,
+      "medianViews": 10013.5
     },
     {
       "label": "Agentes e automação",
-      "count": 333,
-      "averageViews": 22048.396396396398,
-      "medianViews": 4975
+      "count": 332,
+      "averageViews": 25103.713855421687,
+      "medianViews": 4883.5
     },
     {
       "label": "Notícias e opinião",
-      "count": 185,
-      "averageViews": 51104.62162162162,
-      "medianViews": 3992
+      "count": 193,
+      "averageViews": 48911.35233160622,
+      "medianViews": 4006
     },
     {
       "label": "Carreira e produtividade",
-      "count": 64,
-      "averageViews": 23719.765625,
-      "medianViews": 2929
+      "count": 62,
+      "averageViews": 24131.016129032258,
+      "medianViews": 2779
     },
     {
       "label": "Negócios e monetização",
-      "count": 498,
-      "averageViews": 30694.85341365462,
-      "medianViews": 2624.5
+      "count": 505,
+      "averageViews": 31068.62772277228,
+      "medianViews": 2254
     }
   ],
   "stats": {
     "channels": 24,
-    "videos": 3918,
-    "withViews": 3918,
-    "averageViews": 31479.023226135785
+    "videos": 4018,
+    "withViews": 4018,
+    "averageViews": 31356.484071677452
   }
 }
