@@ -1,187 +1,187 @@
 {
-  "observedAt": "2026-11-13T00:00:00-03:00",
+  "observedAt": "2026-11-28T00:00:00-03:00",
   "channels": 21,
-  "videos": 1365,
+  "videos": 1432,
   "topVideos": [
     {
       "id": "9W88uwMGuwo",
       "channel": "Bennett Luke",
       "title": "If You're Stressed About Your Future, Watch This",
       "url": "https://www.youtube.com/watch?v=9W88uwMGuwo",
-      "views": 756440,
-      "likes": 12595,
+      "views": 868634,
+      "likes": 14246,
       "publishedAt": "2026-10-14",
       "durationSeconds": 636,
-      "channelMedianViews": 1867,
-      "relativePerformanceMultiple": 405.16336368505625
+      "channelMedianViews": 2138,
+      "relativePerformanceMultiple": 406.28344246959773
     },
     {
       "id": "Bezlzmti6_U",
       "channel": "Luciana Papini | Automação com IA",
       "title": "Me dê 34 minutos e eu te darei 10 000 horas de conhecimento do Claude",
       "url": "https://www.youtube.com/watch?v=Bezlzmti6_U",
-      "views": 441629,
-      "likes": 9561,
+      "views": 560547,
+      "likes": 12556,
       "publishedAt": "2026-08-26",
       "durationSeconds": 2055,
-      "channelMedianViews": 4254,
-      "relativePerformanceMultiple": 103.81499764927128
+      "channelMedianViews": 4387,
+      "relativePerformanceMultiple": 127.77456120355596
     },
     {
       "id": "v5J_O4nPM0U",
       "channel": "Vinicius Figueiredo",
       "title": "Abra o negócio mais chato que puder (a concorrência é quase zero)",
       "url": "https://www.youtube.com/watch?v=v5J_O4nPM0U",
-      "views": 225667,
-      "likes": 4015,
+      "views": 252075,
+      "likes": 4420,
       "publishedAt": "2026-10-16",
       "durationSeconds": 572,
-      "channelMedianViews": 2468,
-      "relativePerformanceMultiple": 91.43719611021069
+      "channelMedianViews": 2500,
+      "relativePerformanceMultiple": 100.83
     },
     {
       "id": "nd1Tb63BEDg",
       "channel": "Bennett Luke",
       "title": "The Difference Between People Who Get In Shape And Those Who Don’t",
       "url": "https://www.youtube.com/watch?v=nd1Tb63BEDg",
-      "views": 144156,
-      "likes": 3000,
+      "views": 144570,
+      "likes": 3006,
       "publishedAt": "2026-08-13",
       "durationSeconds": 395,
-      "channelMedianViews": 1867,
-      "relativePerformanceMultiple": 77.21264059989288
-    },
-    {
-      "id": "MVC89lMhEhw",
-      "channel": "Bennett Luke",
-      "title": "The 3 Changes That Finally Got Me Shredded",
-      "url": "https://www.youtube.com/watch?v=MVC89lMhEhw",
-      "views": 91403,
-      "likes": 1479,
-      "publishedAt": "2026-08-05",
-      "durationSeconds": 902,
-      "channelMedianViews": 1867,
-      "relativePerformanceMultiple": 48.95715050883771
+      "channelMedianViews": 2138,
+      "relativePerformanceMultiple": 67.61927034611787
     },
     {
       "id": "McSEigcdSTA",
       "channel": "Luciana Papini | Automação com IA",
       "title": "Como criar seu primeiro agente de IA com Claude Code (Guia Completo)",
       "url": "https://www.youtube.com/watch?v=McSEigcdSTA",
-      "views": 191421,
-      "likes": 4420,
+      "views": 258719,
+      "likes": 5901,
       "publishedAt": "2026-09-23",
       "durationSeconds": 2017,
-      "channelMedianViews": 4254,
-      "relativePerformanceMultiple": 44.997884344146684
+      "channelMedianViews": 4387,
+      "relativePerformanceMultiple": 58.97401413266469
     },
     {
       "id": "O1NLW0QnC9U",
       "channel": "Vinicius Figueiredo",
       "title": "Minhas fontes de renda para ganhar R$ 49.374,08 por mês aos 27 anos",
       "url": "https://www.youtube.com/watch?v=O1NLW0QnC9U",
-      "views": 96594,
-      "likes": 1604,
+      "views": 133017,
+      "likes": 2094,
       "publishedAt": "2026-10-27",
       "durationSeconds": 1520,
-      "channelMedianViews": 2468,
-      "relativePerformanceMultiple": 39.1385737439222
+      "channelMedianViews": 2500,
+      "relativePerformanceMultiple": 53.2068
+    },
+    {
+      "id": "MVC89lMhEhw",
+      "channel": "Bennett Luke",
+      "title": "The 3 Changes That Finally Got Me Shredded",
+      "url": "https://www.youtube.com/watch?v=MVC89lMhEhw",
+      "views": 91653,
+      "likes": 1479,
+      "publishedAt": "2026-08-05",
+      "durationSeconds": 902,
+      "channelMedianViews": 2138,
+      "relativePerformanceMultiple": 42.86856875584659
     },
     {
       "id": "3cUQxnCMD2Y",
       "channel": "Victor Baggio | IA para Vendas",
       "title": "Como eu uso o Claude pra tocar minha empresa inteira (Segundo Cérebro)",
       "url": "https://www.youtube.com/watch?v=3cUQxnCMD2Y",
-      "views": 176042,
-      "likes": 3289,
+      "views": 206831,
+      "likes": 3802,
       "publishedAt": "2026-09-16",
       "durationSeconds": 1767,
-      "channelMedianViews": 4933,
-      "relativePerformanceMultiple": 35.686600445976076
+      "channelMedianViews": 5588,
+      "relativePerformanceMultiple": 37.01342161775233
     },
     {
       "id": "Vo5ePeM3C3U",
       "channel": "Vagner Mazzeo",
       "title": "Claude Code Tutorial Completo em Português: Do Zero ao Primeiro Projeto",
       "url": "https://www.youtube.com/watch?v=Vo5ePeM3C3U",
-      "views": 424041,
-      "likes": 1420,
+      "views": 424603,
+      "likes": 1439,
       "publishedAt": "2026-05-22",
       "durationSeconds": 2115,
-      "channelMedianViews": 11885,
-      "relativePerformanceMultiple": 35.678670593184684
+      "channelMedianViews": 14191.5,
+      "relativePerformanceMultiple": 29.919529295705175
     },
     {
       "id": "HPzpNYPGWo8",
       "channel": "Luciana Papini | Automação com IA",
       "title": "É o fim da API oficial do WhatsApp?",
       "url": "https://www.youtube.com/watch?v=HPzpNYPGWo8",
-      "views": 105869,
-      "likes": 1555,
+      "views": 107929,
+      "likes": 1593,
       "publishedAt": "2026-09-16",
       "durationSeconds": 1213,
-      "channelMedianViews": 4254,
-      "relativePerformanceMultiple": 24.886929948283967
+      "channelMedianViews": 4387,
+      "relativePerformanceMultiple": 24.602005926601322
     },
     {
       "id": "KAjty1a7MI4",
       "channel": "Thalena Lima",
       "title": "CRM de WhatsApp Grátis com Agente de IA (Instalação Completa)",
       "url": "https://www.youtube.com/watch?v=KAjty1a7MI4",
-      "views": 115218,
-      "likes": 2740,
+      "views": 117448,
+      "likes": 2783,
       "publishedAt": "2026-09-09",
       "durationSeconds": 1662,
-      "channelMedianViews": 5030.5,
-      "relativePerformanceMultiple": 22.903886293608984
+      "channelMedianViews": 4964,
+      "relativePerformanceMultiple": 23.659951651893635
     },
     {
       "id": "LazpIaCaBtc",
       "channel": "Vinicius Figueiredo",
       "title": "Recebi currículos de estagiários e não acreditei no que vi...",
       "url": "https://www.youtube.com/watch?v=LazpIaCaBtc",
-      "views": 56352,
-      "likes": 2022,
+      "views": 56576,
+      "likes": 2029,
       "publishedAt": "2026-08-01",
       "durationSeconds": 1929,
-      "channelMedianViews": 2468,
-      "relativePerformanceMultiple": 22.833063209076176
+      "channelMedianViews": 2500,
+      "relativePerformanceMultiple": 22.6304
+    },
+    {
+      "id": "A6eT7871kVI",
+      "channel": "Thalena Lima",
+      "title": "10 Repositórios Grátis do GitHub que Estão Bombando",
+      "url": "https://www.youtube.com/watch?v=A6eT7871kVI",
+      "views": 108712,
+      "likes": 3566,
+      "publishedAt": "2026-11-05",
+      "durationSeconds": 624,
+      "channelMedianViews": 4964,
+      "relativePerformanceMultiple": 21.900080580177278
     },
     {
       "id": "KMtdijGXeCo",
       "channel": "João Gerçossimo",
       "title": "POV: Ter foco é difícil, até você pensar assim…",
       "url": "https://www.youtube.com/watch?v=KMtdijGXeCo",
-      "views": 224684,
-      "likes": 6412,
+      "views": 231579,
+      "likes": 6507,
       "publishedAt": "2026-08-11",
       "durationSeconds": 720,
-      "channelMedianViews": 11470,
-      "relativePerformanceMultiple": 19.588840453356582
+      "channelMedianViews": 11600,
+      "relativePerformanceMultiple": 19.963706896551724
     },
     {
       "id": "mmzNsw6M_88",
       "channel": "Bruno Nardon",
       "title": "Por Dentro da MAIOR empresa de COTAS de JATOS do Brasil",
       "url": "https://www.youtube.com/watch?v=mmzNsw6M_88",
-      "views": 280577,
-      "likes": 5379,
+      "views": 282179,
+      "likes": 5388,
       "publishedAt": "2026-05-01",
       "durationSeconds": 2016,
-      "channelMedianViews": 14666,
-      "relativePerformanceMultiple": 19.13111959634529
-    },
-    {
-      "id": "SigusFL_ixE",
-      "channel": "Thalena Lima",
-      "title": "Agente IA WhatsApp | Setup Completo com Claude Code",
-      "url": "https://www.youtube.com/watch?v=SigusFL_ixE",
-      "views": 91467,
-      "likes": 3704,
-      "publishedAt": "2026-04-01",
-      "durationSeconds": 1473,
-      "channelMedianViews": 5030.5,
-      "relativePerformanceMultiple": 18.182486830334955
+      "channelMedianViews": 14630,
+      "relativePerformanceMultiple": 19.287696514012303
     }
   ]
 }
