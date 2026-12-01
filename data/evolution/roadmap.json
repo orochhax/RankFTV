@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-22T11:54:46.547Z",
+  "generatedAt": "2026-12-01T19:04:55.232Z",
   "sourcePath": "Grades oficiais completas da Udemy registradas em data/evolution/udemy-curricula.json",
   "period": {
     "start": "2026-11-30",
@@ -164,6 +164,500 @@
       "rationale": "Projeto 6A (Capstone) e todos os 150 dias concluídos: Plataforma completa conteinerizada (Docker/K8s) com CI/CD e Eval Gate no GitHub Actions implantada na AWS (ECS Fargate).",
       "linkedinTitle": "Forward Deployed AI Engineer (FDE) | Applied AI Engineer | Python, FastAPI, LangGraph, MCP, RAG, LLMOps, Docker & AWS",
       "linkedinAbout": "Forward Deployed AI Engineer (FDE) e Engenheiro de IA Aplicada com vivência real em operações de missão crítica (NOC) e formação em Engenharia de Software. Especialista em traduzir processos de negócio complexos em sistemas agênticos, pipelines de dados e arquiteturas RAG que operam em produção com segurança, observabilidade e ROI comprovado.\n\nO que entrego de ponta a ponta:\n• Discovery Técnico & Arquitetura FDE: mapeamento de processos, decisão entre automação determinística vs. IA probabilística, especificações técnicas (ADRs) e mensuração de impacto financeiro (ROI).\n• Engenharia de IA, RAG & IDP: ingestão documental complexa, busca híbrida (BM25 + pgvector/Qdrant), Cross-Encoder Reranking, isolamento Multi-Tenant com RBAC e consultas Text-to-SQL (NL2SQL).\n• Harness Engineering & Sistemas Multiagentes: orquestração com LangGraph, desenvolvimento de servidores Model Context Protocol (MCP), roteamento multi-LLM (OpenAI, Anthropic, Gemini, Groq, Ollama) e fluxos Human-in-the-Loop.\n• LLMOps, Segurança & Cloud AWS: suítes de testes e avaliação contínua (Pytest, Golden Datasets, LLM-as-a-Judge) integradas ao CI/CD (GitHub Actions), Guardrails OWASP LLM / LGPD, tracing com Langfuse/OpenTelemetry e deploy conteinerizado (Docker, Kubernetes, AWS ECS Fargate, ECR, S3, IAM, WAF e CloudWatch)."
+    }
+  ],
+  "careerPosts": [
+    {
+      "id": "post-python-poo",
+      "afterDay": 14,
+      "title": "De scripts soltos para Engenharia de Software em Python",
+      "hook": "Sair de 'escrever scripts em Python' para construir código pronto para produção muda tudo na forma como você resolve problemas.",
+      "visualTip": "Mostre um print comparando um código bagunçado vs. uma classe limpa com Type Hints, tratamento de exceções e variáveis no .env.",
+      "outline": [
+        "O erro comum de quem começa em IA: focar em prompt e esquecer POO, tipagem e tratamento de erros.",
+        "3 recursos de Python que mais fizeram diferença na minha transição do NOC para Engenharia de IA (Decorators, Generators e Type Hints).",
+        "Link do repositório público de estudos e próximo passo: Pytest e FastAPI."
+      ],
+      "copyText": "Sair de 'escrever scripts em Python' para construir código pronto para produção muda tudo na forma como você resolve problemas.\n\nNos últimos dias fechei a base avançada de Python focada em Engenharia de Software (POO, Decorators, Generators, Type Hints, concorrência e deploy Linux).\n\nQuem trabalha em operação crítica (NOC) sabe: código sem tratamento de exceção e sem estrutura quebra na primeira sexta-feira à noite.\n\nPróximo passo da jornada: testes automatizados com Pytest e APIs assíncronas com FastAPI.\n\n#Python #EngenhariaDeSoftware #AIApplied #BuildInPublic"
+    },
+    {
+      "id": "post-fastapi-pytest",
+      "afterDay": 19,
+      "title": "Por que FastAPI + Pydantic v2 + Pytest são a base das APIs de IA",
+      "hook": "Testei construir uma API assíncrona em FastAPI com validação estrita no Pydantic e testes no Pytest — e entendi por que quase toda vaga de AI Engineer pede essa dupla.",
+      "visualTip": "Grave um vídeo curto de 20s mostrando a documentação Swagger/OpenAPI rodando + o terminal com todos os testes do Pytest passando em verde.",
+      "outline": [
+        "Como contratos rígidos (Pydantic) evitam dados quebrados antes mesmo de chegar na lógica de negócio ou na LLM.",
+        "Diferença prática entre chamadas síncronas bloqueantes e endpoints assíncronos em FastAPI.",
+        "Por que testar APIs com Pytest desde o início reduz retrabalho."
+      ],
+      "copyText": "Construí minha primeira API assíncrona em FastAPI com validação estrita no Pydantic, autenticação JWT e suíte automatizada no Pytest.\n\nO que ficou claro na prática:\n1. Contratos de dados rigorosos evitam 80% dos bugs de integração antes de ir para produção.\n2. Testes automatizados no Pytest dão confiança para refatorar sem medo de quebrar rotas existentes.\n3. Documentação automática OpenAPI acelera muito a integração com outros times.\n\nSeguindo firme na trilha de Engenharia de IA Aplicada (FDE). Próximo passo: Django REST Framework e filas com RabbitMQ.\n\n#FastAPI #Python #Pytest #Backend #AIEngineering"
+    },
+    {
+      "id": "post-drf-rabbitmq",
+      "afterDay": 22,
+      "title": "1 mês de jornada: APIs (FastAPI + DRF) e Filas Assíncronas com RabbitMQ",
+      "hook": "Completei o primeiro mês de estudos intensivos (4h/dia) na transição para Engenharia de IA e Backend — e entendi o papel das filas assíncronas em sistemas reais.",
+      "visualTip": "Mostre um print da interface web do RabbitMQ (Exchanges e Queues) rodando no Docker com mensagens sendo produzidas e consumidas.",
+      "outline": [
+        "O que muda quando você desacopla tarefas pesadas usando RabbitMQ (Exchanges Direct/Topic/Fanout) em vez de travar a requisição HTTP.",
+        "Comparativo prático rápido entre FastAPI e Django REST Framework.",
+        "Abertura oficial da busca por desafios e troca de ideias com recrutadores/devs Python."
+      ],
+      "copyText": "Completei 1 mês de imersão (4h/dia) focada em Engenharia de Software para IA Aplicada.\n\nNesse primeiro ciclo consolidei:\n• Python avançado, POO e Pytest\n• APIs modernas com FastAPI e Django REST Framework (DRF)\n• Mensageria assíncrona com RabbitMQ + Docker\n\nQuando uma aplicação precisa processar documentos ou chamar LLMs em escala, travar a requisição HTTP não escala — filas assíncronas com retries e controle de falhas são o que separa protótipo de produção.\n\nCódigo no GitHub e próximo passo: TypeScript, React/Next.js e meu primeiro grande sistema de portfólio.\n\n#Python #RabbitMQ #FastAPI #Django #EngenhariaDeSoftware"
+    },
+    {
+      "id": "post-fullstack-ts",
+      "afterDay": 41,
+      "title": "Por que um Engenheiro de IA / FDE também precisa dominar TypeScript e React/Next.js",
+      "hook": "Um modelo de IA sem uma interface operacional clara vira apenas um script no terminal que ninguém na empresa usa.",
+      "visualTip": "Print de uma tela limpa em React/Next.js + TypeScript consumindo uma API REST.",
+      "outline": [
+        "O perfil Forward Deployed Engineer (FDE) exige autonomia para entregar do backend à interface do operador.",
+        "Como TypeScript + SOLID + Jest trazem a mesma previsibilidade que o Pydantic/Pytest trazem no Python.",
+        "Anúncio: nos próximos 10 dias vou construir e publicar meu Projeto 1A (Enterprise AI Gateway)."
+      ],
+      "copyText": "Um sistema de IA sem uma interface clara para quem opera o negócio raramente sai da fase de teste.\n\nFechei o módulo de JavaScript/TypeScript, Node.js, React e Next.js (com princípios SOLID e testes no Jest) justamente para conseguir construir interfaces operacionais reais sobre backends em Python.\n\nNos próximos dias começo a construir meu primeiro sistema completo de portfólio: um Enterprise AI Gateway com FastAPI, RabbitMQ, fallback entre LLMs e dashboard em Next.js/TypeScript.\n\n#TypeScript #NextJS #React #FullStack #AIEngineer"
+    },
+    {
+      "id": "post-projeto-1a",
+      "afterDay": 51,
+      "title": "Entrega do Projeto 1A: Enterprise AI Gateway com Multi-LLM Fallback e Filas DLQ",
+      "hook": "O que acontece com o seu produto de IA quando a API da OpenAI cai ou dá timeout em horário de pico? Eu construí um Gateway para resolver exatamente isso.",
+      "visualTip": "Vídeo curto (30–45s) derrubando o provedor primário simulado e mostrando o failover automático para o provedor secundário + streaming SSE no painel Next.js.",
+      "outline": [
+        "Arquitetura: FastAPI + Pydantic v2 + Redis (idempotência) + RabbitMQ (retries + Dead-Letter Queue) + Next.js/TS.",
+        "Resultado prático: failover em < 400ms, zero webhooks duplicados e 100% testado com Pytest e mocks.",
+        "Link do repositório no GitHub com ADR-001 (Architecture Decision Record) e aviso transparente de dados sintéticos."
+      ],
+      "copyText": "O que acontece com uma operação de IA quando o provedor primário de LLM dá timeout ou retorna 503?\n\nAcabei de publicar o Projeto 1A do meu portfólio: um Enterprise AI Gateway & Async Event Router pensado para produção real.\n\nO que ele resolve:\n• Validação estrita de contratos com FastAPI + Pydantic v2\n• Idempotência via Redis para nunca processar o mesmo webhook duas vezes\n• Filas no RabbitMQ com retries exponenciais e Dead-Letter Queue (DLQ)\n• Roteamento Multi-LLM com fallback automático e streaming SSE em tempo real\n• Painel operacional em Next.js + TypeScript e 100% coberto por Pytest (com mocks)\n\nDocumentei as decisões técnicas em um ADR-001 no repositório (usando base 100% sintética).\n\nLink do GitHub nos comentários!\n\n#FastAPI #Python #RabbitMQ #AIEngineering #ForwardDeployedEngineer"
+    },
+    {
+      "id": "post-dados-databricks",
+      "afterDay": 64,
+      "title": "Sem dados confiáveis, IA só acelera erros: PostgreSQL, Window Functions e Databricks",
+      "hook": "Muita gente quer começar direto em agentes de IA, mas metade dos problemas em empresas reais se resolve com uma boa query SQL e um pipeline de dados limpo.",
+      "visualTip": "Diagrama simples da Arquitetura Medallion (Bronze -> Silver -> Gold) + um trecho de query com Window Function no PostgreSQL.",
+      "outline": [
+        "A lição que aparece em quase toda vaga de FDE: saber quando a resposta é SQL/Databricks e não uma LLM.",
+        "Como PostgreSQL, BigQuery, PySpark, Delta Lake e Unity Catalog estruturam a base de verdade antes da IA entrar.",
+        "Próximo passo: Discovery técnico, requisitos de negócio e automação omnichannel."
+      ],
+      "copyText": "Um dos maiores aprendizados analisando vagas de Forward Deployed Engineer (FDE) é saber quando NÃO usar um banco vetorial — e sim SQL puro e dados bem governados.\n\nConcluí a trilha de dados corporativos:\n• Modelagem e consultas avançadas em PostgreSQL (CTEs e Window Functions)\n• Consultas analíticas em BigQuery\n• Engenharia Lakehouse com Databricks, PySpark, Delta Lake, Unity Catalog e camadas Bronze/Silver/Gold\n\nIA em produção só é confiável quando a camada de dados por baixo dela é auditável.\n\n#PostgreSQL #SQL #Databricks #PySpark #DataEngineering #FDE"
+    },
+    {
+      "id": "post-n8n-discovery",
+      "afterDay": 73,
+      "title": "Discovery FDE + Low-Code (n8n) + Código: como escolher a ferramenta certa sem hype",
+      "hook": "Em campo com clientes reais, a pergunta nunca é 'qual ferramenta está na moda', mas 'o que entrega ROI seguro mais rápido sem criar dívida técnica'.",
+      "visualTip": "Print de um workflow limpo no n8n conectado a Redis, Webhook e API própria, com nó de tratamento de erro global.",
+      "outline": [
+        "Como o levantamento de requisitos (AS-IS -> TO-BE) evita automatizar um processo quebrado.",
+        "Quando usar n8n/WhatsApp/Redis para validar rápido e quando descer para APIs Python (Django/FastAPI).",
+        "Conexão de agentes no n8n com MCP e preparação para o Projeto 2A."
+      ],
+      "copyText": "Automatizar um processo bagunçado só faz o erro acontecer mais rápido.\n\nFinalizei a trilha de Engenharia de Requisitos (Discovery) + Orquestração avançada no n8n self-hosted (Webhooks, WhatsApp API, Redis, RAG visual e MCP).\n\nO padrão que funciona de verdade no B2B é híbrido:\n• Regras de negócio, auditoria e permissões ficam em código testável (Python/PostgreSQL)\n• Orquestração de canais, prototipagem rápida e alertas usam low-code bem governado com fallback humano.\n\nPróximo passo: colocar tudo junto no Projeto 2A.\n\n#n8n #AutomacaoB2B #FDE #Discovery #AIEngineering"
+    },
+    {
+      "id": "post-projeto-2a",
+      "afterDay": 82,
+      "title": "Entrega do Projeto 2A: Automação B2B Omnichannel, Databricks/SQL & Cálculo de ROI",
+      "hook": "Projetos de IA não são medidos pelo número de nós no workflow — são medidos por horas poupadas, redução de SLA e segurança operacional.",
+      "visualTip": "Fluxo completo (Diagrama + tela do painel/PostgreSQL mostrando a view de ROI e um caso sendo escalado para humano).",
+      "outline": [
+        "Como combinei Django REST Framework + PostgreSQL (Window Functions) + camadas Bronze/Silver/Gold + n8n + WhatsApp + Redis.",
+        "Regras determinísticas de corte: acima de determinado valor financeiro ou baixa confiança, o fluxo transfere automaticamente para revisão humana.",
+        "Documento de Discovery + cálculo transparente de ROI no repositório GitHub."
+      ],
+      "copyText": "Acabei de entregar o Projeto 2A do meu portfólio de Forward Deployed Engineering (FDE): um Motor de Automação B2B Omnichannel com cálculo real de SLA e ROI.\n\nArquitetura entregue (dados 100% sintéticos):\n• Discovery documentado (AS-IS -> TO-BE) e critérios de homologação (UAT)\n• Backend corporativo em Django REST Framework + PostgreSQL (com views de ROI usando Window Functions)\n• Pipeline analítico no padrão Medallion (Bronze, Silver e Gold)\n• Orquestração via n8n + Redis + WhatsApp com fallback determinístico para atendente humano em casos críticos\n\nRepositório completo e estudo de caso nos comentários.\n\n#FDE #Django #PostgreSQL #n8n #ROI #AIAutomation"
+    },
+    {
+      "id": "post-llm-llamaindex",
+      "afterDay": 92,
+      "title": "Além do ChatGPT: Multi-LLM (GPT, Gemini, Groq), Ollama local, LangChain e LlamaIndex",
+      "hook": "Empresas sérias raramente ficam presas a um único modelo de IA — escolher entre custo, latência e privacidade é trabalho de engenharia.",
+      "visualTip": "Print comparando uma mesma tarefa rodando via API (OpenAI/Gemini/Groq) e localmente com DeepSeek no Ollama.",
+      "outline": [
+        "Quando faz sentido usar modelos proprietários vs. modelos open-weight locais (Ollama/DeepSeek) por privacidade e custo.",
+        "Diferenças práticas entre LangChain (LCEL/Tools) e LlamaIndex (Query Engines/RAG sobre dados).",
+        "Preparação para o Projeto 3A: IDP + RAG Híbrido com RBAC."
+      ],
+      "copyText": "Um erro clássico em projetos de IA corporativa é usar o modelo mais caro para toda e qualquer tarefa.\n\nFechei a trilha profunda de NLP/Transformers, Engenharia de Prompt em produção, LangChain (LCEL), LlamaIndex, Groq, Hugging Face e modelos open-weight rodando localmente via Ollama.\n\nNa prática, cada camada pede uma estratégia: classificação rápida em modelos menores/locais, síntese complexa em modelos frontier e sempre saídas estruturadas (Structured Outputs) validadas em código.\n\nAgora entro na construção do Projeto 3A: IDP e RAG Híbrido Multi-Tenant com controle de acesso RBAC.\n\n#LLM #LangChain #LlamaIndex #Ollama #RAG #AppliedAI"
+    },
+    {
+      "id": "post-projeto-3a",
+      "afterDay": 102,
+      "title": "Entrega do Projeto 3A: Por que RAG ingênuo falha em produção (e como fiz com Hybrid Search + RBAC)",
+      "hook": "Busca vetorial pura funciona bem em demos, mas erra feio quando o usuário busca um código exato de cláusula ou SKU — e vaza dados se não houver filtro RBAC no banco.",
+      "visualTip": "Tabela comparativa de métricas (Recall@5, MRR, nDCG) entre Busca Vetorial Pura vs. Busca Híbrida (BM25 + pgvector) + Cross-Encoder Reranking.",
+      "outline": [
+        "Extração estruturada de tabelas e cláusulas de documentos complexos (IDP) com citações obrigatórias [doc_id, página].",
+        "Chunking Parent-Child + Busca Híbrida (BM25 + pgvector/Qdrant) + Reranking.",
+        "Segurança Multi-Tenant & RBAC: teste de bloqueio garantindo 0% de vazamento entre perfis de acesso."
+      ],
+      "copyText": "Por que tanto projeto de RAG morre antes de ir para produção?\n\nPor 3 motivos clássicos: busca vetorial pura erra códigos exatos (SKUs/cláusulas), chunks mal feitos quebram tabelas e falta controle de permissão por cargo (RBAC).\n\nNo Projeto 3A do meu portfólio construí uma Plataforma IDP & RAG Híbrido Multi-Tenant resolvendo os três:\n• Parsing documental preservando tabelas e citações literais (documento + página)\n• Chunking Parent-Child + Busca Híbrida (BM25 lexical + pgvector/Qdrant) + Cross-Encoder Reranking\n• Filtro obrigatório de tenant_id e cargo (RBAC) direto na consulta do banco\n• Benchmark reproduzível medindo Recall@5, MRR e nDCG (0% de vazamento nos testes de segurança)\n\nCódigo e estudo comparativo no GitHub!\n\n#RAG #HybridSearch #pgvector #IDP #AppliedAI #Security"
+    },
+    {
+      "id": "post-agentic-nl2sql",
+      "afterDay": 108,
+      "title": "Harness Engineering, MCP e NL2SQL: dando ferramentas reais (e limites) aos agentes",
+      "hook": "Autonomia sem trilhos em um agente de IA não é inovação — é risco operacional. O segredo está no Agent Harness.",
+      "visualTip": "Diagrama do fluxo de decisão de um agente no LangGraph escolhendo entre SQL (NL2SQL) e RAG, com camada de Guardrails.",
+      "outline": [
+        "O que aprendi sobre Context Engineering, Agent Skills, protocolo MCP e interoperabilidade A2A.",
+        "Como o padrão NL2SQL no LangGraph responde perguntas quantitativas exatas sem deixar a LLM 'chutar' números.",
+        "Próximo passo: Projeto 4A com servidor MCP próprio e aprovação Human-in-the-Loop."
+      ],
+      "copyText": "Dar acesso irrestrito a um agente de IA em uma empresa é receita para incidente.\n\nConcluí a formação em Agentic AI (Context Engineering, Guardrails, MCP, protocolo A2A e avaliação de trajetória) + 6 cases corporativos com Qdrant, agentes financeiros ReAct, NL2SQL em LangGraph e visão multimodal.\n\nO conceito mais valioso desse ciclo é Harness Engineering: cercar um modelo probabilístico com controles determinísticos (limites de passos, orçamento de tokens, SQL read-only e aprovação humana).\n\nAgora partindo para o código do Projeto 4A!\n\n#AgenticAI #LangGraph #MCP #NL2SQL #HarnessEngineering"
+    },
+    {
+      "id": "post-projeto-4a",
+      "afterDay": 118,
+      "title": "Entrega do Projeto 4A: Agent Harness em LangGraph, Servidores MCP & Human-in-the-Loop",
+      "hook": "Construí um sistema multiagente que audita faturas via SQL e contratos, usa servidores MCP próprios e PAUSA sozinho pedindo aprovação humana antes de qualquer ação acima da alçada.",
+      "visualTip": "Vídeo curto de 40s mostrando o grafo LangGraph pausando no checkpoint Human-in-the-Loop, o supervisor aprovando na tela e a retomada com trilha de auditoria.",
+      "outline": [
+        "Servidores MCP customizados expondo ferramenta NL2SQL read-only (bloqueando DROP/DELETE/UPDATE via validação) e ferramentas de ERP.",
+        "Persistência de estado (PostgresSaver/SqliteSaver) + limite rígido de iterações e orçamento de tokens.",
+        "Por que Human-in-the-Loop é o que destrava IA em setores regulados (bancos, seguradoras e saúde)."
+      ],
+      "copyText": "Como colocar agentes autônomos em fluxos financeiros sem medo de decisões destrutivas?\n\nAcabei de publicar o Projeto 4A: um Agent Harness Corporativo com LangGraph, Model Context Protocol (MCP) e Human-in-the-Loop.\n\nDestaques técnicos:\n• Servidores MCP próprios expondo consultas SQL (NL2SQL read-only com bloqueio determinístico de comandos de escrita) e ferramentas de auditoria\n• Roteador de intenção decidindo entre consulta SQL exata e busca documental\n• Persistência de estado permitindo pausar execuções de alto valor e só retomar após aprovação humana registrada em trilha de auditoria\n• Controle rígido de recursion_limit e orçamento de tokens por execução\n\nCódigo e diagrama do grafo no GitHub!\n\n#LangGraph #MCP #MultiAgent #HumanInTheLoop #FDE #AIEngineering"
+    },
+    {
+      "id": "post-projeto-5a",
+      "afterDay": 128,
+      "title": "Entrega do Projeto 5A: O 'Dia 2' da IA — Evals, Guardrails OWASP/LGPD e Langfuse",
+      "hook": "A maioria dos times testa IA no 'olhômetro'. Mas basta mudar uma frase do prompt para quebrar 15% das respostas em produção sem ninguém notar.",
+      "visualTip": "Print de um trace completo no Langfuse (custo, latência e passos) + relatório do Golden Dataset e testes bloqueando Prompt Injection.",
+      "outline": [
+        "Golden Dataset com 100 casos reais + LLM-as-a-Judge medindo Groundedness, Relevance e Tool Accuracy.",
+        "Guardrails alinhados ao OWASP LLM Top 10: bloqueio de Prompt Injection e mascaramento automático de CPF/cartão/e-mail (LGPD) antes de sair para a API.",
+        "Benchmark objetivo comparando Qualidade x Latência x Custo entre 3 modelos."
+      ],
+      "copyText": "Testar sistemas de IA apenas no 'olhômetro' é o jeito mais rápido de perder a confiança dos usuários em produção.\n\nPubliquei o Projeto 5A do meu portfólio: uma Suite de LLMOps, Evals e Segurança para aplicações agênticas.\n\nO que foi construído:\n• Guardrails OWASP LLM Top 10: bloqueio de Prompt Injection/Jailbreak e mascaramento automático de PII (CPF, e-mail, cartão — LGPD) antes de chamar provedores externos\n• Observabilidade com tracing completo (latência P95, tokens, versão de prompt e custo por execução)\n• Harness de avaliação com Golden Dataset + LLM-as-a-Judge e benchmark comparativo de 3 modelos (Qualidade x Custo x Latência)\n\nConfira o código e os resultados no GitHub!\n\n#LLMOps #Evals #OWASP #LGPD #Langfuse #AIEngineering"
+    },
+    {
+      "id": "post-docker-cicd",
+      "afterDay": 132,
+      "title": "CI/CD & DevSecOps para IA: Docker, Kubernetes e GitHub Actions",
+      "hook": "Se o seu projeto de IA só roda no seu notebook, ele ainda não é um produto de engenharia.",
+      "visualTip": "Print da aba Actions do GitHub com todos os jobs verdes (Lint, Bandit Security Scan, Pytest e Docker Build).",
+      "outline": [
+        "O que muda ao empacotar APIs de IA, PostgreSQL pgvector, Redis e RabbitMQ em Docker Multi-Stage e Kubernetes.",
+        "Pipeline automatizada no GitHub Actions validando qualidade de código, vulnerabilidades e testes a cada Pull Request.",
+        "Reta final: infraestrutura AWS na prática e Capstone FDE."
+      ],
+      "copyText": "Colocar um agente para rodar localmente é a parte fácil. Difícil é garantir builds reproduzíveis, segurança e deploy sem dor de cabeça.\n\nConcluí a trilha de Docker Multi-Stage, Docker Compose, Kubernetes e CI/CD com GitHub Actions (incluindo análise de vulnerabilidades de código com Bandit/Safety e gestão segura de Secrets).\n\nAgora entrando na reta final dos 150 dias: arquitetura de produção na AWS (ECS Fargate, IAM, VPC, WAF e CloudWatch) e o Projeto Capstone.\n\n#Docker #Kubernetes #GitHubActions #DevSecOps #CloudNative"
+    },
+    {
+      "id": "post-projeto-6a-capstone",
+      "afterDay": 150,
+      "title": "150 Dias, 600 Horas e 6 Sistemas de Produção: Entrega do Capstone FDE na AWS",
+      "hook": "Há 5 meses tracei um plano baseado em 32 vagas reais de Forward Deployed Engineer e Applied AI Engineer (Brasil e Europa). Hoje finalizo o Dia 150 com o 6º sistema rodando na AWS.",
+      "visualTip": "Carrossel ou vídeo de 60s mostrando a arquitetura completa na AWS (ECR -> ECS Fargate + ALB + WAF + CloudWatch) e o GitHub Actions bloqueando um PR quando a nota de Eval cai.",
+      "outline": [
+        "O Capstone 6A: CI/CD com AI Eval Quality Gate no GitHub Actions + Docker/K8s + AWS ECS Fargate + IAM Least-Privilege + CloudWatch/FinOps.",
+        "Retrospectiva dos 6 sistemas entregues no GitHub (AI Gateway, Automação B2B/Databricks, IDP/RAG Híbrido RBAC, Agent Harness MCP/NL2SQL, Suite LLMOps/OWASP e Deploy AWS).",
+        "Aberto para oportunidades como Forward Deployed Engineer (FDE) / Applied AI Engineer e projetos B2B."
+      ],
+      "copyText": "Dia 150/150 concluído (600 horas líquidas).\n\nQuando decidi migrar minha bagagem de operações críticas (NOC) e Engenharia de Software para Forward Deployed Engineering (FDE) e Engenharia de IA Aplicada, mapeei 32 vagas reais do Brasil e da Europa e construí 6 sistemas completos de produção:\n\n1. Enterprise AI Gateway (FastAPI, RabbitMQ DLQ, Redis, Multi-LLM Fallback, Next.js)\n2. Motor de Automação B2B & Dados (Django DRF, PostgreSQL, Databricks, n8n, WhatsApp, ROI)\n3. Plataforma IDP & RAG Híbrido Multi-Tenant com RBAC (BM25 + pgvector/Qdrant + Reranking)\n4. Agent Harness Corporativo (LangGraph, Servidores MCP, NL2SQL read-only, Human-in-the-Loop)\n5. Suite LLMOps & Segurança (Golden Datasets, LLM-as-a-Judge, OWASP/LGPD, Langfuse)\n6. Deploy Cloud-Native AWS (CI/CD GitHub Actions com AI Eval Gate, Docker, K8s, AWS ECS Fargate, WAF e CloudWatch)\n\nTodos os repositórios, ADRs e estudos de caso estão abertos no meu GitHub. Vamos conversar!\n\n#ForwardDeployedEngineer #AppliedAI #AWS #LangGraph #MCP #BuildInPublic"
+    }
+  ],
+  "jobMilestones": [
+    {
+      "id": "jobs-m1-backend-treino",
+      "afterDay": 22,
+      "stageLabel": "1º Desbloqueio · 1 Mês de Estudo (Modo Treino & Entrada)",
+      "mode": "Modo Treino + Vagas de Entrada Backend Python",
+      "roles": [
+        "Desenvolvedor Backend Python Júnior",
+        "Desenvolvedor de APIs / Integrações Júnior",
+        "Analista de Automação de Redes / TI (Python + NOC)",
+        "Estágio / Trainee em Engenharia de Software (Python)"
+      ],
+      "booleanSearchBr": "(\"Desenvolvedor Python\" OR \"Python Developer\" OR \"Backend Python\" OR \"Integrações\") AND (\"FastAPI\" OR \"Django\" OR \"API\" OR \"REST\") AND (\"Júnior\" OR \"Junior\" OR \"Trainee\" OR \"Estágio\")",
+      "booleanSearchGlobal": "(\"Junior Python Developer\" OR \"Backend Python\" OR \"Automation Engineer\") AND (\"FastAPI\" OR \"Django\" OR \"REST API\") AND (\"Remote\" OR \"LATAM\")",
+      "cvHeadline": "Desenvolvedor Backend Python Júnior | FastAPI, Django REST Framework, Pytest, RabbitMQ & Operações Críticas (NOC)",
+      "atsKeywords": [
+        "Python",
+        "FastAPI",
+        "Django REST Framework",
+        "Pydantic",
+        "Pytest",
+        "RabbitMQ",
+        "APIs REST",
+        "Git",
+        "GitHub",
+        "Linux",
+        "NOC / SLAs"
+      ],
+      "cvSteps": [
+        "Criar versão do currículo (1 página em PDF limpo, sem foto e sem gráficos de barrinha) com o título focado em Backend Python Júnior.",
+        "Na experiência atual (NOC), destacar monitoramento de SLAs, análise de incidentes críticos e scripts de automação — traduzindo operação para linguagem de engenharia.",
+        "Adicionar seção 'Projetos Técnicos (GitHub)' com as APIs desenvolvidas em FastAPI, Django DRF, testes Pytest e filas RabbitMQ.",
+        "Aplicar em 5 a 10 vagas reais esta semana no modo treino para testar taxa de resposta do currículo e mapear perguntas técnicas."
+      ],
+      "cvBullets": [
+        "Desenvolvimento de APIs REST assíncronas em Python utilizando FastAPI, Pydantic e Django REST Framework com autenticação JWT e documentação OpenAPI.",
+        "Implementação de mensageria assíncrona com RabbitMQ (protocolo AMQP) e cobertura de testes automatizados utilizando Pytest e Git/GitHub.",
+        "Experiência em ambiente corporativo de missão crítica (NOC Telecom), atuando com análise de causa raiz, indicadores de disponibilidade (SLAs) e resposta a incidentes em produção."
+      ]
+    },
+    {
+      "id": "jobs-m2-fullstack-gateway",
+      "afterDay": 51,
+      "stageLabel": "2º Desbloqueio · Entrega do Projeto 1A",
+      "mode": "Modo Combate: Backend Python, Full-Stack & AI Integrations Jr",
+      "roles": [
+        "Desenvolvedor Backend Python Júnior (Forte)",
+        "Desenvolvedor Full-Stack Júnior (Python + TypeScript/React)",
+        "Backend Engineer — AI Integrations Júnior",
+        "Desenvolvedor Node.js / TypeScript Júnior"
+      ],
+      "booleanSearchBr": "(\"Backend\" OR \"Full Stack\" OR \"Full-Stack\" OR \"AI Integrations\") AND (\"Python\" OR \"FastAPI\" OR \"Django\") AND (\"TypeScript\" OR \"React\" OR \"Next.js\" OR \"RabbitMQ\" OR \"LLM\") NOT (\"Sênior\" OR \"Senior\")",
+      "booleanSearchGlobal": "(\"Junior Backend Engineer\" OR \"Full Stack Engineer\" OR \"AI Integration Engineer\") AND (\"Python\" OR \"FastAPI\") AND (\"TypeScript\" OR \"React\" OR \"Next.js\")",
+      "cvHeadline": "Desenvolvedor Backend & Full-Stack Júnior | Python (FastAPI/Django), TypeScript, React/Next.js, RabbitMQ & Integrações de IA",
+      "atsKeywords": [
+        "Python",
+        "FastAPI",
+        "Django DRF",
+        "TypeScript",
+        "React",
+        "Next.js",
+        "Node.js",
+        "RabbitMQ",
+        "Redis",
+        "SSE Streaming",
+        "Pytest",
+        "Jest",
+        "Multi-LLM APIs"
+      ],
+      "cvSteps": [
+        "Atualizar o topo do currículo incluindo TypeScript, React/Next.js e o destaque do Projeto 1A com link direto para o GitHub.",
+        "Inserir os 3 bullets quantificados do Projeto 1A (failover < 400ms, idempotência no Redis, filas DLQ no RabbitMQ e 100% Pytest).",
+        "Validar que o README do Projeto 1A tem diagrama de arquitetura, ADR-001 e instruções claras de execução.",
+        "Iniciar candidaturas ativas para vagas remotas no Brasil (Backend Python Jr, Full-Stack Jr e AI Integrations)."
+      ],
+      "cvBullets": [
+        "Enterprise AI Gateway (Projeto 1A): Arquitetura full-stack em FastAPI + Pydantic v2 + Next.js/TypeScript com roteamento Multi-LLM (fallback automático < 400ms) e streaming em tempo real via Server-Sent Events (SSE).",
+        "Resiliência e Filas Assíncronas: Implementação de idempotência via Redis e processamento assíncrono no RabbitMQ com exponential backoff retry e Dead-Letter Queue (DLQ) para webhooks de alto volume.",
+        "Qualidade de Software: Suíte completa de testes unitários e de integração com Pytest (mocks de APIs externas) e Jest, seguindo princípios SOLID e fluxo de Pull Requests no GitHub."
+      ]
+    },
+    {
+      "id": "jobs-m3-fde-dados-automacao",
+      "afterDay": 82,
+      "stageLabel": "3º Desbloqueio · Entrega do Projeto 2A",
+      "mode": "Modo Combate: AI Automation, Dados Jr & Junior FDE (App/Automation)",
+      "roles": [
+        "Engenheiro de Automação com IA / AI Automation Engineer",
+        "Junior Forward Deployed Engineer (Application / Automation Track)",
+        "Consultor Técnico de IA / AI Implementation Engineer",
+        "Engenheiro de Dados Júnior (PostgreSQL / Databricks / PySpark)"
+      ],
+      "booleanSearchBr": "(\"Forward Deployed\" OR \"AI Automation\" OR \"Automação com IA\" OR \"Consultor de IA\" OR \"Engenheiro de Dados\") AND (\"Python\" OR \"n8n\" OR \"PostgreSQL\" OR \"Databricks\" OR \"SQL\")",
+      "booleanSearchGlobal": "(\"Junior Forward Deployed Engineer\" OR \"AI Automation Engineer\" OR \"AI Implementation Engineer\") AND (\"Python\" OR \"SQL\" OR \"n8n\" OR \"APIs\" OR \"Databricks\")",
+      "cvHeadline": "Forward Deployed & AI Automation Engineer (Jr) | Python, FastAPI/Django, PostgreSQL, Databricks, n8n & Integrações B2B",
+      "atsKeywords": [
+        "Forward Deployed Engineer",
+        "AI Automation",
+        "Python",
+        "FastAPI",
+        "Django DRF",
+        "PostgreSQL",
+        "Window Functions",
+        "Databricks",
+        "PySpark",
+        "Delta Lake",
+        "Unity Catalog",
+        "n8n",
+        "WhatsApp API",
+        "Redis",
+        "Discovery & ROI"
+      ],
+      "cvSteps": [
+        "Criar duas versões do currículo: Versão A (FDE / Automação IA) e Versão B (Engenharia de Dados Júnior com foco em PostgreSQL/Databricks).",
+        "Adicionar o Projeto 2A com foco em resultado de negócio (Discovery AS-IS/TO-BE, redução de SLA, transbordo humano e cálculo de ROI).",
+        "Criar a primeira versão do seu Currículo em Inglês (1 página) usando o modelo abaixo para começar a testar vagas LatAm Remote / Europa.",
+        "Aplicar para vagas de AI Automation, Junior FDE e Consultor Técnico de IA, além de usar o case 2A nas reuniões da Silex Solutions."
+      ],
+      "cvBullets": [
+        "Motor FDE de Automação B2B & Dados (Projeto 2A): Condução de discovery técnico (AS-IS/TO-BE), API corporativa em Django REST Framework + PostgreSQL (Window Functions) e orquestração omnichannel via n8n, Redis e WhatsApp com fallback humano.",
+        "Engenharia de Dados & Lakehouse: Construção de pipeline Medallion (Bronze, Silver e Gold) em Databricks/PySpark/Delta Lake com governança Unity Catalog para cálculo auditável de SLA e ROI operacional.",
+        "Ponte entre Negócio e Produção: Definição de critérios determinísticos de risco, documentação de homologação (UAT) e tradução de requisitos operacionais em software confiável."
+      ],
+      "englishCv": {
+        "headline": "Junior Forward Deployed & AI Automation Engineer | Python (FastAPI/Django), TypeScript, PostgreSQL, Databricks & B2B Integrations",
+        "summary": "Software Engineering undergraduate with hands-on background in mission-critical Telecom NOC operations (SLAs, incident response, root-cause analysis). Focused on Forward Deployed Engineering and Applied AI — bridging messy operational workflows and production systems using Python, FastAPI/Django, PostgreSQL, Databricks, TypeScript/Next.js, RabbitMQ, and n8n with measurable ROI.",
+        "bullets": [
+          "Built an end-to-end B2B Automation & Analytics engine (Django REST Framework, PostgreSQL Window Functions, Databricks Medallion pipeline, n8n + Redis + WhatsApp) featuring deterministic risk thresholds and human-in-the-loop escalation.",
+          "Architected a resilient Multi-LLM AI Gateway (FastAPI, Pydantic v2, RabbitMQ DLQ, Redis idempotency, Next.js/TypeScript) delivering automatic provider failover (< 400ms), SSE streaming, and 100% Pytest mock coverage.",
+          "Operated 24/7 critical network infrastructure in Telecom NOC, translating real-time telemetry and SLA bottlenecks into structured troubleshooting playbooks and operational automation."
+        ]
+      }
+    },
+    {
+      "id": "jobs-m4-applied-ai-rag",
+      "afterDay": 102,
+      "stageLabel": "4º Desbloqueio · Entrega do Projeto 3A",
+      "mode": "Modo Combate Total: Applied AI Engineer, GenAI/RAG & Jr FDE (Data Track)",
+      "roles": [
+        "Engenheiro de IA Júnior / Applied AI Engineer",
+        "Generative AI Engineer (RAG & LLMs)",
+        "Junior Forward Deployed AI Engineer — Data & Retrieval Track",
+        "Desenvolvedor de Inteligência Artificial (Python + RAG)"
+      ],
+      "booleanSearchBr": "(\"Engenheiro de IA\" OR \"AI Engineer\" OR \"Applied AI\" OR \"Generative AI\" OR \"GenAI\") AND (\"RAG\" OR \"LangChain\" OR \"LlamaIndex\" OR \"pgvector\" OR \"Python\")",
+      "booleanSearchGlobal": "(\"Junior AI Engineer\" OR \"Applied AI Engineer\" OR \"Junior Forward Deployed\") AND (\"RAG\" OR \"Embeddings\" OR \"Hybrid Search\" OR \"LangChain\" OR \"Python\")",
+      "cvHeadline": "Applied AI & Forward Deployed Engineer (Jr) | Python, FastAPI, LLMs, RAG Híbrido (BM25 + pgvector), IDP & Segurança RBAC",
+      "atsKeywords": [
+        "Applied AI Engineer",
+        "Generative AI",
+        "LLMs",
+        "RAG Híbrido",
+        "BM25",
+        "pgvector",
+        "Qdrant",
+        "Pinecone",
+        "Cross-Encoder Reranking",
+        "IDP",
+        "RBAC Multi-Tenant",
+        "LangChain",
+        "LlamaIndex",
+        "Structured Outputs",
+        "Recall@k / MRR"
+      ],
+      "cvSteps": [
+        "Promover 'Applied AI / RAG Híbrido / IDP / RBAC' para o topo do currículo (agora esse é seu principal diferencial técnico).",
+        "Destacar as métricas objetivas do Projeto 3A (Recall@5, MRR, nDCG e 0% de vazamento nos testes de permissão RBAC) — recrutadores de IA filtram por quem sabe medir RAG.",
+        "Atualizar o currículo em inglês com o case de Hybrid RAG + RBAC + IDP e aplicar para vagas Júnior/Pleno-início no Brasil e LatAm Remote.",
+        "Preparar pitch de 2 minutos explicando por que busca vetorial pura falha em códigos exatos/tabelas e como Hybrid Search + Reranking resolve."
+      ],
+      "cvBullets": [
+        "Plataforma IDP & RAG Híbrido Multi-Tenant (Projeto 3A): Extração estruturada de contratos e tabelas em PDF com citações obrigatórias [doc_id, página], chunking Parent-Child, busca híbrida (BM25 + pgvector/Qdrant) e Cross-Encoder Reranking.",
+        "Segurança de Dados em IA (RBAC/ABAC): Implementação de isolamento multi-tenant e filtragem obrigatória por cargo diretamente na consulta vetorial, atingindo 0% de vazamento em testes de acesso cruzado.",
+        "Avaliação Quantitativa & Multi-LLM: Benchmark reproduzível de recuperação (Recall@5, MRR, nDCG) e integração multi-provedor com OpenAI, Gemini, Groq, LangChain, LlamaIndex e modelos open-weight locais via Ollama."
+      ],
+      "englishCv": {
+        "headline": "Applied AI & Forward Deployed Engineer (Jr) | Python, FastAPI, Hybrid RAG (BM25 + pgvector), IDP, RBAC & Multi-LLM Systems",
+        "summary": "Applied AI & Forward Deployed Engineer combining Software Engineering, mission-critical Telecom NOC operations, and production Generative AI. Experienced in Intelligent Document Processing (IDP), Hybrid RAG architectures (BM25 + pgvector/Qdrant + Cross-Encoder Reranking), strict Multi-Tenant RBAC data isolation, and quantitative retrieval benchmarking.",
+        "bullets": [
+          "Engineered a Multi-Tenant IDP & Hybrid RAG platform (Python, FastAPI, LangChain, LlamaIndex, pgvector/Qdrant) combining Parent-Child chunking, BM25 + semantic search, and Cross-Encoder reranking with verifiable page citations.",
+          "Enforced database-level RBAC/ABAC security filters prior to LLM context injection, achieving 0% cross-tenant or cross-role leakage while benchmarking Recall@5, MRR, and nDCG.",
+          "Integrated proprietary and local open-weight models (OpenAI, Gemini, Groq, Ollama/DeepSeek) with strict Pydantic structured outputs and automatic provider failover."
+        ]
+      }
+    },
+    {
+      "id": "jobs-m5-agentic-llmops",
+      "afterDay": 118,
+      "stageLabel": "5º Desbloqueio · Entrega dos Projetos 4A & 5A",
+      "mode": "Júnior Avançado / Pleno-Ready: Agentic AI, FDE & LLMOps",
+      "roles": [
+        "Forward Deployed AI Engineer (FDE)",
+        "Agentic AI Engineer / Engenheiro de Agentes Autônomos",
+        "Generative AI Engineer (Júnior Avançado / Pleno)",
+        "AI Evaluation / LLMOps Engineer"
+      ],
+      "booleanSearchBr": "(\"Forward Deployed\" OR \"Agentic AI\" OR \"Agentes\" OR \"Generative AI Engineer\" OR \"Applied AI\") AND (\"LangGraph\" OR \"MCP\" OR \"Evals\" OR \"Guardrails\" OR \"Langfuse\")",
+      "booleanSearchGlobal": "(\"Forward Deployed Engineer\" OR \"Applied AI Engineer\" OR \"Agentic AI Engineer\") AND (\"LangGraph\" OR \"MCP\" OR \"Evals\" OR \"Langfuse\" OR \"Guardrails\")",
+      "cvHeadline": "Applied AI & Forward Deployed Engineer | Python, FastAPI, LangGraph, MCP, Multi-Agent Harness, RAG, LLMOps & Evals",
+      "atsKeywords": [
+        "Agent Harness",
+        "LangGraph",
+        "Model Context Protocol (MCP)",
+        "NL2SQL",
+        "Human-in-the-Loop",
+        "Multi-Agent Systems",
+        "LLMOps",
+        "Evals",
+        "Golden Datasets",
+        "LLM-as-a-Judge",
+        "Langfuse",
+        "OpenTelemetry",
+        "OWASP LLM",
+        "LGPD / GDPR"
+      ],
+      "cvSteps": [
+        "Incluir o Projeto 4A (Agent Harness em LangGraph + Servidores MCP + NL2SQL + HITL) no topo da seção de Projetos.",
+        "Assim que concluir o Projeto 5A (Dia 128), adicionar imediatamente a camada de LLMOps: Golden Datasets, LLM-as-a-Judge, Guardrails OWASP/LGPD e Tracing Langfuse.",
+        "Subir um vídeo curto de demonstração (Loom/YouTube não-listado ou público) no README e no currículo mostrando o agente pausando para aprovação humana e os traces no Langfuse.",
+        "Aplicar para vagas de nível Júnior Avançado e Pleno (empresas como EY, Itaú, Claro, Volkswagen, BIX, Extractta, Semantix, FullStack, TextYess, NXT)."
+      ],
+      "cvBullets": [
+        "Agent Harness Corporativo com LangGraph & MCP (Projeto 4A): Orquestração multiagente com servidores Model Context Protocol (MCP) próprios, ferramenta NL2SQL read-only (validação anti-escrita), controle de token budget/recursion_limit e checkpoint Human-in-the-Loop persistente.",
+        "LLMOps, Evals & Segurança OWASP/LGPD (Projeto 5A): Construção de Golden Datasets (100+ casos), avaliação automatizada (LLM-as-a-Judge, Groundedness, Tool Accuracy), tracing com Langfuse/OpenTelemetry, defesa contra Prompt Injection e mascaramento automático de PII.",
+        "Arquitetura RAG & Dados em Produção: Experiência combinada em Hybrid RAG (BM25 + pgvector/Qdrant + RBAC), FastAPI/Django DRF, PostgreSQL, Databricks, RabbitMQ e interfaces React/Next.js."
+      ],
+      "englishCv": {
+        "headline": "Applied AI & Forward Deployed Engineer | Python, FastAPI, LangGraph, MCP, Hybrid RAG, LLMOps, Evals & OWASP Guardrails",
+        "summary": "Forward Deployed & Applied AI Engineer specialized in taking agentic AI from prototype to reliable Day-2 production. Proven portfolio spanning Agent Harnesses (LangGraph + custom MCP servers + read-only NL2SQL + Human-in-the-Loop), Hybrid RAG with RBAC, automated Evaluation Pipelines (Golden Datasets, LLM-as-a-Judge, Langfuse), and OWASP/GDPR Guardrails.",
+        "bullets": [
+          "Built a production-grade Agent Harness (LangGraph, custom MCP servers, PostgreSQL checkpointer) combining read-only NL2SQL and Hybrid RAG with strict token budgets, loop caps, and Human-in-the-Loop approval gates.",
+          "Engineered an automated LLMOps & Security suite featuring 100+ Golden Dataset evals (LLM-as-a-Judge groundedness >= 90%), Langfuse/OpenTelemetry tracing, OWASP Prompt Injection defenses, and automated PII redaction (LGPD/GDPR).",
+          "Delivered Hybrid RAG (BM25 + pgvector/Qdrant + Cross-Encoder Reranking) with database-level Multi-Tenant RBAC isolation and measurable retrieval metrics (Recall@5, MRR, nDCG)."
+        ]
+      }
+    },
+    {
+      "id": "jobs-m6-fde-cloud-completo",
+      "afterDay": 150,
+      "stageLabel": "6º Desbloqueio · Formação Completa (Dia 150 / Capstone AWS)",
+      "mode": "Perfil Completo: FDE, Applied AI & Cloud/AI Solutions (Brasil, USD & Europa)",
+      "roles": [
+        "Forward Deployed AI Engineer (Brasil, LatAm Remote USD & Europa)",
+        "Applied AI Engineer / Generative AI Engineer (Júnior Avançado → Pleno)",
+        "Cloud & AI Solutions Engineer / Junior Solutions Architect (AWS + IA)",
+        "AI Platform / LLMOps & Cloud Engineer (Docker, K8s, AWS ECS)"
+      ],
+      "booleanSearchBr": "(\"Forward Deployed\" OR \"Applied AI\" OR \"AI Engineer\" OR \"Solutions Engineer\" OR \"GenAI\") AND (\"AWS\" OR \"Docker\" OR \"Kubernetes\" OR \"CI/CD\") AND (\"LangGraph\" OR \"RAG\" OR \"MCP\" OR \"LLM\")",
+      "booleanSearchGlobal": "(\"Forward Deployed Engineer\" OR \"Applied AI Engineer\" OR \"AI Solutions Engineer\") AND (\"Python\" AND \"AWS\" AND \"Docker\") AND (\"LangGraph\" OR \"RAG\" OR \"Evals\" OR \"MCP\")",
+      "cvHeadline": "Forward Deployed AI Engineer (FDE) | Applied AI Engineer | Python, FastAPI, LangGraph, MCP, RAG, LLMOps, Docker, K8s & AWS",
+      "atsKeywords": [
+        "Forward Deployed Engineer",
+        "Applied AI Engineer",
+        "Python",
+        "FastAPI",
+        "TypeScript",
+        "Next.js",
+        "PostgreSQL",
+        "pgvector",
+        "Databricks",
+        "LangGraph",
+        "MCP",
+        "Hybrid RAG",
+        "RBAC",
+        "Evals",
+        "Langfuse",
+        "OWASP LLM",
+        "GitHub Actions CI/CD",
+        "Docker",
+        "Kubernetes",
+        "AWS ECS Fargate",
+        "IAM",
+        "WAF",
+        "CloudWatch"
+      ],
+      "cvSteps": [
+        "Consolidar a versão final Master do Currículo (PT-BR e Inglês) listando os 4 projetos mais fortes no topo (Projetos 6A, 5A, 4A e 3A) + link do portfólio completo.",
+        "Destacar a esteira de CI/CD para IA (GitHub Actions + AI Eval Quality Gate bloqueando deploy com regressão) e o deploy na AWS ECS Fargate + WAF + CloudWatch.",
+        "Unir explicitamente sua vivência em NOC/Telecom + AWS + Observabilidade + IA para mirar também vagas de Cloud & AI Solutions Engineer (Microsoft, AWS partners, Google, Vertis, ByteDance).",
+        "Manter cadência semanal de candidaturas qualificadas (Brasil + Remoto USD + Europa) + abordagem direta a Hiring Managers com link de demo de 60 segundos."
+      ],
+      "cvBullets": [
+        "Plataforma Cloud-Native FDE na AWS (Projeto 6A Capstone): Containerização multi-stage (Docker/Compose), manifestos Kubernetes, pipeline CI/CD no GitHub Actions com DevSecOps (Bandit/Pytest) e AI Eval Quality Gate automatizado, e deploy serverless no Amazon ECS Fargate com ECR, ALB (HTTPS), IAM Least-Privilege, WAF e CloudWatch/FinOps.",
+        "Arquitetura Agêntica, RAG & LLMOps End-to-End: 6 sistemas completos em produção simulada cobrindo Agent Harness (LangGraph + MCP + NL2SQL + HITL), Hybrid RAG com RBAC (Recall@k/MRR), Guardrails OWASP/LGPD e observabilidade no Langfuse.",
+        "Engenharia Full-Stack, Dados & Operações Críticas: Domínio de Python (FastAPI/Django DRF), TypeScript/Next.js, PostgreSQL, Databricks e RabbitMQ, aliado à experiência real em operações de missão crítica (NOC/Telecom)."
+      ],
+      "englishCv": {
+        "headline": "Forward Deployed AI Engineer (FDE) | Applied AI Engineer | Python, FastAPI, LangGraph, MCP, Hybrid RAG, LLMOps, Docker, K8s & AWS",
+        "summary": "Forward Deployed & Applied AI Engineer with hands-on Telecom NOC mission-critical operations background and Software Engineering training. End-to-end builder across Python/FastAPI, TypeScript/Next.js, PostgreSQL/Databricks, Hybrid RAG with RBAC, LangGraph Agent Harnesses with custom MCP servers, automated CI/CD Eval Quality Gates, OWASP/GDPR Guardrails, and AWS ECS Fargate cloud deployments.",
+        "bullets": [
+          "Architected a Cloud-Native AI Platform (Docker Multi-Stage, Kubernetes, GitHub Actions CI/CD with Bandit/Pytest & automated AI Eval Quality Gate) deployed on AWS ECS Fargate with ECR, ALB, IAM least-privilege roles, WAF rate-limiting, and CloudWatch/FinOps alarms.",
+          "Built production Agent Harnesses (LangGraph, custom MCP servers, read-only NL2SQL, Human-in-the-Loop) and Hybrid RAG platforms (BM25 + pgvector/Qdrant + Cross-Encoder Reranking + strict Multi-Tenant RBAC).",
+          "Implemented Day-2 LLMOps using 100+ Golden Datasets, LLM-as-a-Judge benchmarks, Langfuse/OpenTelemetry tracing, OWASP Prompt Injection mitigation, and automated PII redaction (LGPD/GDPR)."
+        ]
+      }
     }
   ],
   "curation": {
