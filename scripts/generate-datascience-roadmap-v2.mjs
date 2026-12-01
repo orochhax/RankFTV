@@ -5,8 +5,18 @@ const scriptDir = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A
 const root = process.env.DATASCIENCE_PROJECT_ROOT ?? path.resolve(scriptDir, "..");
 const curriculumPath = process.env.DATASCIENCE_CURRICULUM_SOURCE
   ?? path.resolve(root, "data/evolution/udemy-curricula.json");
-const startDate = new Date(2026, 10, 23, 12);
-const minimumDailyMinutes = 240;
+const startDate = new Date(2026, 11, 2, 12);
+// Curva C aprovada: Sem 1-2 = 1h/dia, +30min/semana a partir da Sem 3 até teto de 3h30/dia (Sem 7+).
+const targetMinutesForDay = (day) => (day <= 10 ? 60 : Math.min(210, 90 + Math.floor((day - 11) / 5) * 30));
+// 6 itens já concluídos em 30/11 ficam preservados no Dia 01 sem descontar da meta de 1h de aulas novas.
+const preCompletedTaskIds = new Set([
+  "udemy-2411816-quiz-5699382",
+  "udemy-2411816-quiz-5699386",
+  "udemy-2411816-quiz-5699400",
+  "udemy-2411816-quiz-5699404",
+  "udemy-2411816-lecture-34656856",
+  "udemy-2411816-lecture-34656876",
+]);
 
 if (!fs.existsSync(curriculumPath)) {
   throw new Error(`Grade dos cursos não encontrada em: ${curriculumPath}`);
@@ -238,11 +248,11 @@ const selectedUnits = (course) => {
   return course.units.filter((unit) => (
     allowedSections.has(unit.sectionNumber)
     && !(unit.itemClass === "lecture" && rule.skipItems.has(unit.sequence))
-    && unit.durationMinutes <= minimumDailyMinutes
+    && unit.durationMinutes <= 240
   ));
 };
 
-// Plano de 150 dias úteis (600h): 93 dias de aulas cirúrgicas + 57 dias construindo os 6 Grandes Projetos FDE
+// Plano progressivo (Curva C: 1h -> 3h30/dia): aulas cirúrgicas + 6 Grandes Projetos FDE
 const plan = [
   ["p1", "course", "python-3-do-zero-ao-avancado"],
   ["p1", "course", "git-e-github"],
@@ -299,10 +309,18 @@ function consumeDate() {
   return current;
 }
 
+const taskIdForUnit = (unit) => `udemy-${unit.courseId}-${unit.itemClass}-${unit.itemId}`;
+const effectiveMinutes = (unit) => (preCompletedTaskIds.has(taskIdForUnit(unit)) ? 0 : unit.durationMinutes);
+const formatHourLabel = (minutes) => {
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  return m ? `${h}h${String(m).padStart(2, "0")}` : `${h}h`;
+};
+
 function taskForUnit(unit) {
   const prefix = `${unit.type} ${unit.sequence ?? "sem número"}`;
   return {
-    id: `udemy-${unit.courseId}-${unit.itemClass}-${unit.itemId}`,
+    id: taskIdForUnit(unit),
     label: `${prefix}: ${unit.title} — ${unit.durationText}`,
     kind: unit.type === "Quiz" ? "quiz" : unit.type === "Simulação" ? "simulacao" : "aula",
     durationMinutes: unit.durationMinutes,
@@ -333,7 +351,7 @@ function addStudyDay(units) {
     dayNumber,
     date: dateKey(date),
     weekday: weekdays[date.getDay()],
-    plannedMinutes: units.reduce((sum, unit) => sum + unit.durationMinutes, 0),
+    plannedMinutes: units.reduce((sum, unit) => sum + effectiveMinutes(unit), 0),
     phaseId,
     phaseTitle: info.title,
     kind: "study",
@@ -355,20 +373,21 @@ function addProject(entry) {
   const [phaseId, , projectSlug, projectDays, title] = entry;
   for (let index = 0; index < projectDays; index += 1) {
     const date = consumeDate();
+    const minutes = targetMinutesForDay(dayNumber);
     const isLastDay = index === projectDays - 1;
     const step = isLastDay ? "Documentação final executiva (PT/EN) e publicação no GitHub e LinkedIn" : projectSteps[index] ?? `Execução prática — Etapa ${index + 1}`;
     const task = {
       id: `projeto-${projectSlug}-${String(index + 1).padStart(2, "0")}`,
-      label: `Etapa ${index + 1}/${projectDays}: ${step} — 4h`,
+      label: `Etapa ${index + 1}/${projectDays}: ${step} — ${formatHourLabel(minutes)}`,
       kind: "entrega",
-      durationMinutes: 240,
+      durationMinutes: minutes,
     };
     days.push({
       id: `dia-${String(dayNumber).padStart(3, "0")}`,
       dayNumber,
       date: dateKey(date),
       weekday: weekdays[date.getDay()],
-      plannedMinutes: 240,
+      plannedMinutes: minutes,
       phaseId,
       phaseTitle: phaseInfo[phaseId].title,
       kind: "project",
@@ -394,14 +413,16 @@ for (const entry of plan) {
   const course = catalog.get(key);
   if (!course) throw new Error(`Curso sem grade cadastrada: ${key}`);
   for (const unit of selectedUnits(course)) {
-    const currentMinutes = studyBuffer.reduce((sum, item) => sum + item.durationMinutes, 0);
-    if (currentMinutes + unit.durationMinutes > 247 && currentMinutes >= 231) {
+    const target = targetMinutesForDay(dayNumber);
+    const currentMinutes = studyBuffer.reduce((sum, item) => sum + effectiveMinutes(item), 0);
+    const unitMinutes = effectiveMinutes(unit);
+    if (currentMinutes + unitMinutes > target + 7 && currentMinutes >= target - 7) {
       addStudyDay(studyBuffer);
       studyBuffer = [{ ...unit, phaseId }];
       releasePendingProjects();
     } else {
       studyBuffer.push({ ...unit, phaseId });
-      if (currentMinutes + unit.durationMinutes >= minimumDailyMinutes) {
+      if (currentMinutes + unitMinutes >= target) {
         addStudyDay(studyBuffer);
         studyBuffer = [];
         releasePendingProjects();
@@ -411,13 +432,14 @@ for (const entry of plan) {
 }
 
 if (studyBuffer.length) {
-  const remainingMinutes = studyBuffer.reduce((sum, unit) => sum + unit.durationMinutes, 0);
+  const remainingMinutes = studyBuffer.reduce((sum, unit) => sum + effectiveMinutes(unit), 0);
+  const tailTarget = targetMinutesForDay(dayNumber);
   const previousDay = days.at(-1);
   if (
-    remainingMinutes < minimumDailyMinutes
+    remainingMinutes < tailTarget
     && previousDay?.kind === "study"
     && previousDay.phaseId === studyBuffer[0].phaseId
-    && previousDay.plannedMinutes + remainingMinutes <= 300
+    && previousDay.plannedMinutes + remainingMinutes <= tailTarget + 60
   ) {
     days.pop();
     dayNumber -= 1;
@@ -444,6 +466,8 @@ const phaseStats = Object.entries(phaseInfo).map(([id, info]) => {
   };
 });
 
+const totalPlannedMinutes = days.reduce((total, day) => total + day.plannedMinutes, 0);
+const totalPlannedHours = Math.round(totalPlannedMinutes / 60);
 const projectEndDay = (projectSlug) => days.filter((day) => day.projectSlug === projectSlug).at(-1)?.dayNumber ?? days.length;
 const lastDayForCourse = (courseSlug, sectionTitle) => {
   const course = catalog.get(courseSlug);
@@ -549,7 +573,7 @@ const careerMilestones = [
     id: "m6",
     afterDay: projectEndDay("enterprise-deploy-aws"),
     title: "Marco 6 · Formação Completa: FDE & Applied AI Engineer Cloud-Native (AWS & CI/CD)",
-    rationale: "Projeto 6A (Capstone) e todos os 150 dias concluídos: Plataforma completa conteinerizada (Docker/K8s) com CI/CD e Eval Gate no GitHub Actions implantada na AWS (ECS Fargate).",
+    rationale: `Projeto 6A (Capstone) e todos os ${days.length} dias úteis concluídos: Plataforma completa conteinerizada (Docker/K8s) com CI/CD e Eval Gate no GitHub Actions implantada na AWS (ECS Fargate).`,
     linkedinTitle: "Forward Deployed AI Engineer (FDE) | Applied AI Engineer | Python, FastAPI, LangGraph, MCP, RAG, LLMOps, Docker & AWS",
     linkedinAbout: "Forward Deployed AI Engineer (FDE) e Engenheiro de IA Aplicada com vivência real em operações de missão crítica (NOC) e formação em Engenharia de Software. Especialista em traduzir processos de negócio complexos em sistemas agênticos, pipelines de dados e arquiteturas RAG que operam em produção com segurança, observabilidade e ROI comprovado.\n\nO que entrego de ponta a ponta:\n• Discovery Técnico & Arquitetura FDE: mapeamento de processos, decisão entre automação determinística vs. IA probabilística, especificações técnicas (ADRs) e mensuração de impacto financeiro (ROI).\n• Engenharia de IA, RAG & IDP: ingestão documental complexa, busca híbrida (BM25 + pgvector/Qdrant), Cross-Encoder Reranking, isolamento Multi-Tenant com RBAC e consultas Text-to-SQL (NL2SQL).\n• Harness Engineering & Sistemas Multiagentes: orquestração com LangGraph, desenvolvimento de servidores Model Context Protocol (MCP), roteamento multi-LLM (OpenAI, Anthropic, Gemini, Groq, Ollama) e fluxos Human-in-the-Loop.\n• LLMOps, Segurança & Cloud AWS: suítes de testes e avaliação contínua (Pytest, Golden Datasets, LLM-as-a-Judge) integradas ao CI/CD (GitHub Actions), Guardrails OWASP LLM / LGPD, tracing com Langfuse/OpenTelemetry e deploy conteinerizado (Docker, Kubernetes, AWS ECS Fargate, ECR, S3, IAM, WAF e CloudWatch).",
   },
@@ -585,15 +609,15 @@ const careerPosts = [
   {
     id: "post-drf-rabbitmq",
     afterDay: lastDayForCourse("rabbitmq-na-pratica"),
-    title: "1 mês de jornada: APIs (FastAPI + DRF) e Filas Assíncronas com RabbitMQ",
-    hook: "Completei o primeiro mês de estudos intensivos (4h/dia) na transição para Engenharia de IA e Backend — e entendi o papel das filas assíncronas em sistemas reais.",
+    title: "1º Ciclo de Backend: APIs (FastAPI + DRF) e Filas Assíncronas com RabbitMQ",
+    hook: "Concluí o primeiro grande ciclo de estudos na transição para Engenharia de IA e Backend — e entendi na prática o papel das filas assíncronas em sistemas reais.",
     visualTip: "Mostre um print da interface web do RabbitMQ (Exchanges e Queues) rodando no Docker com mensagens sendo produzidas e consumidas.",
     outline: [
       "O que muda quando você desacopla tarefas pesadas usando RabbitMQ (Exchanges Direct/Topic/Fanout) em vez de travar a requisição HTTP.",
       "Comparativo prático rápido entre FastAPI e Django REST Framework.",
       "Abertura oficial da busca por desafios e troca de ideias com recrutadores/devs Python.",
     ],
-    copyText: "Completei 1 mês de imersão (4h/dia) focada em Engenharia de Software para IA Aplicada.\n\nNesse primeiro ciclo consolidei:\n• Python avançado, POO e Pytest\n• APIs modernas com FastAPI e Django REST Framework (DRF)\n• Mensageria assíncrona com RabbitMQ + Docker\n\nQuando uma aplicação precisa processar documentos ou chamar LLMs em escala, travar a requisição HTTP não escala — filas assíncronas com retries e controle de falhas são o que separa protótipo de produção.\n\nCódigo no GitHub e próximo passo: TypeScript, React/Next.js e meu primeiro grande sistema de portfólio.\n\n#Python #RabbitMQ #FastAPI #Django #EngenhariaDeSoftware",
+    copyText: "Concluí o primeiro grande ciclo da minha formação em Engenharia de Software para IA Aplicada.\n\nNessa etapa consolidei:\n• Python avançado, POO e Pytest\n• APIs modernas com FastAPI e Django REST Framework (DRF)\n• Mensageria assíncrona com RabbitMQ + Docker\n\nQuando uma aplicação precisa processar documentos ou chamar LLMs em escala, travar a requisição HTTP não escala — filas assíncronas com retries e controle de falhas são o que separa protótipo de produção.\n\nCódigo no GitHub e próximo passo: TypeScript, React/Next.js e meu primeiro grande sistema de portfólio.\n\n#Python #RabbitMQ #FastAPI #Django #EngenhariaDeSoftware",
   },
   {
     id: "post-fullstack-ts",
@@ -736,20 +760,20 @@ const careerPosts = [
       "Pipeline automatizada no GitHub Actions validando qualidade de código, vulnerabilidades e testes a cada Pull Request.",
       "Reta final: infraestrutura AWS na prática e Capstone FDE.",
     ],
-    copyText: "Colocar um agente para rodar localmente é a parte fácil. Difícil é garantir builds reproduzíveis, segurança e deploy sem dor de cabeça.\n\nConcluí a trilha de Docker Multi-Stage, Docker Compose, Kubernetes e CI/CD com GitHub Actions (incluindo análise de vulnerabilidades de código com Bandit/Safety e gestão segura de Secrets).\n\nAgora entrando na reta final dos 150 dias: arquitetura de produção na AWS (ECS Fargate, IAM, VPC, WAF e CloudWatch) e o Projeto Capstone.\n\n#Docker #Kubernetes #GitHubActions #DevSecOps #CloudNative",
+    copyText: `Colocar um agente para rodar localmente é a parte fácil. Difícil é garantir builds reproduzíveis, segurança e deploy sem dor de cabeça.\n\nConcluí a trilha de Docker Multi-Stage, Docker Compose, Kubernetes e CI/CD com GitHub Actions (incluindo análise de vulnerabilidades de código com Bandit/Safety e gestão segura de Secrets).\n\nAgora entrando na reta final dos ${days.length} dias úteis: arquitetura de produção na AWS (ECS Fargate, IAM, VPC, WAF e CloudWatch) e o Projeto Capstone.\n\n#Docker #Kubernetes #GitHubActions #DevSecOps #CloudNative`,
   },
   {
     id: "post-projeto-6a-capstone",
     afterDay: projectEndDay("enterprise-deploy-aws"),
-    title: "150 Dias, 600 Horas e 6 Sistemas de Produção: Entrega do Capstone FDE na AWS",
-    hook: "Há 5 meses tracei um plano baseado em 32 vagas reais de Forward Deployed Engineer e Applied AI Engineer (Brasil e Europa). Hoje finalizo o Dia 150 com o 6º sistema rodando na AWS.",
+    title: `${days.length} Dias, ${totalPlannedHours} Horas e 6 Sistemas de Produção: Entrega do Capstone FDE na AWS`,
+    hook: `Tracei um plano baseado em 32 vagas reais de Forward Deployed Engineer e Applied AI Engineer (Brasil e Europa). Hoje finalizo o Dia ${days.length} com o 6º sistema rodando na AWS.`,
     visualTip: "Carrossel ou vídeo de 60s mostrando a arquitetura completa na AWS (ECR -> ECS Fargate + ALB + WAF + CloudWatch) e o GitHub Actions bloqueando um PR quando a nota de Eval cai.",
     outline: [
       "O Capstone 6A: CI/CD com AI Eval Quality Gate no GitHub Actions + Docker/K8s + AWS ECS Fargate + IAM Least-Privilege + CloudWatch/FinOps.",
       "Retrospectiva dos 6 sistemas entregues no GitHub (AI Gateway, Automação B2B/Databricks, IDP/RAG Híbrido RBAC, Agent Harness MCP/NL2SQL, Suite LLMOps/OWASP e Deploy AWS).",
       "Aberto para oportunidades como Forward Deployed Engineer (FDE) / Applied AI Engineer e projetos B2B.",
     ],
-    copyText: "Dia 150/150 concluído (600 horas líquidas).\n\nQuando decidi migrar minha bagagem de operações críticas (NOC) e Engenharia de Software para Forward Deployed Engineering (FDE) e Engenharia de IA Aplicada, mapeei 32 vagas reais do Brasil e da Europa e construí 6 sistemas completos de produção:\n\n1. Enterprise AI Gateway (FastAPI, RabbitMQ DLQ, Redis, Multi-LLM Fallback, Next.js)\n2. Motor de Automação B2B & Dados (Django DRF, PostgreSQL, Databricks, n8n, WhatsApp, ROI)\n3. Plataforma IDP & RAG Híbrido Multi-Tenant com RBAC (BM25 + pgvector/Qdrant + Reranking)\n4. Agent Harness Corporativo (LangGraph, Servidores MCP, NL2SQL read-only, Human-in-the-Loop)\n5. Suite LLMOps & Segurança (Golden Datasets, LLM-as-a-Judge, OWASP/LGPD, Langfuse)\n6. Deploy Cloud-Native AWS (CI/CD GitHub Actions com AI Eval Gate, Docker, K8s, AWS ECS Fargate, WAF e CloudWatch)\n\nTodos os repositórios, ADRs e estudos de caso estão abertos no meu GitHub. Vamos conversar!\n\n#ForwardDeployedEngineer #AppliedAI #AWS #LangGraph #MCP #BuildInPublic",
+    copyText: `Dia ${days.length}/${days.length} concluído (${totalPlannedHours} horas líquidas).\n\nQuando decidi migrar minha bagagem de operações críticas (NOC) e Engenharia de Software para Forward Deployed Engineering (FDE) e Engenharia de IA Aplicada, mapeei 32 vagas reais do Brasil e da Europa e construí 6 sistemas completos de produção:\n\n1. Enterprise AI Gateway (FastAPI, RabbitMQ DLQ, Redis, Multi-LLM Fallback, Next.js)\n2. Motor de Automação B2B & Dados (Django DRF, PostgreSQL, Databricks, n8n, WhatsApp, ROI)\n3. Plataforma IDP & RAG Híbrido Multi-Tenant com RBAC (BM25 + pgvector/Qdrant + Reranking)\n4. Agent Harness Corporativo (LangGraph, Servidores MCP, NL2SQL read-only, Human-in-the-Loop)\n5. Suite LLMOps & Segurança (Golden Datasets, LLM-as-a-Judge, OWASP/LGPD, Langfuse)\n6. Deploy Cloud-Native AWS (CI/CD GitHub Actions com AI Eval Gate, Docker, K8s, AWS ECS Fargate, WAF e CloudWatch)\n\nTodos os repositórios, ADRs e estudos de caso estão abertos no meu GitHub. Vamos conversar!\n\n#ForwardDeployedEngineer #AppliedAI #AWS #LangGraph #MCP #BuildInPublic`,
   },
 ];
 
@@ -757,7 +781,7 @@ const jobMilestones = [
   {
     id: "jobs-m1-backend-treino",
     afterDay: lastDayForCourse("rabbitmq-na-pratica"),
-    stageLabel: "1º Desbloqueio · 1 Mês de Estudo (Modo Treino & Entrada)",
+    stageLabel: "1º Desbloqueio · Base Backend & Filas (Modo Treino & Entrada)",
     mode: "Modo Treino + Vagas de Entrada Backend Python",
     roles: [
       "Desenvolvedor Backend Python Júnior",
@@ -897,7 +921,7 @@ const jobMilestones = [
     atsKeywords: ["Agent Harness", "LangGraph", "Model Context Protocol (MCP)", "NL2SQL", "Human-in-the-Loop", "Multi-Agent Systems", "LLMOps", "Evals", "Golden Datasets", "LLM-as-a-Judge", "Langfuse", "OpenTelemetry", "OWASP LLM", "LGPD / GDPR"],
     cvSteps: [
       "Incluir o Projeto 4A (Agent Harness em LangGraph + Servidores MCP + NL2SQL + HITL) no topo da seção de Projetos.",
-      "Assim que concluir o Projeto 5A (Dia 128), adicionar imediatamente a camada de LLMOps: Golden Datasets, LLM-as-a-Judge, Guardrails OWASP/LGPD e Tracing Langfuse.",
+      `Assim que concluir o Projeto 5A (Dia ${projectEndDay("evals-guardrails")}), adicionar imediatamente a camada de LLMOps: Golden Datasets, LLM-as-a-Judge, Guardrails OWASP/LGPD e Tracing Langfuse.`,
       "Subir um vídeo curto de demonstração (Loom/YouTube não-listado ou público) no README e no currículo mostrando o agente pausando para aprovação humana e os traces no Langfuse.",
       "Aplicar para vagas de nível Júnior Avançado e Pleno (empresas como EY, Itaú, Claro, Volkswagen, BIX, Extractta, Semantix, FullStack, TextYess, NXT).",
     ],
@@ -919,7 +943,7 @@ const jobMilestones = [
   {
     id: "jobs-m6-fde-cloud-completo",
     afterDay: projectEndDay("enterprise-deploy-aws"),
-    stageLabel: "6º Desbloqueio · Formação Completa (Dia 150 / Capstone AWS)",
+    stageLabel: `6º Desbloqueio · Formação Completa (Dia ${days.length} / Capstone AWS)`,
     mode: "Perfil Completo: FDE, Applied AI & Cloud/AI Solutions (Brasil, USD & Europa)",
     roles: [
       "Forward Deployed AI Engineer (Brasil, LatAm Remote USD & Europa)",
