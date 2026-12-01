@@ -1078,3 +1078,89 @@
 @media (max-width: 1050px) { .evo-ds-overview { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 760px) { .evo-phase-grid, .evo-career-grid { grid-template-columns: 1fr; }.evo-roadmap-project-callout, .evo-linkedin-skill-alert { grid-template-columns: auto 1fr; }.evo-roadmap-project-callout a, .evo-linkedin-skill-alert a { grid-column: 2; justify-self: start; } }
 @media (max-width: 520px) { .evo-ds-overview { grid-template-columns: 1fr; }.evo-ds-overview article { min-height: auto; } }
+
+/* Painel diário integrado: Aulas + LinkedIn + Vagas & Currículo */
+.evo-day-summary-main { display: grid; gap: 4px; min-width: 0; }
+.evo-day-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.evo-day-badges { display: flex; flex-wrap: wrap; gap: 5px; }
+.evo-badge { padding: 3px 8px; border-radius: 999px; font-size: 9px; font-weight: 800; letter-spacing: .03em; white-space: nowrap; }
+.evo-badge.is-project { color: #6c43c0; background: #eee8fb; border: 1px solid #d5c5f5; }
+.evo-badge.is-bio { color: #0a66c2; background: #e8f3ff; border: 1px solid #b3d5fa; }
+.evo-badge.is-skill { color: #0f5eae; background: #eef6ff; border: 1px solid #c3dcf7; }
+.evo-badge.is-post { color: #8c4d08; background: #fff5e3; border: 1px solid #f0d29c; }
+.evo-badge.is-jobs { color: #0f6f4b; background: #e8faf2; border: 1px solid #a9e3cb; }
+.evo-badge.is-friday { color: #176961; background: #e8f8f6; border: 1px solid #b2e2dc; }
+
+.evo-day-block { margin-top: 14px; padding-top: 14px; border-top: 1px solid #e7edf5; }
+.evo-day-block:first-child { margin-top: 4px; padding-top: 8px; border-top: 0; }
+.evo-day-block-head { margin-bottom: 10px; display: flex; align-items: center; gap: 7px; color: var(--evo-blue-dark); font-size: 10px; font-weight: 850; letter-spacing: .1em; }
+.evo-day-block.is-linkedin .evo-day-block-head { color: #0a66c2; }
+.evo-day-block.is-jobs .evo-day-block-head, .evo-day-block.is-friday .evo-day-block-head { color: #0f6f4b; }
+
+.evo-course-bar { padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; gap: 14px; border: 1px solid #dbe7f7; border-radius: 10px; background: #f8fbff; }
+.evo-course-bar h3 { margin: 2px 0 0; color: var(--evo-ink); font-size: 13px; letter-spacing: 0; text-transform: none; }
+.evo-course-bar a { padding: 7px 11px; display: inline-flex; align-items: center; gap: 5px; border: 1px solid #b9d2f7; border-radius: 8px; color: var(--evo-blue-dark); background: #fff; font-size: 10px; font-weight: 800; white-space: nowrap; }
+.evo-course-bar a:hover { border-color: var(--evo-blue); background: #eef5ff; }
+
+.evo-career-action-card { margin-bottom: 10px; padding: 14px 16px; border: 1px solid #c7ddf6; border-radius: 12px; background: #f5faff; display: grid; gap: 10px; }
+.evo-career-action-card.is-post { border-color: #eed6a7; background: #fffbf2; }
+.evo-career-action-card.is-done-card { border-color: #a9dfc7; background: #f4fcf8; }
+.evo-career-action-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.evo-action-check { padding: 0 !important; font-size: 12px !important; }
+.evo-action-check strong { display: inline-flex; align-items: center; gap: 6px; color: #10213d; font-size: 12px; }
+.evo-career-action-desc { margin: 0; color: var(--evo-muted); font-size: 11px; line-height: 1.5; }
+.evo-card-kicker { color: #0a66c2; font-size: 10px; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
+.evo-btn-group { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+
+.evo-action-link { padding: 6px 10px; display: inline-flex; align-items: center; gap: 5px; border: 1px solid #b1d0f2; border-radius: 8px; color: #0a66c2; background: #fff; font-size: 10px; font-weight: 800; white-space: nowrap; }
+.evo-action-link:hover { border-color: #0a66c2; background: #eef6ff; }
+.evo-mini-copy { padding: 6px 9px; display: inline-flex; align-items: center; gap: 5px; border: 1px solid #cfdbe9; border-radius: 8px; color: #314764; background: #fff; font-size: 10px; font-weight: 750; cursor: pointer; white-space: nowrap; }
+.evo-mini-copy:hover { border-color: var(--evo-blue); color: var(--evo-blue-dark); }
+
+.evo-copy-box { padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border: 1px solid #dbe6f4; border-radius: 9px; background: #fff; }
+.evo-copy-box > div { display: grid; gap: 3px; min-width: 0; }
+.evo-copy-box small { color: var(--evo-muted); font-size: 9px; font-weight: 800; letter-spacing: .07em; }
+.evo-copy-box strong { color: #10213d; font-size: 11px; line-height: 1.45; }
+.evo-copy-box button { flex: 0 0 auto; padding: 6px 10px; display: inline-flex; align-items: center; gap: 5px; border: 1px solid #c7d7eb; border-radius: 8px; color: #2a466b; background: #f6f9fd; font-size: 10px; font-weight: 750; cursor: pointer; white-space: nowrap; }
+.evo-copy-box button:hover { border-color: var(--evo-blue); color: var(--evo-blue-dark); }
+.evo-copy-box.is-multiline { align-items: flex-start; flex-direction: column; }
+.evo-copy-box.is-multiline p { margin: 0; color: #2b3b52; font-size: 11px; line-height: 1.55; white-space: pre-line; }
+
+.evo-inline-details { border: 1px solid #dbe6f4; border-radius: 9px; background: #fff; padding: 8px 12px; }
+.evo-inline-details > summary { padding: 2px 0; display: block; color: var(--evo-blue-dark); font-size: 11px; font-weight: 750; cursor: pointer; }
+.evo-inline-details[open] > summary { margin-bottom: 10px; }
+.evo-inline-details.is-english-cv { border-color: #b9dfd0; background: #f7fdfb; }
+.evo-inline-details.is-english-cv > summary { color: #0f6f4b; }
+
+.evo-skill-action-list { display: grid; gap: 6px; }
+.evo-skill-action-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 8px; border-radius: 8px; background: #fff; border: 1px solid #e1ebf7; }
+.evo-skill-action-row label { padding: 0 !important; flex: 1; }
+.evo-skill-action-row em { color: var(--evo-muted); font-style: normal; }
+
+.evo-post-hook, .evo-post-visual { margin: 0; color: #3a4659; font-size: 11px; line-height: 1.5; }
+.evo-post-outline { margin: 0; padding-left: 18px; display: grid; gap: 4px; color: #4c596d; font-size: 11px; line-height: 1.45; }
+
+.evo-jobs-card, .evo-friday-card { padding: 15px 16px; border: 1px solid #b4e2cf; border-radius: 12px; background: #f3fcf8; display: grid; gap: 12px; }
+.evo-jobs-header h4 { margin: 4px 0 8px; color: #0f2920; font-size: 14px; }
+.evo-role-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.evo-role-chips span { padding: 5px 9px; border-radius: 8px; color: #0e5f40; background: #fff; border: 1px solid #b8e3d1; font-size: 10px; font-weight: 750; }
+.evo-jobs-search-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.evo-job-btn { padding: 8px 12px; display: inline-flex; align-items: center; gap: 6px; border-radius: 8px; font-size: 11px; font-weight: 800; white-space: nowrap; }
+.evo-job-btn.is-primary { color: #fff; background: #0f7651; border: 1px solid #0f7651; }
+.evo-job-btn.is-primary:hover { background: #0b5d3f; }
+.evo-job-btn.is-secondary { color: #0f6f4b; background: #fff; border: 1px solid #9fd8c1; }
+.evo-job-btn.is-secondary:hover { background: #e8faf2; }
+
+.evo-cv-guide { display: grid; gap: 10px; padding-top: 10px; border-top: 1px solid #cdebdc; }
+.evo-cv-section-title { display: flex; align-items: center; gap: 7px; color: #0e4f37; font-size: 12px; }
+.evo-cv-bullets-box { padding: 10px 12px; border: 1px solid #d5ebe1; border-radius: 9px; background: #fff; display: grid; gap: 8px; }
+.evo-cv-bullets-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.evo-cv-bullets-head small, .evo-cv-checklist > small { color: var(--evo-muted); font-size: 9px; font-weight: 800; letter-spacing: .07em; }
+.evo-cv-bullets-box ul, .evo-english-cv-body ul { margin: 0; padding-left: 16px; display: grid; gap: 6px; color: #2b3b52; font-size: 11px; line-height: 1.5; }
+.evo-cv-checklist { display: grid; gap: 3px; padding: 10px 12px; border: 1px solid #d5ebe1; border-radius: 9px; background: #fff; }
+.evo-english-cv-body { display: grid; gap: 8px; font-size: 11px; line-height: 1.5; color: #243832; }
+.evo-english-cv-body p { margin: 0; }
+
+@media (max-width: 760px) {
+  .evo-course-bar, .evo-copy-box, .evo-skill-action-row { flex-direction: column; align-items: flex-start; }
+}

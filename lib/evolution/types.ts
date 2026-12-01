@@ -79,6 +79,35 @@ export type RoadmapDay = {
   note?: string;
 };
 
+export type RoadmapCareerPost = {
+  id: string;
+  afterDay: number;
+  title: string;
+  hook: string;
+  visualTip: string;
+  outline: string[];
+  copyText: string;
+};
+
+export type RoadmapJobMilestone = {
+  id: string;
+  afterDay: number;
+  stageLabel: string;
+  mode: string;
+  roles: string[];
+  booleanSearchBr: string;
+  booleanSearchGlobal: string;
+  cvHeadline: string;
+  atsKeywords: string[];
+  cvSteps: string[];
+  cvBullets: string[];
+  englishCv?: {
+    headline: string;
+    summary: string;
+    bullets: string[];
+  };
+};
+
 export type RoadmapSnapshot = {
   generatedAt: string;
   sourcePath: string;
@@ -90,6 +119,8 @@ export type RoadmapSnapshot = {
   holidays?: Array<{ date: string; name: string; scope: "nacional" | "estadual" | "municipal" }>;
   careerMilestones?: Array<{ id: string; afterDay: number; title: string; rationale: string; linkedinTitle: string; linkedinAbout?: string }>;
   linkedinSkillMilestones?: Array<{ id: string; afterDay: number; skill: string; evidence: string }>;
+  careerPosts?: RoadmapCareerPost[];
+  jobMilestones?: RoadmapJobMilestone[];
   curation?: {
     basis: string;
     level: string;

@@ -5,6 +5,17 @@ de iniciar qualquer tarefa, consultar este arquivo, `PENDENCIAS-V1.md`, o Git e
 o serviço envolvido. Se houver evidência de conclusão, não repetir a tarefa;
 registrar apenas uma revalidação quando ela for necessária.
 
+## 2026-12-01 16:05 (America/Sao_Paulo) — Painel Diário Integrado de Estudo + Carreira (LinkedIn, Postagens, Vagas & Currículo)
+
+- **O que foi feito**:
+  - Redesenhado o card de cada dia útil em `components/evolution/RoadmapBoard.tsx`, `components/evolution/RoadmapCareerBlocks.tsx` e `app/admin/evolucao/evolution.css`:
+    - Removida a lista duplicada de aulas dentro do card do curso (substituída por barra compacta `Nome do Curso + Abrir curso ↗` e bloco único **Aulas de hoje** com checkboxes).
+    - Adicionadas badges no cabeçalho fechado de cada dia (`Projeto`, `Bio/Sobre`, `+Competência`, `Post LinkedIn`, `Vagas & CV`, `Sexta de Vagas`).
+    - Criado bloco **Atualização no LinkedIn Hoje** com checkboxes reais persistidos em `evo_roadmap_progress` no Supabase, botões de copiar (Bio, Sobre, Competências, Rascunho de Post) e links diretos para o LinkedIn.
+    - Criado bloco **Vagas Destravadas & Passo a Passo do Currículo (CV)** nos 6 marcos de desbloqueio (Dias 22, 51, 82, 102, 118 e 150) com cargos-alvo, busca booleana em 1 clique no LinkedIn Jobs (Brasil e Europa/Global), título de CV, palavras-chave ATS, bullets prontos, checklist marcável e modelo de **Currículo em Inglês (EN)** a partir do Dia 82.
+    - Adicionada rotina automática **Sexta de Vagas** em todas as sextas-feiras a partir do Dia 22 (`04/01/2027`).
+  - Atualizados `lib/evolution/types.ts` e `scripts/generate-datascience-roadmap-v2.mjs` adicionando `careerPosts` (15 postagens estratégicas *Build in Public*) e `jobMilestones` (6 playbooks completos de vagas/currículo) mantendo 100% preservados todos os IDs `udemy-*` e `projeto-*` e o progresso salvo.
+
 ## 2026-11-28 23:04 (America/Sao_Paulo) — Atualização completa do radar editorial e concorrentes do Rocha Tech
 
 - Coleta oficial via YouTube Data API v3 nos 24 canais concorrentes do Rocha Tech: 4.018 vídeos monitorados na janela de 365 dias (246 vídeos novos catalogados, 3.512 contadores de visualizações atualizados, zero falhas e zero fallbacks manuais).
