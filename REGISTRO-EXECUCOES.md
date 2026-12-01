@@ -5,6 +5,15 @@ de iniciar qualquer tarefa, consultar este arquivo, `PENDENCIAS-V1.md`, o Git e
 o serviço envolvido. Se houver evidência de conclusão, não repetir a tarefa;
 registrar apenas uma revalidação quando ela for necessária.
 
+## 2026-12-01 20:42 (America/Sao_Paulo) — Progressão Gradual de Carga (Curva C: 1h → 3h30/dia) e Reagendamento do Roadmap
+
+- **O que foi feito**:
+  - Reagendado o início do roadmap de Engenharia de IA & FDE para **`02/12/2026` (quarta-feira)** com progressão semanal de carga diária (**Curva C** aprovada por Carlos): Semanas 1–2 = `1h/dia`, Semana 3 = `1h30`, Semana 4 = `2h00`, Semana 5 = `2h30`, Semana 6 = `3h00`, Semana 7+ = teto de `3h30/dia` (incluindo os 6 projetos práticos a `3h30/dia`).
+  - Preservados integralmente no topo do novo Dia 01 (`02/12/2026`) os 6 itens já concluídos em 30/11 (`Quiz 8–11`, `Aulas 112–113`) sem consumir a meta de 1h de aulas novas (`1h03` novas a partir da `Aula 114`), mantendo 100% dos IDs `udemy-*` e `projeto-*` intactos.
+  - Mantidos todos os bloqueios de fins de semana, viagens pessoais, recessos de Natal/Ano Novo e feriados fora da escala de plantão 2027 (preservando `21/04/2027` Tiradentes e `02/11/2027` Finados como dias ativos).
+  - Atualizados `scripts/generate-datascience-roadmap-v2.mjs`, `data/evolution/roadmap.json` e `app/admin/evolucao/datascience/page.tsx` para refletir dinamicamente os novos totais (**177 dias úteis · 571 horas · 02/12/2026 a 18/08/2027**).
+  - Snapshot `roadmap` sincronizado em Produção no Supabase via `npx tsx scripts/evolution-import-sources.ts --only roadmap` (`177 dias úteis, 2026-12-02 a 2027-08-18`).
+
 ## 2026-12-01 16:05 (America/Sao_Paulo) — Painel Diário Integrado de Estudo + Carreira (LinkedIn, Postagens, Vagas & Currículo)
 
 - **O que foi feito**:
