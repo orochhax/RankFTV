@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T23:40:57.264Z",
+  "generatedAt": "2026-12-02T21:28:51.238Z",
   "sourcePath": "Grades oficiais completas da Udemy registradas em data/evolution/udemy-curricula.json",
   "period": {
     "start": "2026-12-02",
@@ -658,6 +658,208 @@
           "Implemented Day-2 LLMOps using 100+ Golden Datasets, LLM-as-a-Judge benchmarks, Langfuse/OpenTelemetry tracing, OWASP Prompt Injection mitigation, and automated PII redaction (LGPD/GDPR)."
         ]
       }
+    }
+  ],
+  "freelanceMilestones": [
+    {
+      "id": "freelance-m0-inicio",
+      "afterDay": 1,
+      "stageLabel": "Marco 0 · Perfis Iniciais (Dia 01 — 99Freelas & Workana)",
+      "platforms": [
+        "99freelas",
+        "workana"
+      ],
+      "rateBr": "R$ 65–90/h (projetos R$ 600–2.800)",
+      "newServices": [
+        "Automação de planilhas, relatórios e rotinas manuais em Python",
+        "Sites profissionais, landing pages e painéis web sob medida",
+        "Organização de dados bagunçados e relatórios práticos",
+        "Integrações iniciais com webhooks e automações simples"
+      ],
+      "taglineBr": "Automação de Processos, Sistemas Web Sob Medida e Inteligência Artificial para Empresas",
+      "bioBr": "Ajudo empresas, empreendedores e equipes a economizarem horas por semana eliminando tarefas manuais repetitivas, organizando dados espalhados em planilhas e colocando sites, painéis e automações confiáveis para rodar de verdade. Comunicação direta, sem termos técnicos desnecessários e foco total em resultado prático.",
+      "skillsToAdd": [
+        "Automação de Processos",
+        "Python",
+        "Desenvolvimento Web",
+        "Análise de Dados",
+        "Planilhas / Excel",
+        "Webhooks"
+      ],
+      "certificatesNote": "Conferir na Workana se a conta está no modo Freelancer (e não no modo Cliente). Nunca incluir telefone, e-mail ou links nas descrições."
+    },
+    {
+      "id": "freelance-m1-apis-integracoes",
+      "afterDay": 39,
+      "stageLabel": "Marco 1 · Integrações Robustas entre Sistemas & APIs",
+      "platforms": [
+        "99freelas",
+        "workana"
+      ],
+      "rateBr": "R$ 90–120/h (projetos R$ 1.500–4.500)",
+      "newServices": [
+        "Integração automática entre sistemas que não se conversam (ERP, CRM, pagamentos e planilhas)",
+        "Processamento automático de grandes volumes de pedidos ou cadastros em segundo plano",
+        "Sistemas sob medida em Python com estabilidade de produção e testes automatizados"
+      ],
+      "taglineBr": "Integrações entre Sistemas, Automação de Rotinas e Soluções Web Sob Medida em Python",
+      "bioBr": "Ajudo empresas a conectarem seus sistemas (CRM, financeiro, planilhas e atendimento) para eliminar retrabalho manual e erros de digitação. Desenvolvo integrações estáveis, automações sob medida e painéis web focados em confiabilidade — pensados para continuar funcionando sem travar quando o volume da sua operação cresce.",
+      "skillsToAdd": [
+        "Integração de APIs",
+        "FastAPI",
+        "Django",
+        "Automação de Fluxos",
+        "Mensageria / Filas",
+        "Testes Automatizados"
+      ],
+      "certificatesNote": "Adicionar certificados de Python Avançado, Git/GitHub, FastAPI, Django e RabbitMQ na seção de formação."
+    },
+    {
+      "id": "freelance-m2-upwork-p1a",
+      "afterDay": 71,
+      "stageLabel": "Marco 2 · Entrega Projeto 1A + Abertura da Upwork (Global USD)",
+      "platforms": [
+        "99freelas",
+        "workana",
+        "upwork"
+      ],
+      "rateBr": "R$ 110–150/h (projetos R$ 2.500–7.000)",
+      "rateGlobal": "US$ 25–35/h (projetos US$ 500–2.000)",
+      "newServices": [
+        "Painéis web modernos conectados a Inteligência Artificial (com economia de custos e estabilidade)",
+        "Integrações de IA com troca automática de motor caso um serviço fique fora do ar",
+        "Sistemas web completos (interface + backend + banco) prontos para uso da equipe"
+      ],
+      "taglineBr": "Sistemas Web com Inteligência Artificial, Painéis Sob Medida e Integrações Estáveis",
+      "bioBr": "Construo sistemas web completos, painéis administrativos e integrações de Inteligência Artificial pensados para empresas que precisam de estabilidade real. Unindo interface clara para a equipe e automações confiáveis por trás, ajudo negócios a reduzirem custos operacionais e ganharem velocidade sem depender de soluções frágeis.",
+      "skillsToAdd": [
+        "React / Next.js",
+        "TypeScript",
+        "Integração de IA",
+        "Painéis Administrativos",
+        "Sistemas Web Completos"
+      ],
+      "certificatesNote": "AGORA É HORA DE ABRIR A UPWORK: cadastre o Projeto 1A (Central Blindada de IA) com prints da tela + vídeo demo de 60s em inglês.",
+      "upworkTitle": "AI Automation & Python Systems Engineer | FastAPI, Web Dashboards & Resilient Integrations",
+      "upworkOverview": "I help businesses turn manual workflows and fragile AI prototypes into reliable, production-ready web tools and automations. With a background in mission-critical Telecom NOC operations and Software Engineering, I build clean web dashboards (Next.js/TypeScript), resilient Python APIs (FastAPI/Django), and cost-saving Multi-LLM integrations with automatic failover."
+    },
+    {
+      "id": "freelance-m3-whatsapp-dados-p2a",
+      "afterDay": 105,
+      "stageLabel": "Marco 3 · Entrega Projeto 2A (WhatsApp + Automação B2B + Dados)",
+      "platforms": [
+        "99freelas",
+        "workana",
+        "upwork"
+      ],
+      "rateBr": "R$ 130–170/h (projetos R$ 3.500–9.500)",
+      "rateGlobal": "US$ 35–45/h (projetos US$ 1.000–3.500)",
+      "newServices": [
+        "Atendimento automático no WhatsApp integrado ao CRM/sistema com passagem suave para humano",
+        "Organização de bancos de dados e painéis executivos de acompanhamento de SLA e ROI",
+        "Automação ponta a ponta entre atendimento, comercial e financeiro com n8n + código próprio"
+      ],
+      "taglineBr": "Automação de Atendimento (WhatsApp/CRM), Painéis de Dados e Inteligência Artificial B2B",
+      "bioBr": "Ajudo empresas a responderem clientes em segundos no WhatsApp, organizarem seus dados operacionais e eliminarem horas de trabalho manual entre planilhas e sistemas. Construo automações híbridas seguras onde casos simples rodam sozinhos e casos delicados vão automaticamente para um atendente humano com o resumo pronto.",
+      "skillsToAdd": [
+        "n8n",
+        "Automação WhatsApp",
+        "PostgreSQL",
+        "Databricks / Dados",
+        "Integração CRM",
+        "Cálculo de ROI"
+      ],
+      "certificatesNote": "Subir o vídeo de 60s do Projeto 2A (Triagem WhatsApp + Painel de Economia) no portfólio da 99Freelas, Workana e Upwork.",
+      "upworkTitle": "AI Automation & Operations Engineer | WhatsApp/n8n Workflows, Python, PostgreSQL & Data Pipelines",
+      "upworkOverview": "I automate repetitive business operations end to end — connecting WhatsApp, CRMs, SQL databases, and custom dashboards so teams save hours every week. I combine fast low-code orchestration (n8n) with rock-solid Python/PostgreSQL backends, deterministic human-in-the-loop handoff, and clear ROI tracking."
+    },
+    {
+      "id": "freelance-m4-documentos-rag-p3a",
+      "afterDay": 127,
+      "stageLabel": "Marco 4 · Entrega Projeto 3A (IA Privada para Contratos & PDFs)",
+      "platforms": [
+        "99freelas",
+        "workana",
+        "upwork"
+      ],
+      "rateBr": "R$ 150–200/h (projetos R$ 5.000–14.000)",
+      "rateGlobal": "US$ 45–60/h (projetos US$ 1.500–5.000)",
+      "newServices": [
+        "Assistente privado de IA que lê centenas de contratos, PDFs, manuais e tabelas citando a página exata",
+        "Extração automática de dados de PDFs e documentos complexos direto para o sistema da empresa",
+        "Base de conhecimento corporativa com controle de permissão por cargo (cada área só vê o que pode)"
+      ],
+      "taglineBr": "Inteligência Artificial Privada para Documentos, Contratos e Automação Corporativa",
+      "bioBr": "Crio assistentes privados de Inteligência Artificial para empresas que precisam consultar contratos, manuais, catálogos e PDFs em segundos — sempre citando a fonte exata e respeitando permissões por cargo para nenhum dado sigiloso vazar entre áreas. Soluções sob medida com foco em segurança, precisão e economia de tempo da equipe.",
+      "skillsToAdd": [
+        "IA para Documentos (IDP)",
+        "Base de Conhecimento IA (RAG)",
+        "Extração de PDFs",
+        "Segurança de Dados",
+        "LLMs Corporativos"
+      ],
+      "certificatesNote": "Anexar a demonstração do Projeto 3A (perfil Analista vs Diretoria consultando contratos sem vazamento) nos 3 perfis.",
+      "upworkTitle": "Applied AI Engineer | Private Document AI (IDP), Hybrid RAG with Role-Based Security & Python",
+      "upworkOverview": "I build private, accurate Document AI and Knowledge Assistants that search complex PDFs, contracts, and tables with verifiable page citations and strict role-based access control (RBAC) — zero cross-department data leakage. Full-stack delivery from ingestion and retrieval benchmarks to a clean user interface."
+    },
+    {
+      "id": "freelance-m5-agentes-lgpd-p5a",
+      "afterDay": 153,
+      "stageLabel": "Marco 5 · Entregas Projetos 4A & 5A (Agentes + Aprovação Humana + LGPD)",
+      "platforms": [
+        "99freelas",
+        "workana",
+        "upwork"
+      ],
+      "rateBr": "R$ 180–240/h (projetos R$ 7.000–20.000)",
+      "rateGlobal": "US$ 55–75/h (projetos US$ 2.500–8.000)",
+      "newServices": [
+        "Agentes inteligentes que consultam dados reais da empresa e pedem aprovação humana antes de agir",
+        "Auditoria de segurança, proteção de dados sensíveis (LGPD) e controle de custos em projetos de IA",
+        "Testes automatizados de precisão para evitar que a IA invente respostas erradas para seus clientes"
+      ],
+      "taglineBr": "Engenheiro de IA Aplicada | Agentes Sob Medida com Aprovação Humana e Segurança LGPD",
+      "bioBr": "Especialista em tirar projetos de Inteligência Artificial da fase de teste e colocá-los em operação real com segurança. Construo assistentes que consultam dados e documentos da empresa com precisão, pausam para aprovação humana em decisões críticas e contam com blindagem automática de dados sensíveis (LGPD) e controle rigoroso de custos.",
+      "skillsToAdd": [
+        "Agentes de IA",
+        "LangGraph",
+        "MCP",
+        "Segurança IA / LGPD",
+        "Auditoria e Controle de Custos IA"
+      ],
+      "certificatesNote": "Anexar os vídeos de 60s dos Projetos 4A (aprovação humana ao vivo) e 5A (bloqueio LGPD e painel de custos) nos 3 perfis.",
+      "upworkTitle": "Applied AI & Agentic Systems Engineer | LangGraph, MCP, Human-in-the-Loop & AI Safety/Evals",
+      "upworkOverview": "I engineer reliable AI agents and evaluation suites for companies moving from prototype to production. I specialize in LangGraph multi-agent workflows, custom MCP tools, read-only database querying (NL2SQL), Human-in-the-Loop approval gates, automated quality evals, and PII/security guardrails (GDPR/LGPD)."
+    },
+    {
+      "id": "freelance-m6-cloud-capstone-p6a",
+      "afterDay": 177,
+      "stageLabel": "Marco 6 · Formação Completa (Implantação Ponta a Ponta na Nuvem AWS)",
+      "platforms": [
+        "99freelas",
+        "workana",
+        "upwork"
+      ],
+      "rateBr": "R$ 220–300/h (projetos R$ 10.000–30.000+)",
+      "rateGlobal": "US$ 65–90/h (projetos US$ 4.000–12.000+)",
+      "newServices": [
+        "Consultoria completa e implantação ponta a ponta de plataformas de IA na nuvem (AWS)",
+        "Arquitetura, segurança, monitoramento de custos e atualização automática para sistemas de IA",
+        "Acompanhamento técnico recorrente (manutenção, melhorias e evolução de operações com IA)"
+      ],
+      "taglineBr": "Engenheiro de IA Aplicada & Sistemas em Nuvem (AWS) | Da Ideia à Operação Segura",
+      "bioBr": "Entrego projetos completos de Inteligência Artificial e automação de ponta a ponta — do entendimento do processo até o sistema rodando em nuvem profissional (AWS) com segurança, proteção LGPD, controle de custos e atualizações blindadas. Ideal para empresas que buscam um parceiro técnico confiável para transformar operações reais em sistemas estáveis.",
+      "skillsToAdd": [
+        "AWS Cloud",
+        "Docker",
+        "Kubernetes",
+        "CI/CD",
+        "Arquitetura de Soluções de IA",
+        "Consultoria FDE"
+      ],
+      "certificatesNote": "Atualizar certificações finais (Docker/K8s, GitHub Actions, AWS) e destacar a Plataforma Corporativa Completa rodando na AWS no topo dos 3 perfis.",
+      "upworkTitle": "Forward Deployed AI Engineer | End-to-End Agentic AI, Hybrid RAG, LLMOps & AWS Cloud Deployment",
+      "upworkOverview": "End-to-end Applied AI & Forward Deployed Engineer bridging business bottlenecks and production cloud infrastructure. Proven systems spanning Hybrid RAG with RBAC, LangGraph/MCP agents with Human-in-the-Loop governance, automated AI Eval quality gates in CI/CD, OWASP/GDPR guardrails, and scalable AWS ECS Fargate deployments."
     }
   ],
   "curation": {

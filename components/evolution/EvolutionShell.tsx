@@ -26,7 +26,7 @@ const rochaTechNavigation = [
 
 const dataScienceNavigation = [
   { href: `${base}/datascience`, label: "Plano de estudos", icon: ListChecks },
-  { href: `${base}/datascience/servicos`, label: "Serviços desbloqueados", icon: BriefcaseBusiness },
+  { href: `${base}/datascience/servicos`, label: "Freelance & Serviços", icon: BriefcaseBusiness },
 ];
 
 const carlosRochaNavigation = [

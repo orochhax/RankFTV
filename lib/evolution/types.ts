@@ -108,6 +108,22 @@ export type RoadmapJobMilestone = {
   };
 };
 
+export type RoadmapFreelanceMilestone = {
+  id: string;
+  afterDay: number;
+  stageLabel: string;
+  platforms: Array<"99freelas" | "workana" | "upwork">;
+  rateBr: string;
+  rateGlobal?: string;
+  newServices: string[];
+  taglineBr: string;
+  bioBr: string;
+  skillsToAdd: string[];
+  certificatesNote?: string;
+  upworkTitle?: string;
+  upworkOverview?: string;
+};
+
 export type RoadmapSnapshot = {
   generatedAt: string;
   sourcePath: string;
@@ -121,6 +137,7 @@ export type RoadmapSnapshot = {
   linkedinSkillMilestones?: Array<{ id: string; afterDay: number; skill: string; evidence: string }>;
   careerPosts?: RoadmapCareerPost[];
   jobMilestones?: RoadmapJobMilestone[];
+  freelanceMilestones?: RoadmapFreelanceMilestone[];
   curation?: {
     basis: string;
     level: string;

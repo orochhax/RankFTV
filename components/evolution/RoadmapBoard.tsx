@@ -5,12 +5,29 @@ import Link from "next/link";
 import { BookOpen, BriefcaseBusiness, Check, Clock3, ExternalLink } from "lucide-react";
 import type { RoadmapDay, RoadmapJobMilestone, RoadmapSnapshot } from "@/lib/evolution/types";
 import { FridayJobsBlock, JobMilestoneDayBlock, LinkedInDayBlock } from "./RoadmapCareerBlocks";
+import { FreelanceDayBlock } from "./RoadmapFreelanceBlock";
 
 function getActiveJobStage(roadmap: RoadmapSnapshot, dayNumber: number): RoadmapJobMilestone | null {
   const stages = roadmap.jobMilestones ?? [];
   let active: RoadmapJobMilestone | null = null;
   for (const stage of stages) if (stage.afterDay <= dayNumber) active = stage;
   return active;
+}
+
+function collectCareerTaskIds(input: {
+  day: RoadmapDay;
+  bioIds: string[];
+  skillIds: string[];
+  postIds: string[];
+  jobMilestone: RoadmapJobMilestone | null;
+  freelanceMilestone: RoadmapSnapshot["freelanceMilestones"] extends Array<infer T> | undefined ? T | null : null;
+  isFridayRoutine: boolean;
+}): string[] {
+  const { day, bioIds, skillIds, postIds, jobMilestone, freelanceMilestone, isFridayRoutine } = input;
+  const cvIds = jobMilestone ? jobMilestone.cvSteps.map((_, idx) => `career-cv-${jobMilestone.id}-${idx + 1}`) : [];
+  const flIds = freelanceMilestone ? freelanceMilestone.platforms.map((p) => `career-freelance-${freelanceMilestone.id}-${p}`) : [];
+  const fridayIds = isFridayRoutine ? [`career-friday-apply-${day.date}`, `career-friday-notes-${day.date}`] : [];
+  return [...bioIds, ...skillIds, ...postIds, ...cvIds, ...flIds, ...fridayIds];
 }
 
 function getDayCareerContext(roadmap: RoadmapSnapshot, day: RoadmapDay) {
@@ -20,18 +37,21 @@ function getDayCareerContext(roadmap: RoadmapSnapshot, day: RoadmapDay) {
   const skills = (roadmap.linkedinSkillMilestones ?? []).filter((m) => m.afterDay === day.dayNumber);
   const posts = (roadmap.careerPosts ?? []).filter((p) => p.afterDay === day.dayNumber);
   const jobMilestone = (roadmap.jobMilestones ?? []).find((j) => j.afterDay === day.dayNumber) ?? null;
+  const freelanceMilestone = (roadmap.freelanceMilestones ?? []).find((f) => f.afterDay === day.dayNumber) ?? null;
   const activeJobStage = getActiveJobStage(roadmap, day.dayNumber);
   const isFridayRoutine = !jobMilestone && day.weekday === "sexta-feira" && Boolean(activeJobStage);
 
-  const careerTaskIds: string[] = [
-    ...bioUpdates.map((m) => `career-bio-${m.id}`),
-    ...skills.map((s) => `career-skill-${s.id}`),
-    ...posts.map((p) => `career-post-${p.id}`),
-    ...(jobMilestone ? jobMilestone.cvSteps.map((_, idx) => `career-cv-${jobMilestone.id}-${idx + 1}`) : []),
-    ...(isFridayRoutine ? [`career-friday-apply-${day.date}`, `career-friday-notes-${day.date}`] : []),
-  ];
+  const careerTaskIds = collectCareerTaskIds({
+    day,
+    bioIds: bioUpdates.map((m) => `career-bio-${m.id}`),
+    skillIds: skills.map((s) => `career-skill-${s.id}`),
+    postIds: posts.map((p) => `career-post-${p.id}`),
+    jobMilestone,
+    freelanceMilestone,
+    isFridayRoutine,
+  });
 
-  return { bioUpdates, skills, posts, jobMilestone, activeJobStage, isFridayRoutine, careerTaskIds };
+  return { bioUpdates, skills, posts, jobMilestone, freelanceMilestone, activeJobStage, isFridayRoutine, careerTaskIds };
 }
 
 function findCurrentDay(roadmap: RoadmapSnapshot, completed: Set<string>) {
@@ -61,6 +81,58 @@ function countRoadmapTasks(roadmap: RoadmapSnapshot, completed: Set<string>) {
   return { total, done };
 }
 
+function DaySummaryBadges({ day, ctx }: { day: RoadmapDay; ctx: ReturnType<typeof getDayCareerContext> }) {
+  const skillLabel = ctx.skills.length === 1 ? "Competência" : "Competências";
+  const badges: Array<{ cls: string; label: string }> = [];
+  if (day.kind === "project") badges.push({ cls: "is-project", label: "Projeto" });
+  if (ctx.bioUpdates.length > 0) badges.push({ cls: "is-bio", label: "Bio/Sobre" });
+  if (ctx.skills.length > 0) badges.push({ cls: "is-skill", label: `+${ctx.skills.length} ${skillLabel}` });
+  if (ctx.posts.length > 0) badges.push({ cls: "is-post", label: "Post LinkedIn" });
+  if (ctx.jobMilestone) badges.push({ cls: "is-jobs", label: "Vagas & CV" });
+  if (ctx.freelanceMilestone) badges.push({ cls: "is-freelance", label: "Freelance" });
+  if (ctx.isFridayRoutine) badges.push({ cls: "is-friday", label: "Sexta de Vagas" });
+  return <div className="evo-day-badges">{badges.map((b) => <span key={b.label} className={`evo-badge ${b.cls}`}>{b.label}</span>)}</div>;
+}
+
+function DayCareerBlocks({
+  day,
+  ctx,
+  completed,
+  copiedId,
+  onToggle,
+  onCopy,
+}: {
+  day: RoadmapDay;
+  ctx: ReturnType<typeof getDayCareerContext>;
+  completed: Set<string>;
+  copiedId: string | null;
+  onToggle: (id: string, checked: boolean) => void;
+  onCopy: (id: string, value: string) => void;
+}) {
+  return (
+    <>
+      <LinkedInDayBlock
+        bioUpdates={ctx.bioUpdates}
+        skills={ctx.skills}
+        posts={ctx.posts}
+        completed={completed}
+        copiedId={copiedId}
+        onToggle={onToggle}
+        onCopy={onCopy}
+      />
+      {ctx.jobMilestone ? (
+        <JobMilestoneDayBlock job={ctx.jobMilestone} completed={completed} copiedId={copiedId} onToggle={onToggle} onCopy={onCopy} />
+      ) : null}
+      {ctx.freelanceMilestone ? (
+        <FreelanceDayBlock milestone={ctx.freelanceMilestone} completed={completed} copiedId={copiedId} onToggle={onToggle} onCopy={onCopy} />
+      ) : null}
+      {ctx.isFridayRoutine && ctx.activeJobStage ? (
+        <FridayJobsBlock date={day.date} stage={ctx.activeJobStage} completed={completed} onToggle={onToggle} />
+      ) : null}
+    </>
+  );
+}
+
 function DayCard({
   day,
   roadmap,
@@ -85,7 +157,6 @@ function DayCard({
   const totalDayTasks = studyTasks.length + ctx.careerTaskIds.length;
   const doneDayTasks = studyTasks.filter((t) => completed.has(t.id)).length
     + ctx.careerTaskIds.filter((id) => completed.has(id)).length;
-  const skillLabel = ctx.skills.length === 1 ? "Competência" : "Competências";
 
   return (
     <details
@@ -97,14 +168,7 @@ function DayCard({
         <div className="evo-day-summary-main">
           <div className="evo-day-title-row">
             <strong>{day.date} · {day.weekday}</strong>
-            <div className="evo-day-badges">
-              {day.kind === "project" ? <span className="evo-badge is-project">Projeto</span> : null}
-              {ctx.bioUpdates.length > 0 ? <span className="evo-badge is-bio">Bio/Sobre</span> : null}
-              {ctx.skills.length > 0 ? <span className="evo-badge is-skill">+{ctx.skills.length} {skillLabel}</span> : null}
-              {ctx.posts.length > 0 ? <span className="evo-badge is-post">Post LinkedIn</span> : null}
-              {ctx.jobMilestone ? <span className="evo-badge is-jobs">Vagas &amp; CV</span> : null}
-              {ctx.isFridayRoutine ? <span className="evo-badge is-friday">Sexta de Vagas</span> : null}
-            </div>
+            <DaySummaryBadges day={day} ctx={ctx} />
           </div>
           <small><Clock3 size={13} /> {Math.floor(day.plannedMinutes / 60)}h{String(day.plannedMinutes % 60).padStart(2, "0")} planejadas · {day.phaseTitle}</small>
         </div>
@@ -159,23 +223,7 @@ function DayCard({
           ))}
         </div>
 
-        <LinkedInDayBlock
-          bioUpdates={ctx.bioUpdates}
-          skills={ctx.skills}
-          posts={ctx.posts}
-          completed={completed}
-          copiedId={copiedId}
-          onToggle={onToggle}
-          onCopy={onCopy}
-        />
-
-        {ctx.jobMilestone ? (
-          <JobMilestoneDayBlock job={ctx.jobMilestone} completed={completed} copiedId={copiedId} onToggle={onToggle} onCopy={onCopy} />
-        ) : null}
-
-        {ctx.isFridayRoutine && ctx.activeJobStage ? (
-          <FridayJobsBlock date={day.date} stage={ctx.activeJobStage} completed={completed} onToggle={onToggle} />
-        ) : null}
+        <DayCareerBlocks day={day} ctx={ctx} completed={completed} copiedId={copiedId} onToggle={onToggle} onCopy={onCopy} />
       </div>
     </details>
   );

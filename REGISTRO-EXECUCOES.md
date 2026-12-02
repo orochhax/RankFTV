@@ -5,6 +5,18 @@ de iniciar qualquer tarefa, consultar este arquivo, `PENDENCIAS-V1.md`, o Git e
 o serviço envolvido. Se houver evidência de conclusão, não repetir a tarefa;
 registrar apenas uma revalidação quando ela for necessária.
 
+## 2026-12-02 18:30 (America/Sao_Paulo) — Ecossistema de Marca Pessoal, Central de Freelance (99Freelas, Workana e Upwork) & Projetos Dupla Camada
+
+- **O que foi feito**:
+  - Consolidada a estratégia de **Marca Pessoal (Carlos Rocha)** unificando estudos, LinkedIn, portfólio e freelance (congelando Silex como marca paralela de marketing e reaproveitando os ativos técnicos sob assinatura pessoal).
+  - Atualizados os 6 projetos em `lib/evolution/study-projects.ts` e `app/admin/evolucao/datascience/projetos/[slug]/page.tsx` com a **Dupla Camada** (`clientShowcase`: título comercial claro, dor explicada para cliente leigo, impacto Antes × Depois, roteiro de demo visual + vídeo de 60s, e série evolutiva integrada 3A→6A na AWS).
+  - Criada a **Central de Freelance & Serviços** em `/admin/evolucao/datascience/servicos` (`lib/evolution/freelance-profiles.ts`, `components/evolution/FreelanceProfilesPanel.tsx`, `components/evolution/ServiceUnlocksBoard.tsx` e sidebar em `EvolutionShell.tsx`):
+    - Perfis completos prontos para copiar e colar em linguagem de cliente (sem contato/links proibidos) para **99Freelas** e **Workana** no Dia 01 + **Upwork (Global USD)** programada para o Dia 71 (Projeto 1A), com alerta explícito sobre troca do modo Cliente para Freelancer na Workana.
+    - 3 Modelos de Proposta Rápida copiáveis e escada de evolução comercial sincronizada com os 7 marcos da Curva C.
+    - Alinhado `lib/evolution/service-unlocks.ts` dinamicamente aos marcos da Curva C (`39 / 71 / 127 / 177`).
+  - Adicionados gatilhos enxutos (`freelanceMilestones`) no gerador `scripts/generate-datascience-roadmap-v2.mjs` e no calendário diário (`components/evolution/RoadmapFreelanceBlock.tsx` + `RoadmapBoard.tsx`), exibindo a badge `Freelance` e checkboxes reais salvos no Supabase **somente nos 7 dias de marco** (sem poluir os demais 170 dias).
+  - Adicionados testes unitários em `lib/evolution/service-unlocks.test.ts` (alinhamento Curva C, validação anti-contato/link nos perfis BR e completude da Dupla Camada nos 6 projetos) e sincronizado o snapshot `roadmap` no Supabase Production (`177 dias úteis, 2026-12-02 a 2027-08-18`).
+
 ## 2026-12-01 20:42 (America/Sao_Paulo) — Progressão Gradual de Carga (Curva C: 1h → 3h30/dia) e Reagendamento do Roadmap
 
 - **O que foi feito**:

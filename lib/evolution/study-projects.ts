@@ -1,9 +1,18 @@
+export type StudyProjectClientShowcase = {
+  commercialTitle: string;
+  painSolved: string;
+  businessImpact: string;
+  visualDemo: string;
+  seriesNote?: string;
+};
+
 export type StudyProject = {
   slug: string;
   code: string;
   date: string;
   title: string;
   summary: string;
+  clientShowcase: StudyProjectClientShowcase;
   scenario: string;
   objective: string;
   tools: string[];
@@ -28,6 +37,12 @@ export const studyProjects: StudyProject[] = [
     date: "Marco 1 · Backend, Filas & Multi-LLM Router",
     title: "Enterprise AI Gateway, Filas Assíncronas & Multi-LLM Fallback Router",
     summary: "Gateway full-stack em FastAPI + React/Next.js com roteamento inteligente entre LLMs (OpenAI, Claude, Groq), filas RabbitMQ/Redis com DLQ, streaming SSE e suíte Pytest.",
+    clientShowcase: {
+      commercialTitle: "Central Blindada de IA — Economia de Custos e Zero Quedas na Operação",
+      painSolved: "Empresas que usam IA perdem atendimento quando a OpenAI cai ou pagam caro usando o modelo mais caro para perguntas simples.",
+      businessImpact: "Antes: operação parada em instabilidades e fatura imprevisível. Depois: troca automática de motor em menos de 1 segundo e até 60% de economia no custo por consulta.",
+      visualDemo: "Painel web interativo com botão 'Simular queda do provedor principal' mostrando a resposta continuando ao vivo sem travar + medidor em tempo real de economia acumulada + vídeo de 60s.",
+    },
     scenario: "Grandes operações (como nos cases das vagas da Claro, NXT, BIX e FullStack) sofrem com quedas de provedores de LLM, estouro de orçamento de tokens e perda de webhooks críticos sob picos de tráfego.",
     objective: "Construir um AI Gateway resiliente que valida contratos via Pydantic v2, enfileira tarefas pesadas no RabbitMQ com retries exponenciais e Dead-Letter Queue (DLQ), faz fallback automático entre provedores de IA, transmite respostas via SSE e exibe telemetria em um painel React/TypeScript.",
     tools: ["Python", "FastAPI", "Pydantic v2", "RabbitMQ / Redis", "TypeScript & Next.js", "Pytest"],
@@ -55,6 +70,12 @@ export const studyProjects: StudyProject[] = [
     date: "Marco 2 · Discovery FDE, Dados & Automação Omnichannel",
     title: "Motor FDE de Automação B2B, Triagem WhatsApp, Databricks/SQL & Escalonamento Humano",
     summary: "Solução híbrida de rápido deploy (n8n + API Django REST Framework + PostgreSQL + Databricks Lakehouse) com atendimento via WhatsApp, cálculo de SLA e transbordo humano.",
+    clientShowcase: {
+      commercialTitle: "Atendimento WhatsApp com Triagem Inteligente, Painel de Indicadores e Passagem para Humano",
+      painSolved: "Equipes comerciais e operacionais perdem clientes esperando resposta no WhatsApp e perdem horas lançando dados manualmente em planilhas e sistemas.",
+      businessImpact: "Antes: tempo de primeira resposta acima de 40 min e retrabalho manual. Depois: triagem automática em segundos, casos delicados vão para um humano com resumo pronto e painel mostra horas e reais economizados.",
+      visualDemo: "Fluxo completo rodando ao vivo no WhatsApp + painel web com status de atendimentos, fila de transbordo humano e calculadora de economia mensal + vídeo demonstrativo de 60s.",
+    },
     scenario: "Empresas de médio e grande porte (como nos cases da Builder Accelerator, Stellarby.ai, fonio.ai, Wilco e YUPII) têm operações travadas entre planilhas, ERPs legados, bancos SQL e atendimento manual no WhatsApp.",
     objective: "Executar o ciclo completo de um Forward Deployed Engineer: mapear o processo desorganizado, construir uma API corporativa em Django REST Framework + PostgreSQL, sincronizar dados analíticos com camadas Bronze/Silver/Gold (padrão Databricks/Delta) e orquestrar o atendimento ativo no WhatsApp via n8n com Redis e escalonamento humano.",
     tools: ["Django REST Framework", "PostgreSQL", "Databricks / PySpark & SQL", "n8n & Redis", "Evolution API (WhatsApp)"],
@@ -82,6 +103,13 @@ export const studyProjects: StudyProject[] = [
     date: "Marco 3 · IDP & RAG Híbrido com Segurança RBAC",
     title: "Plataforma IDP (Intelligent Document Processing) & RAG Híbrido Multi-Tenant com RBAC",
     summary: "Motor corporativo de processamento de documentos complexos (PDFs, tabelas, apólices) com chunking parent-child, busca híbrida (BM25 + pgvector/Qdrant), reranking e controle de acesso RBAC.",
+    clientShowcase: {
+      commercialTitle: "Assistente Privado de Documentos e Contratos com Controle de Permissão por Cargo",
+      painSolved: "Funcionários perdem horas procurando cláusulas, preços e regras em centenas de PDFs e contratos — e a empresa tem medo de usar IA por risco de vazar documentos sigilosos entre áreas.",
+      businessImpact: "Antes: 15–30 minutos para checar uma cláusula em PDFs e alto risco de erro. Depois: resposta em segundos citando documento e página exatos, com bloqueio automático de arquivos restritos por perfil.",
+      visualDemo: "Interface web limpa com seletor de perfil ('Analista' vs 'Diretoria') fazendo a mesma pergunta ao vivo para provar que o assistente responde com página citada e bloqueia dados sigilosos + vídeo de 60s.",
+      seriesNote: "Módulo 1/4 da Plataforma Corporativa Integrada de Operações & Auditoria com IA (evolui do 3A ao 6A sobre o mesmo produto).",
+    },
     scenario: "Bancos, seguradoras e grandes empresas (como nas vagas da YUPII, Semantix, BIX Tecnologia, TextYess, Volkswagen e Claro) precisam consultar milhares de apólices, contratos e catálogos técnicos sem que a busca erre códigos exatos e garantindo que um usuário jamais acesse dados restritos a outro cargo ou empresa.",
     objective: "Construir um pipeline completo de IDP e RAG de nível produção: extrair texto, tabelas e estrutura de documentos complexos, testar estratégias avançadas de chunking, combinar busca lexical (BM25) com busca vetorial (pgvector/Qdrant), aplicar Cross-Encoder Reranking e impor filtragem de segurança RBAC/ABAC antes da geração da resposta.",
     tools: ["Python", "FastAPI", "LangChain & LlamaIndex", "PostgreSQL (pgvector) / Qdrant", "Cross-Encoder Reranker", "Pydantic"],
@@ -109,6 +137,13 @@ export const studyProjects: StudyProject[] = [
     date: "Marco 4 · Harness Multiagente, MCP, NL2SQL & Human-in-the-Loop",
     title: "Agent Harness Corporativo: LangGraph, Servidores MCP, NL2SQL & Human-in-the-Loop",
     summary: "Runtime multiagente com LangGraph e Model Context Protocol (MCP) que combina consultas Text-to-SQL seguras, RAG, voz/texto e aprovação humana para ações críticas.",
+    clientShowcase: {
+      commercialTitle: "Assistente de Auditoria Financeira que Consulta o Banco de Dados e Pede Aprovação Humana",
+      painSolved: "Gestores precisam cruzar faturas, contratos e dados do sistema antes de aprovar pagamentos ou estornos, mas não confiam em deixar uma IA mexer em dinheiro sozinha.",
+      businessImpact: "Antes: conferência manual lenta entre planilhas, ERP e contratos. Depois: a IA cruza os números exatos no banco, aponta divergências e pausa automaticamente esperando o clique de aprovação do gestor.",
+      visualDemo: "Tela visual mostrando o assistente analisando uma fatura divergente, pausando na trava de segurança ('Aguardando aprovação do gestor'), o clique em 'Aprovar' e o registro completo na trilha de auditoria + vídeo de 60s.",
+      seriesNote: "Módulo 2/4 da Plataforma Corporativa Integrada (conecta o leitor de contratos do 3A às consultas reais do banco e aprovação humana).",
+    },
     scenario: "Consultorias globais e empresas de tecnologia (FullStack FDE, Extractta, Sierra Studio, Volkswagen, Itaú, NXT e Faber AI) precisam de agentes que operem sobre bancos SQL e APIs reais dentro de trilhos determinísticos (Agent Harness), sabendo quando executar uma query SQL em vez de busca vetorial e exigindo aprovação humana antes de alterar registros críticos.",
     objective: "Construir um Agent Harness completo em LangGraph com estado persistente, servidores MCP próprios expondo ferramentas de banco de dados (NL2SQL read-only) e APIs de negócio, controle rígido de loop/custo de tokens, canal multimodal (texto e voz) e checkpoint Human-in-the-Loop com trilha de auditoria.",
     tools: ["Python", "LangGraph", "Model Context Protocol (MCP)", "PostgreSQL (NL2SQL)", "OpenAI / Claude / Ollama", "React / Streamlit"],
@@ -136,6 +171,13 @@ export const studyProjects: StudyProject[] = [
     date: "Marco 5 · LLMOps, Evals, Observabilidade & Segurança OWASP",
     title: "Suite LLMOps: Evals Automatizados, Guardrails OWASP/LGPD & Observabilidade (Langfuse)",
     summary: "Plataforma de engenharia de avaliação (Golden Datasets, LLM-as-a-Judge), defesa ativa contra Prompt Injection, mascaramento de PII (LGPD/GDPR) e tracing com Langfuse/OpenTelemetry.",
+    clientShowcase: {
+      commercialTitle: "Escudo de Segurança LGPD, Controle de Custos e Auditoria de Qualidade para IA",
+      painSolved: "Empresas travam projetos de IA por medo de a ferramenta inventar respostas erradas, sofrer tentativas de manipulação por clientes ou vazar CPF e dados sigilosos para fora.",
+      businessImpact: "Antes: testes no 'olhômetro' e exposição jurídica na LGPD. Depois: proteção automática de CPF/cartão/e-mail, bloqueio de ataques em tempo real e painel claro de nota de precisão e custo por atendimento.",
+      visualDemo: "Painel ao vivo com caixa de teste de segurança (digitando um CPF real e uma tentativa de manipulação e vendo o escudo mascarar e bloquear na hora) + placar visual comparando qualidade × custo entre 3 modelos + vídeo de 60s.",
+      seriesNote: "Módulo 3/4 da Plataforma Corporativa Integrada (blinda o assistente e os agentes construídos nos projetos 3A e 4A).",
+    },
     scenario: "O maior gargalo citado pelas vagas da FullStack FDE, TextYess, Claro Brasil, Google, Volkswagen e Faber AI é a operação de Dia 2: colocar IA em produção sem que mudanças de prompt degradem a qualidade silenciosamente e sem expor dados sensíveis ou sofrer ataques de Prompt Injection.",
     objective: "Construir uma suíte profissional de LLMOps e Segurança: instrumentar tracing completo (Langfuse / OpenTelemetry), implementar Guardrails de entrada e saída alinhados ao OWASP LLM Top 10 e LGPD/GDPR (mascaramento de CPF, cartão, e-mail e bloqueio de jailbreak) e criar um harness de avaliação automatizada com Golden Dataset e LLM-as-a-Judge.",
     tools: ["Python", "Pytest", "Langfuse / OpenTelemetry", "LLM-as-a-Judge (DeepEval / RAGAS pattern)", "OWASP LLM Guardrails"],
@@ -163,6 +205,13 @@ export const studyProjects: StudyProject[] = [
     date: "Marco 6 · CI/CD com Gate de Evals, Docker, Kubernetes & AWS ECS",
     title: "Plataforma Cloud-Native FDE: CI/CD com Gate de Evals, Docker, K8s & Deploy AWS ECS",
     summary: "Infraestrutura completa de produção: containers multi-stage, Docker Compose, manifestos Kubernetes, pipeline GitHub Actions que bloqueia deploys com queda de Evals e deploy na AWS (ECR, ECS Fargate, S3, IAM, WAF e CloudWatch).",
+    clientShowcase: {
+      commercialTitle: "Plataforma Completa de IA Rodando na Nuvem (AWS) com Atualizações Blindadas",
+      painSolved: "Muitos projetos de IA funcionam apenas no computador do desenvolvedor e quebram ou ficam caros demais quando a empresa coloca dezenas de usuários usando todos os dias.",
+      businessImpact: "Antes: sistema frágil difícil de manter e atualizar. Depois: plataforma completa no ar em nuvem profissional (AWS), com atualização automática que bloqueia versões defeituosas e alertas de custo.",
+      visualDemo: "Demonstração end-to-end da plataforma rodando em link público na AWS + vídeo de 60s mostrando uma atualização defeituosa sendo barrada automaticamente antes de ir ao ar + estudo de caso executivo PT/EN.",
+      seriesNote: "Módulo 4/4 (Capstone) — coloca no ar na AWS toda a Plataforma Corporativa Integrada construída do 3A ao 5A.",
+    },
     scenario: "Para fechar o ciclo exigido pelas vagas da FullStack, ByteDance, Google, Itaú, Volkswagen, G4F e Portera, o engenheiro precisa provar que sabe empacotar toda a plataforma de IA, automatizar o deploy com bloqueio automático de regressão (CI/CD para IA) e sustentar a operação na nuvem AWS com segurança e monitoramento de custos.",
     objective: "Conteinerizar o ecossistema completo de IA, estruturar manifestos de orquestração (Docker Compose e Kubernetes), construir uma pipeline de CI/CD no GitHub Actions que executa Linters, Scan de Segurança (Bandit/Safety), Pytest e Gate de Avaliação de IA, e realizar o deploy na AWS utilizando ECR, ECS Fargate, ALB, S3, IAM Roles, WAF e CloudWatch.",
     tools: ["Docker & Docker Compose", "Kubernetes", "GitHub Actions (CI/CD)", "AWS (ECS Fargate, ECR, S3, IAM, ALB, WAF, CloudWatch)", "Python / FastAPI"],

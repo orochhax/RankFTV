@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, CheckCircle2, Download, ExternalLink, Wrench } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Download, ExternalLink, Eye, Sparkles, Wrench } from "lucide-react";
 import { getStudyProject, studyProjects } from "@/lib/evolution/study-projects";
 
 export function generateStaticParams() {
@@ -19,9 +19,27 @@ export default async function StudyProjectPage({ params }: { params: Promise<{ s
       <span>Dados 100% fictícios</span>
     </header>
 
+    <section className="evo-panel evo-client-showcase">
+      <div className="evo-panel-heading">
+        <div>
+          <p className="evo-eyebrow">CAMADA CLIENTE · VITRINE VISUAL (FREELANCE &amp; PORTFÓLIO)</p>
+          <h2>{project.clientShowcase.commercialTitle}</h2>
+        </div>
+        <Eye size={22} />
+      </div>
+      {project.clientShowcase.seriesNote ? (
+        <p className="evo-series-banner"><Sparkles size={14} /> {project.clientShowcase.seriesNote}</p>
+      ) : null}
+      <div className="evo-client-showcase-grid">
+        <div><strong>Dor explicada para cliente leigo</strong><p>{project.clientShowcase.painSolved}</p></div>
+        <div><strong>Impacto Antes × Depois</strong><p>{project.clientShowcase.businessImpact}</p></div>
+        <div><strong>O que a Demo Visual + Vídeo de 60s devem mostrar</strong><p>{project.clientShowcase.visualDemo}</p></div>
+      </div>
+    </section>
+
     <section className="evo-project-intro-grid">
-      <article className="evo-panel"><h2>Cenário</h2><p>{project.scenario}</p></article>
-      <article className="evo-panel"><h2>Objetivo</h2><p>{project.objective}</p></article>
+      <article className="evo-panel"><h2>Cenário técnico (Recrutador / FDE)</h2><p>{project.scenario}</p></article>
+      <article className="evo-panel"><h2>Objetivo de engenharia</h2><p>{project.objective}</p></article>
     </section>
 
     <section className="evo-panel evo-project-downloads">
