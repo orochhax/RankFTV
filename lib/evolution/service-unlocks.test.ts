@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { freelancePlatformSetups, freelanceProposalTemplates } from "./freelance-profiles";
 import { assessServiceUnlocks, serviceConfirmationId, serviceUnlockStages } from "./service-unlocks";
+import { studyProjects } from "./study-projects";
 import type { RoadmapSnapshot } from "./types";
 
 function roadmap(): RoadmapSnapshot {
@@ -45,4 +47,44 @@ test("mantém estágio bloqueado quando o pré-requisito não foi desbloqueado",
   serviceUnlockStages[1].confirmations.forEach((_, index) => completed.add(serviceConfirmationId("m2", index)));
   const result = assessServiceUnlocks(roadmap(), completed);
   assert.equal(result[1].status, "bloqueado");
+});
+
+test("alinha faixas de serviços dinamicamente para o roadmap Curva C (177 dias)", () => {
+  const curveC: RoadmapSnapshot = {
+    generatedAt: "2026-12-02T00:00:00.000Z",
+    sourcePath: "curve-c",
+    period: { start: "2026-12-02", end: "2027-08-18" },
+    totalBusinessDays: 177,
+    days: Array.from({ length: 177 }, (_, index) => ({
+      id: `dia-${index + 1}`,
+      dayNumber: index + 1,
+      date: "2026-12-02",
+      weekday: "quarta-feira",
+      plannedMinutes: 60,
+      courses: [],
+      sections: [{ title: "Trilha", tasks: [{ id: `t${index + 1}`, label: "Aula", kind: "aula" as const, durationMinutes: 60 }] }],
+    })),
+  };
+  const result = assessServiceUnlocks(curveC, new Set<string>());
+  assert.deepEqual(result.map((s) => s.unlockDay), [39, 71, 127, 177]);
+});
+
+test("perfis de freelance BR não contêm links externos nem dados de contato proibidos", () => {
+  const forbidden = /(https?:\/\/|www\.|@|whatsapp\.com|\b\d{2}\s?9\d{4}[-\s]?\d{4}\b)/i;
+  for (const platform of freelancePlatformSetups.filter((p) => p.id !== "upwork")) {
+    for (const field of platform.fields) {
+      assert.equal(forbidden.test(field.value), false, `Campo proibido em ${platform.id}/${field.id}`);
+    }
+  }
+  assert.equal(freelanceProposalTemplates.length, 3);
+});
+
+test("todos os 6 projetos possuem Camada Cliente completa (Dupla Camada)", () => {
+  assert.equal(studyProjects.length, 6);
+  for (const project of studyProjects) {
+    assert.ok(project.clientShowcase.commercialTitle.length > 10);
+    assert.ok(project.clientShowcase.painSolved.length > 20);
+    assert.ok(project.clientShowcase.businessImpact.length > 20);
+    assert.ok(project.clientShowcase.visualDemo.length > 20);
+  }
 });

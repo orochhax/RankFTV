@@ -1164,3 +1164,61 @@
 @media (max-width: 760px) {
   .evo-course-bar, .evo-copy-box, .evo-skill-action-row { flex-direction: column; align-items: flex-start; }
 }
+
+/* Camada Cliente (Dupla Camada nos 6 Projetos) */
+.evo-client-showcase { margin-bottom: 16px; border-color: #c5daf8; background: linear-gradient(145deg, #ffffff, #f4f9ff); }
+.evo-series-banner { margin: 12px 0 0; padding: 9px 12px; display: inline-flex; align-items: center; gap: 7px; border: 1px solid #d5c5f5; border-radius: 9px; background: #f6f2ff; color: #5b32b0; font-size: 11px; font-weight: 700; }
+.evo-client-showcase-grid { margin-top: 14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.evo-client-showcase-grid > div { padding: 13px; border: 1px solid #dbe6f4; border-radius: 11px; background: #fff; display: grid; gap: 6px; align-content: start; }
+.evo-client-showcase-grid strong { color: #10213d; font-size: 11px; }
+.evo-client-showcase-grid p { margin: 0; color: var(--evo-muted); font-size: 11px; line-height: 1.55; }
+
+/* Central de Freelance & Gatilhos no Calendário */
+.evo-badge.is-freelance { color: #9a3412; background: #fff3eb; border: 1px solid #fdba74; }
+.evo-day-block.is-freelance .evo-day-block-head { color: #9a3412; }
+.evo-freelance-card { padding: 15px 16px; border: 1px solid #f5cba0; border-radius: 12px; background: #fffaf5; display: grid; gap: 11px; }
+.evo-freelance-card h4 { margin: 4px 0 0; color: #431407; font-size: 13px; }
+.evo-card-kicker.is-freelance { color: #b45309; }
+.evo-action-link.is-freelance { border-color: #f3c192; color: #9a3412; }
+.evo-action-link.is-freelance:hover { border-color: #c2410c; background: #fff3eb; }
+.evo-role-chips.is-freelance span { display: inline-flex; align-items: center; gap: 5px; color: #7c2d12; border-color: #f4cfa8; background: #fff; }
+
+.evo-freelance-hub { display: grid; gap: 18px; margin-bottom: 22px; }
+.evo-platform-tabs { margin-top: 14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.evo-platform-tab { padding: 12px 14px; text-align: left; border: 1px solid #d7e2f0; border-radius: 11px; background: #f8fbff; cursor: pointer; display: grid; gap: 3px; transition: border-color .15s ease, background .15s ease; }
+.evo-platform-tab strong { color: #10213d; font-size: 13px; }
+.evo-platform-tab span { color: var(--evo-muted); font-size: 10px; }
+.evo-platform-tab.is-active { border-color: #ea580c; background: #fff7f0; box-shadow: 0 4px 14px rgba(234, 88, 12, 0.1); }
+.evo-platform-tab.is-active strong { color: #9a3412; }
+
+.evo-platform-meta { margin-top: 12px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.evo-platform-meta > div { padding: 11px 13px; border: 1px solid #e1e9f4; border-radius: 10px; background: #fafcff; display: grid; gap: 4px; }
+.evo-platform-meta small { color: var(--evo-muted); font-size: 9px; font-weight: 800; letter-spacing: .07em; }
+.evo-platform-meta strong { color: #10213d; font-size: 11px; line-height: 1.4; }
+
+.evo-freelance-warning { margin-top: 12px; padding: 11px 14px; display: flex; align-items: flex-start; gap: 10px; border: 1px solid #f59e0b; border-radius: 10px; background: #fffbeb; color: #92400e; }
+.evo-freelance-warning svg { flex: 0 0 auto; margin-top: 2px; }
+.evo-freelance-warning p { margin: 0; font-size: 11px; line-height: 1.5; font-weight: 600; }
+
+.evo-freelance-checklist { margin-top: 12px; }
+.evo-freelance-checklist label { padding: 7px 4px; display: flex; align-items: center; gap: 9px; font-size: 11px; color: #1e2d44; cursor: pointer; }
+.evo-freelance-checklist label input { position: absolute; opacity: 0; pointer-events: none; }
+.evo-freelance-checklist label.is-done span:last-child { text-decoration: line-through; color: var(--evo-muted); }
+
+.evo-platform-fields { margin-top: 14px; display: grid; gap: 10px; }
+.evo-field-head { width: 100%; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.evo-field-hint { display: block; margin-top: 3px; color: #b45309; font-size: 10px; font-style: normal; font-weight: 600; }
+
+.evo-proposals-grid { margin-top: 14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.evo-proposal-card { padding: 14px; border: 1px solid #dbe6f4; border-radius: 12px; background: #fafcff; display: grid; gap: 10px; align-content: start; }
+.evo-proposal-card h3 { margin: 0; color: #10213d; font-size: 12px; }
+.evo-proposal-card small { display: block; margin-top: 3px; color: var(--evo-muted); font-size: 10px; line-height: 1.4; }
+.evo-proposal-card p { margin: 0; padding: 10px; border: 1px solid #e4ecf7; border-radius: 8px; background: #fff; color: #2b3b52; font-size: 11px; line-height: 1.55; white-space: pre-line; }
+
+.evo-freelance-ladder { margin-top: 14px; display: grid; gap: 8px; }
+.evo-freelance-ladder summary em { color: #9a3412; font-style: normal; font-weight: 700; }
+.evo-ladder-body { display: grid; gap: 10px; }
+
+@media (max-width: 960px) {
+  .evo-client-showcase-grid, .evo-platform-tabs, .evo-platform-meta, .evo-proposals-grid { grid-template-columns: 1fr; }
+}

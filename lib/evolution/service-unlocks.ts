@@ -91,9 +91,27 @@ function isInRanges(dayNumber: number, ranges: Array<[number, number]>) {
   return ranges.some(([start, end]) => dayNumber >= start && dayNumber <= end);
 }
 
-function qualifyingTasks(roadmap: RoadmapSnapshot, stage: ServiceUnlockStage): RoadmapTask[] {
+function resolveStageRanges(roadmap: RoadmapSnapshot, stage: ServiceUnlockStage): { unlockDay: number; dayRanges: Array<[number, number]> } {
+  if (roadmap.totalBusinessDays < 100) {
+    return { unlockDay: stage.unlockDay, dayRanges: stage.dayRanges };
+  }
+  const jobs = roadmap.jobMilestones ?? [];
+  const d1 = jobs[0]?.afterDay ?? 39;
+  const d2 = jobs[1]?.afterDay ?? 71;
+  const d3 = jobs[3]?.afterDay ?? 127;
+  const d4 = roadmap.totalBusinessDays;
+  const mapped: Record<ServiceUnlockStage["id"], { unlockDay: number; dayRanges: Array<[number, number]> }> = {
+    m1: { unlockDay: d1, dayRanges: [[1, d1]] },
+    m2: { unlockDay: d2, dayRanges: [[d1 + 1, d2]] },
+    m3: { unlockDay: d3, dayRanges: [[d2 + 1, d3]] },
+    m4: { unlockDay: d4, dayRanges: [[d3 + 1, d4]] },
+  };
+  return mapped[stage.id];
+}
+
+function qualifyingTasks(roadmap: RoadmapSnapshot, dayRanges: Array<[number, number]>): RoadmapTask[] {
   return roadmap.days
-    .filter((day) => isInRanges(day.dayNumber, stage.dayRanges))
+    .filter((day) => isInRanges(day.dayNumber, dayRanges))
     .flatMap((day) => day.sections)
     .flatMap((section) => section.tasks)
     .filter((task) => task.kind === "aula");
@@ -102,7 +120,8 @@ function qualifyingTasks(roadmap: RoadmapSnapshot, stage: ServiceUnlockStage): R
 export function assessServiceUnlocks(roadmap: RoadmapSnapshot, completed: ReadonlySet<string>): ServiceUnlockAssessment[] {
   const unlocked = new Set<ServiceUnlockStage["id"]>();
   return serviceUnlockStages.map((stage) => {
-    const tasks = qualifyingTasks(roadmap, stage);
+    const resolved = resolveStageRanges(roadmap, stage);
+    const tasks = qualifyingTasks(roadmap, resolved.dayRanges);
     const completedTasks = tasks.filter((task) => completed.has(task.id)).length;
     const confirmationIds = stage.confirmations.map((_, index) => serviceConfirmationId(stage.id, index));
     const completedConfirmations = confirmationIds.filter((id) => completed.has(id)).length;
@@ -120,6 +139,8 @@ export function assessServiceUnlocks(roadmap: RoadmapSnapshot, completed: Readon
     const total = tasks.length + confirmationIds.length;
     return {
       ...stage,
+      unlockDay: resolved.unlockDay,
+      dayRanges: resolved.dayRanges,
       status,
       requiredTaskIds: tasks.map((task) => task.id),
       completedTasks,

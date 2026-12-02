@@ -5,6 +5,7 @@ import { useState, useTransition } from "react";
 import { ArrowRight, Check, LockKeyhole, ShieldCheck } from "lucide-react";
 import { assessServiceUnlocks, serviceConfirmationId } from "@/lib/evolution/service-unlocks";
 import type { RoadmapSnapshot } from "@/lib/evolution/types";
+import { FreelanceProfilesPanel } from "./FreelanceProfilesPanel";
 
 const statusLabels = {
   preparando: "Em preparação",
@@ -43,9 +44,10 @@ export function ServiceUnlocksBoard({ roadmap, initialCompleted, onToggle }: {
   };
 
   return <div className={`evo-service-unlocks${pending ? " is-saving" : ""}`}>
+    <FreelanceProfilesPanel milestones={roadmap.freelanceMilestones ?? []} completed={completed} onToggle={toggle} />
     <section className="evo-unlock-summary">
-      <div><span>Serviços liberados</span><strong>{unlockedCount} <small>/ {stages.length}</small></strong></div>
-      <p>Um serviço só é liberado depois das aulas do marco e das três evidências confirmadas. Os projetos finais são a demonstração da capacidade aplicada.</p>
+      <div><span>Blocos técnicos liberados</span><strong>{unlockedCount} <small>/ {stages.length}</small></strong></div>
+      <p>Cada bloco técnico de serviços corporativos só é liberado depois das aulas do marco na Curva C e das três evidências confirmadas.</p>
     </section>
     <div className="evo-unlock-grid">
       {stages.map((stage) => <article className={`evo-unlock-card is-${stage.status}`} key={stage.id}>
