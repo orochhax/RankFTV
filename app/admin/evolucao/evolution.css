@@ -1182,6 +1182,15 @@
 .evo-bootcamp-card.is-done-card { border-color: #a9dfc7; background: #f4fcf8; }
 .evo-bootcamp-card h4 { margin: 4px 0 0; color: #450a0a; font-size: 13px; }
 .evo-card-kicker.is-bootcamp { color: #b91c1c; }
+.evo-bootcamp-ai-note { margin: 0; padding: 9px 11px; border: 1px solid #fed7aa; border-radius: 9px; background: #fffbf5; color: #7c2d12; font-size: 11px; line-height: 1.5; }
+.evo-bootcamp-downloads { display: grid; gap: 7px; }
+.evo-bootcamp-downloads > small { color: #991b1b; font-size: 9px; font-weight: 800; letter-spacing: .07em; }
+.evo-bootcamp-download-list { display: grid; gap: 7px; }
+.evo-bootcamp-download-btn { padding: 9px 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border: 1px solid #f3c6c6; border-radius: 9px; background: #fff; color: #1f2937; text-decoration: none; }
+.evo-bootcamp-download-btn:hover { border-color: #b91c1c; background: #fff5f5; }
+.evo-bootcamp-download-btn strong { display: inline-flex; align-items: center; gap: 6px; color: #7f1d1d; font-size: 11px; }
+.evo-bootcamp-download-btn small { display: block; margin-top: 2px; color: var(--evo-muted); font-size: 10px; line-height: 1.4; }
+.evo-bootcamp-download-btn > span { flex: 0 0 auto; padding: 5px 10px; border-radius: 7px; background: #991b1b; color: #fff; font-size: 10px; font-weight: 800; }
 .evo-freelance-card { padding: 15px 16px; border: 1px solid #f5cba0; border-radius: 12px; background: #fffaf5; display: grid; gap: 11px; }
 .evo-freelance-card h4 { margin: 4px 0 0; color: #431407; font-size: 13px; }
 .evo-card-kicker.is-freelance { color: #b45309; }

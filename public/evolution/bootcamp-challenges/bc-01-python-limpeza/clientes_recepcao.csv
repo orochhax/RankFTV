@@ -1,0 +1,25 @@
+id_cliente,nome_completo,telefone,email,data_cadastro,origem
+101,MARIA DA SILVA,(73) 99812-3456,maria.silva@email.com,12/10/2026,Instagram
+102,  joão pedro souza ,73998221100,JOAO.PEDRO@EMAIL.COM,2026-10-14,google
+103,Ana Clara Oliveira,(73) 98845-1200,anaclara@email.com,15/10/2026,Indicacao
+101,Maria da Silva,73 998123456,maria.silva@email.com,2026-10-12,instagram
+104,Carlos Eduardo Lima,99123-4567,carlosedu@email,18/10/2026,WhatsApp
+105,FERNANDA COSTA,(73) 99901-8877,,2026/10/19,WhatsApp
+106,Roberto Almeida,73-98111-2233,roberto.almeida@email.com,21/10/2026,Google
+107,Juliana Mendes,(73) 99876-5432,juliana.m@email.com,22-10-2026,Instagram
+102,Joao Pedro Souza,(73) 99822-1100,joao.pedro@email.com,14/10/2026,Google
+108,Lucas Ferreira,telefone_invalido,lucas.f@email.com,25/10/2026,Site
+109,PATRICIA GOMES,(73) 98800-9911,patricia.gomes@email.com,2026-10-27,Indicação
+110,Marcos Vinicius Rocha,(73) 99944-5566,marcos.v@email.com,32/10/2026,Instagram
+111,Beatriz Santana,73987654321,bia.santana@email.com,01/11/2026,WhatsApp
+112,Rafael Nascimento,(73) 99112-3344,rafael.n@email.com,2026-11-02,Site
+113,,73999887766,semnome@email.com,03/11/2026,Google
+114,Camila Ribeiro,(73) 98877-6655,camila.ribeiro@email.com,05/11/2026,Instagram
+115,Thiago Barbosa,73 99855 4433,thiago.b@email.com,2026-11-06,WhatsApp
+106,ROBERTO ALMEIDA,(73) 98111-2233,roberto.almeida@email.com,21/10/2026,google
+116,Larissa Martins,(73) 99711-0022,larissa.m@email.com,09/11/2026,Site
+117,Felipe Araújo,(73) 99600-1122,felipe.araujo@email.com,10/11/2026,Indicação
+118,Aline Carvalho,(73) 98234-5678,aline.c@email.com,11/11/2026,Instagram
+LINHA_CORROMPIDA_SEM_COLUNAS_ADICIONAIS
+119,Gabriel Dias,73994123456,gabriel.dias@email.com,12/11/2026,WhatsApp
+120,Renata Moreira,(73) 99833-2211,renata.m@email.com,2026-11-14,Google

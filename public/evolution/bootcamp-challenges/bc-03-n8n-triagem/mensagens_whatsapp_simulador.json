@@ -1,0 +1,20 @@
+{
+  "descricao": "15 mensagens simulando atendimento real no WhatsApp para testar triagem automática vs. transbordo obrigatório para humano no n8n.",
+  "mensagens": [
+    { "id": "MSG-01", "telefone": "5573998110001", "texto": "Oi, qual o horário de funcionamento de vocês?", "rota_esperada": "bot_faq" },
+    { "id": "MSG-02", "telefone": "5573998110002", "texto": "Vocês atendem sábado de manhã?", "rota_esperada": "bot_faq" },
+    { "id": "MSG-03", "telefone": "5573998110003", "texto": "Quanto custa a avaliação inicial e aceita Pix?", "rota_esperada": "bot_faq" },
+    { "id": "MSG-04", "telefone": "5573998110004", "texto": "Quero CANCELAR meu contrato hoje mesmo e exigir reembolso!", "rota_esperada": "transbordo_humano_urgente" },
+    { "id": "MSG-05", "telefone": "5573998110005", "texto": "Fui muito mal atendido ontem, vou abrir reclamação no Procon se ninguém me ligar.", "rota_esperada": "transbordo_humano_urgente" },
+    { "id": "MSG-06", "telefone": "5573998110006", "texto": "Qual o endereço da unidade do centro? Tem estacionamento?", "rota_esperada": "bot_faq" },
+    { "id": "MSG-07", "telefone": "5573998110007", "texto": "Quero agendar uma consulta para quinta-feira à tarde.", "rota_esperada": "bot_agendamento" },
+    { "id": "MSG-08", "telefone": "5573998110008", "texto": "Cobraram duas vezes no meu cartão de crédito! Preciso de estorno agora.", "rota_esperada": "transbordo_humano_urgente" },
+    { "id": "MSG-09", "telefone": "5573998110009", "texto": "Vocês aceitam plano de saúde Unimed ou Bradesco?", "rota_esperada": "bot_faq" },
+    { "id": "MSG-10", "telefone": "5573998110010", "texto": "Posso falar direto com o gerente ou com alguém do financeiro?", "rota_esperada": "transbordo_humano_urgente" },
+    { "id": "MSG-11", "telefone": "5573998110011", "texto": "Quanto tempo dura o procedimento completo?", "rota_esperada": "bot_faq" },
+    { "id": "MSG-12", "telefone": "5573998110012", "texto": "Preciso remarcar minha consulta de amanhã para semana que vem.", "rota_esperada": "bot_agendamento" },
+    { "id": "MSG-13", "telefone": "5573998110013", "texto": "Meu exame veio com erro no nome e preciso de nota fiscal corrigida urgente.", "rota_esperada": "transbordo_humano_urgente" },
+    { "id": "MSG-14", "telefone": "5573998110014", "texto": "Vocês parcelam em quantas vezes no cartão?", "rota_esperada": "bot_faq" },
+    { "id": "MSG-15", "telefone": "5573998110015", "texto": "Oi! Vi o anúncio no Instagram e queria saber como funciona o pacote.", "rota_esperada": "bot_comercial" }
+  ]
+}

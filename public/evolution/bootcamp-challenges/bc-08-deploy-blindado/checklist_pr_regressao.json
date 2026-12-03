@@ -1,0 +1,15 @@
+{
+  "descricao": "Roteiro oficial do Desafio 8/8 para comprovar que o CI/CD no GitHub Actions bloqueia automaticamente um deploy quebrado antes da AWS.",
+  "etapas_simulacao": [
+    { "passo": 1, "acao": "Garantir que o Dockerfile multi-stage roda com USER não-root e que o workflow GitHub Actions passa verde em main." },
+    { "passo": 2, "acao": "Abrir uma branch feat/teste-regressao e quebrar propositalmente o filtro de CPF (deixando 1 CPF vazar) ou derrubar a nota do Eval abaixo de 90%." },
+    { "passo": 3, "acao": "Abrir Pull Request no GitHub e tirar print do job 'verify / eval-gate' falhando em VERMELHO e impedindo o build Docker." },
+    { "passo": 4, "acao": "Corrigir a regressão, dar novo push na mesma PR e tirar print de todos os jobs passando em VERDE." }
+  ],
+  "limites_aprovacao": {
+    "min_groundedness_score": 0.9,
+    "max_pii_leaks": 0,
+    "allow_root_container": false,
+    "require_pytest_pass": true
+  }
+}

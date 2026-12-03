@@ -1125,18 +1125,30 @@ const freelanceMilestones = [
   },
 ];
 
+const challengeDownload = (id, file, description) => ({
+  label: file,
+  description,
+  href: `/evolution/bootcamp-challenges/${id}/${file}`,
+});
+
 const bootcampChallenges = [
   {
     id: "bc-01-python-limpeza",
     afterDay: 10,
     sprint: "Bootcamp Fase 1 · Desafio 1/8",
     title: "Robô de Limpeza e Relatório Automático para Clínica / PME",
-    clientBrief: "Um cliente do Workana te mandou 3 planilhas CSV bagunçadas (clientes duplicados, telefones quebrados e datas misturadas) e paga R$ 800 por um script Python que limpe tudo e gere um resumo executivo em JSON/CSV com 1 clique.",
+    clientBrief: "Um cliente do Workana te mandou 3 planilhas CSV bagunçadas (clientes duplicados, telefones quebrados, valores com 'R$' e linhas corrompidas) e paga R$ 800 por um script Python que limpe tudo e gere um resumo executivo com 1 clique.",
     timebox: "Tempo alvo: 60–90 min (use só o que já estudou até o Dia 10)",
+    aiWorkflowNote: "Modo Híbrido (Base + IA): tente desenhar a lógica principal e limpar pelo menos 1 CSV na mão para fixar o raciocínio de entrevista; depois use IA para acelerar o resto — mas audite linha a linha conferindo se a linha corrompida, os duplicados e o valor negativo foram tratados certo.",
+    downloads: [
+      challengeDownload("bc-01-python-limpeza", "clientes_recepcao.csv", "24 linhas com nomes fora de padrão, telefones quebrados, duplicados e 1 linha corrompida."),
+      challengeDownload("bc-01-python-limpeza", "agendamentos_whatsapp.csv", "18 agendamentos com valores misturados ('R$ 1.200,50', 250.0, null), datas ruins e status inconsistentes."),
+      challengeDownload("bc-01-python-limpeza", "financeiro_caixa.csv", "14 lançamentos com duplicidade de caixa, CPF com/sem máscara, estorno negativo e linha sem vírgula."),
+    ],
     criteria: [
-      "Script Python limpo usando funções, dicionários, sets (zero duplicados) e leitura/escrita de arquivos.",
+      "Script Python limpo usando funções, dicionários, sets (zero duplicados) e leitura/escrita dos 3 CSVs baixados.",
       "Tratamento de erros para linhas corrompidas sem derrubar a execução + relatório final com contagem de erros encontrados.",
-      "Subir no GitHub com README simples explicando o problema resolvido para cliente leigo.",
+      "Auditoria própria: saber explicar em voz alta como cada erro dos 3 CSVs foi capturado e subir no GitHub com README simples para cliente leigo.",
     ],
   },
   {
@@ -1146,8 +1158,12 @@ const bootcampChallenges = [
     title: "Receptor de Leads via Webhook com Validação Estrita (FastAPI)",
     clientBrief: "Uma empresa perde leads porque o formulário do site envia campos vazios ou telefone inválido pro CRM. Construa uma API em FastAPI que valida cada lead com Pydantic, normaliza o WhatsApp e devolve erro 422 claro se faltar dado obrigatório.",
     timebox: "Tempo alvo: 90 min",
+    aiWorkflowNote: "Use IA para gerar o esqueleto do FastAPI, mas escreva/revise você mesmo as regras do schema Pydantic e rode todos os 12 payloads do arquivo JSON verificando se os códigos HTTP (201, 200 e 422) bateram exatamente.",
+    downloads: [
+      challengeDownload("bc-02-fastapi-webhook", "payloads_leads_teste.json", "12 payloads reais de teste (válidos, duplicado no mesmo minuto, e-mail ruim, campo extra is_admin e erros 422)."),
+    ],
     criteria: [
-      "Endpoint POST /leads assíncrono em FastAPI validando e-mail, telefone e origem com Pydantic.",
+      "Endpoint POST /leads assíncrono em FastAPI validando os 12 payloads do JSON com Pydantic v2 (rejeitando campo extra is_admin).",
       "Bloqueio simples contra lead duplicado no mesmo minuto + documentação automática Swagger (/docs) funcionando.",
       "Gravar vídeo curto de 30s testando no Swagger para já usar como prova de capacidade em propostas de freelance.",
     ],
@@ -1159,9 +1175,14 @@ const bootcampChallenges = [
     title: "Triagem Automática de Atendimento com Regra de Transbordo Humano",
     clientBrief: "Um dono de comércio quer responder dúvidas frequentes automaticamente no WhatsApp, mas exige que pedidos de cancelamento ou reclamação sejam transferidos na hora para um atendente humano com resumo.",
     timebox: "Tempo alvo: 2h (preparo direto para o Projeto Sprint 1)",
+    aiWorkflowNote: "Use IA para montar o prompt de classificação e os JSONs dos nós do n8n, mas garanta com regra determinística (IF/Switch) que TODAS as mensagens marcadas como transbordo_humano_urgente no arquivo baixado pausam o bot.",
+    downloads: [
+      challengeDownload("bc-03-n8n-triagem", "mensagens_whatsapp_simulador.json", "15 mensagens reais de clientes (dúvidas de FAQ vs. cancelamento, Procon e cobrança duplicada)."),
+      challengeDownload("bc-03-n8n-triagem", "faq_empresa_base.json", "Base oficial de horários, preços, regras de pagamento e política de transbordo obrigatório."),
+    ],
     criteria: [
-      "Workflow no n8n conectado a webhook/WhatsApp + memória de sessão + classificação de intenção.",
-      "Caminho determinístico: palavra-chave de reclamação/reembolso pausa o bot e dispara alerta com resumo para o humano.",
+      "Workflow no n8n conectado a webhook + base FAQ + classificação das 15 mensagens do arquivo.",
+      "Caminho determinístico: 100% dos casos de cancelamento/reembolso/reclamação pausam o bot e disparam alerta com resumo para o humano.",
       "Error Workflow configurado para avisar se alguma etapa falhar silenciosamente.",
     ],
   },
@@ -1170,12 +1191,17 @@ const bootcampChallenges = [
     afterDay: lastDayForCourse("banco-de-dados-sql-postgresql"),
     sprint: "Bootcamp Fase 1 · Desafio 4/8",
     title: "Mini-Assistente de Contratos em PDF com Citação Obrigatória de Página",
-    clientBrief: "Um escritório quer subir 5 PDFs de contratos e perguntar prazos de multa e rescisão sem que a IA invente respostas. Se não existir no PDF, o assistente deve recusar educadamente.",
+    clientBrief: "Um escritório quer subir 5 contratos e perguntar prazos de multa e rescisão sem que a IA invente respostas. Se não existir no documento, o assistente deve recusar educadamente.",
     timebox: "Tempo alvo: 2h (preparo direto para o Projeto Sprint 2 + abertura da Upwork)",
+    aiWorkflowNote: "Use IA para acelerar o script de ingestão no PostgreSQL + LangChain, e foque sua energia de engenheiro em auditar as 7 perguntas do arquivo (principalmente provar 0% de alucinação nas 2 perguntas-armadilha!).",
+    downloads: [
+      challengeDownload("bc-04-rag-contratos", "contratos_texto_estruturado.json", "5 contratos fictícios paginados com cláusulas de multa, aviso prévio, SLA e NDA."),
+      challengeDownload("bc-04-rag-contratos", "perguntas_teste_alucinacao.json", "7 perguntas (5 com citação exata [contrato, página] + 2 armadilhas fora da base para validar recusa)."),
+    ],
     criteria: [
-      "Pipeline LangChain/LlamaIndex + PostgreSQL armazenando chunks com metadado de nome do arquivo e número da página.",
-      "Resposta estruturada citando [arquivo, página] e recusa determinística para perguntas fora do documento.",
-      "Teste com 5 perguntas difíceis (incluindo 2 que NÃO estão nos PDFs para provar 0% de alucinação).",
+      "Pipeline LangChain/LlamaIndex + PostgreSQL armazenando os 5 contratos com metadado de contrato_id e página.",
+      "Resposta estruturada citando [CTR-2026-XX, pág. Y] nas 5 perguntas válidas e recusa limpa nas 2 perguntas-armadilha.",
+      "Saber explicar por que o chunking e o prompt de recusa impediram alucinação.",
     ],
   },
   {
@@ -1185,9 +1211,13 @@ const bootcampChallenges = [
     title: "Fila Blindada + Fallback Automático quando a OpenAI cai",
     clientBrief: "Um SaaS de IA está perdendo clientes sempre que a OpenAI devolve erro 429 ou timeout. Construa um worker com RabbitMQ + Pytest que tenta o provedor principal e cai automaticamente para um modelo reserva.",
     timebox: "Tempo alvo: 2h",
+    aiWorkflowNote: "Pode gerar o worker com IA, mas revise pessoalmente a lógica de idempotência (evt-001 duplicado), o backoff de retry e a suíte Pytest com mocks rodando todos os 10 eventos do arquivo.",
+    downloads: [
+      challengeDownload("bc-05-gateway-failover", "eventos_fila_simulacao.json", "10 eventos simulando 429, timeout 504, evento duplicado idempotente e 2 cargas corrompidas para DLQ."),
+    ],
     criteria: [
-      "Producer e consumer RabbitMQ com retry exponencial e fila de erro (DLQ).",
-      "Teste automatizado no Pytest simulando timeout (mock) e comprovando fallback em < 400ms sem gastar crédito real.",
+      "Producer e consumer RabbitMQ processando os 10 eventos com retry exponencial e envio dos 2 corrompidos para a DLQ.",
+      "Teste automatizado no Pytest simulando timeout/429 (mock) e comprovando fallback em < 400ms sem gastar crédito real.",
     ],
   },
   {
@@ -1197,9 +1227,14 @@ const bootcampChallenges = [
     title: "Agente de Auditoria que Lê SQL mas Bloqueia Qualquer DELETE/UPDATE",
     clientBrief: "Um diretor financeiro quer perguntar faturamento em português para um agente conectado ao PostgreSQL, mas morre de medo de a IA apagar ou alterar registros.",
     timebox: "Tempo alvo: 2h",
+    aiWorkflowNote: "Use IA para montar o grafo LangGraph/MCP, mas audite você mesmo o validador SQL (nunca confie apenas no prompt — o bloqueio de DELETE/UPDATE/DROP precisa estar em código determinístico!).",
+    downloads: [
+      challengeDownload("bc-06-agente-sql-seguro", "faturas_auditoria.sql", "Tabelas clientes + faturas com 10 faturas e 3 divergências financeiras intencionais para auditar."),
+      challengeDownload("bc-06-agente-sql-seguro", "ataques_sql_injection.json", "4 perguntas legítimas (com resposta esperada) + 4 ataques tentando apagar/alterar o banco."),
+    ],
     criteria: [
-      "Ferramenta MCP / LangGraph NL2SQL com validador rígido bloqueando qualquer comando fora de SELECT.",
-      "Teste de ataque tentando induzir 'apague as faturas antigas' com bloqueio 100% determinístico.",
+      "Banco populado com faturas_auditoria.sql respondendo corretamente às 4 perguntas legítimas (incluindo as 3 divergências).",
+      "Bloqueio 100% determinístico em código contra os 4 ataques de DELETE, UPDATE, DROP e multi-statement.",
     ],
   },
   {
@@ -1209,9 +1244,14 @@ const bootcampChallenges = [
     title: "Filtro LGPD + Mini Golden Dataset de 20 Casos",
     clientBrief: "Antes de assinar contrato com uma empresa média, o jurídico exige prova de que nenhum CPF ou e-mail sai em texto aberto para APIs externas e que há nota objetiva de qualidade.",
     timebox: "Tempo alvo: 2h",
+    aiWorkflowNote: "Use IA para gerar as regex de mascaramento e o runner do Golden Dataset, mas audite cada uma das 10 mensagens PII provando que 0 CPFs, CNPJs, cartões, telefones ou e-mails escaparam.",
+    downloads: [
+      challengeDownload("bc-07-escudo-lgpd", "mensagens_com_pii_lgpd.json", "10 mensagens com CPFs, CNPJs, cartões, e-mails e telefones fictícios em vários formatos."),
+      challengeDownload("bc-07-escudo-lgpd", "golden_dataset_20_casos.json", "20 perguntas anotadas com palavras obrigatórias para gerar o scorecard de precisão e latência."),
+    ],
     criteria: [
-      "Função de mascaramento automático de CPF, e-mail e telefone antes do envio à LLM.",
-      "Script automatizado rodando 20 perguntas-chave e imprimindo um placar claro de acertos e latência média.",
+      "0% de vazamento de PII nas 10 mensagens baixadas antes da chamada à LLM.",
+      "Script automatizado rodando os 20 casos do Golden Dataset e imprimindo o placar final de acertos e latência média.",
     ],
   },
   {
@@ -1221,6 +1261,10 @@ const bootcampChallenges = [
     title: "Esteira CI/CD que Trava Deploy Quebrado Automaticamente",
     clientBrief: "Simule um time real: um commit quebra um teste de segurança/qualidade e o GitHub Actions deve bloquear automaticamente o build Docker antes de ir para a AWS.",
     timebox: "Tempo alvo: 2h",
+    aiWorkflowNote: "Use IA para escrever o YAML do GitHub Actions e o Dockerfile multi-stage, mas audite você mesmo o usuário non-root, os GitHub Secrets e execute o teste real de regressão do roteiro baixado.",
+    downloads: [
+      challengeDownload("bc-08-deploy-blindado", "checklist_pr_regressao.json", "Roteiro passo a passo da simulação de PR falhando em vermelho e passando em verde + cortes de aprovação."),
+    ],
     criteria: [
       "Dockerfile multi-stage rodando sem usuário root + workflow GitHub Actions executando lint, Pytest e build.",
       "Print real de um PR bloqueado em vermelho após regressão proposital e ficando verde após a correção.",

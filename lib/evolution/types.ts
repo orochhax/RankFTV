@@ -131,6 +131,8 @@ export type RoadmapBootcampChallenge = {
   title: string;
   clientBrief: string;
   timebox: string;
+  aiWorkflowNote?: string;
+  downloads?: Array<{ label: string; description: string; href: string }>;
   criteria: string[];
 };
 

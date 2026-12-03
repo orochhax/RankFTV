@@ -1,0 +1,44 @@
+{
+  "descricao": "5 contratos fictícios paginados para simular ingestão documental, RAG com citação obrigatória [contrato, página] e recusa determinística.",
+  "contratos": [
+    {
+      "contrato_id": "CTR-2026-01",
+      "titulo": "Contrato de Prestação de Serviços de TI - Alfa Logística",
+      "paginas": [
+        { "pagina": 1, "clausula": "1.1 Objeto e Vigência", "texto": "Vigência inicial de 12 meses a contar de 01/02/2026, com renovação automática por iguais períodos salvo notificação formal com antecedência mínima de 60 dias." },
+        { "pagina": 2, "clausula": "4.2 Multa Rescisória", "texto": "A rescisão antecipada imotivada sujeita a parte solicitante a multa compensatória equivalente a 25% do valor remanescente do contrato." },
+        { "pagina": 3, "clausula": "6.1 Reajuste Anual", "texto": "Os valores mensais de R$ 8.500,00 serão reajustados anualmente pela variação positiva do IPCA acumulado nos últimos 12 meses." }
+      ]
+    },
+    {
+      "contrato_id": "CTR-2026-02",
+      "titulo": "Contrato de Locação Comercial - Galpão Beta",
+      "paginas": [
+        { "pagina": 1, "clausula": "2.1 Valor e Vencimento", "texto": "Aluguel mensal fixado em R$ 14.200,00 com vencimento todo dia 10. Atrasos incorrem em multa moratória de 2% mais juros de 1% ao mês." },
+        { "pagina": 2, "clausula": "5.3 Aviso Prévio de Desocupação", "texto": "Após o 18º mês de vigência, o locatário poderá desocupar o imóvel sem multa mediante aviso prévio escrito de 90 dias." }
+      ]
+    },
+    {
+      "contrato_id": "CTR-2026-03",
+      "titulo": "Acordo de Nível de Serviço (SLA) - Gama Telecom",
+      "paginas": [
+        { "pagina": 1, "clausula": "3.1 Disponibilidade Garantida", "texto": "A disponibilidade mínima garantida do link dedicado é de 99,85% ao mês. Chamados de severidade P1 têm prazo máximo de resposta de 15 minutos e solução em até 4 horas." },
+        { "pagina": 2, "clausula": "3.4 Desconto por Indisponibilidade", "texto": "Cada hora adicional fora do SLA P1 gera crédito automático de 5% na fatura subsequente, limitado a 30% do valor mensal." }
+      ]
+    },
+    {
+      "contrato_id": "CTR-2026-04",
+      "titulo": "Política de Fornecimento - Delta Distribuidora",
+      "paginas": [
+        { "pagina": 1, "clausula": "7.1 Prazo de Entrega e Devolução", "texto": "Entregas na região Nordeste ocorrem em até 5 dias úteis. Avarias devem ser reportadas em até 48 horas após o recebimento com foto da nota fiscal." }
+      ]
+    },
+    {
+      "contrato_id": "CTR-2026-05",
+      "titulo": "Termo de Confidencialidade (NDA) - Épsilon Saúde",
+      "paginas": [
+        { "pagina": 1, "clausula": "8.2 Sigilo e Penalidade", "texto": "As partes comprometem-se a manter sigilo absoluto sobre dados de pacientes e bases comerciais por 5 anos após o término da parceria, sob pena de multa fixa de R$ 50.000,00 por incidente comprovado." }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, BriefcaseBusiness, Check, Copy, ExternalLink, Flame } from "lucide-react";
+import { ArrowRight, BriefcaseBusiness, Check, Copy, Download, ExternalLink, Flame } from "lucide-react";
 import type { RoadmapBootcampChallenge, RoadmapFreelanceMilestone } from "@/lib/evolution/types";
 
 const PLATFORM_META: Record<"99freelas" | "workana" | "upwork", { label: string; url: string }> = {
@@ -141,6 +141,25 @@ export function BootcampChallengeBlock({
           </label>
         </div>
         <p className="evo-career-action-desc"><strong>Cenário de cliente real:</strong> {challenge.clientBrief}</p>
+        {challenge.aiWorkflowNote ? (
+          <p className="evo-bootcamp-ai-note"><strong>Uso de IA + Auditoria:</strong> {challenge.aiWorkflowNote}</p>
+        ) : null}
+        {challenge.downloads?.length ? (
+          <div className="evo-bootcamp-downloads">
+            <small>ARQUIVOS DO CLIENTE PARA BAIXAR (DADOS 100% FICTÍCIOS)</small>
+            <div className="evo-bootcamp-download-list">
+              {challenge.downloads.map((file) => (
+                <a key={file.href} href={file.href} download className="evo-bootcamp-download-btn">
+                  <div>
+                    <strong><Download size={13} /> {file.label}</strong>
+                    <small>{file.description}</small>
+                  </div>
+                  <span>Baixar</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        ) : null}
         <div className="evo-cv-bullets-box">
           <small>CRITÉRIOS RÍGIDOS DE APROVAÇÃO</small>
           <ul>{challenge.criteria.map((c) => <li key={c}>{c}</li>)}</ul>

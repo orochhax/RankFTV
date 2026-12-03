@@ -1,0 +1,19 @@
+cod_agenda,cliente_nome,telefone_contato,servico,valor_estimado,data_consulta,status
+AG-001,Maria da Silva,73998123456,Avaliação Inicial,"R$ 250,00",20/11/2026,Confirmado
+AG-002,JOÃO PEDRO SOUZA,(73) 99822-1100,Retorno Especialista,180.00,2026-11-20,confirmado 
+AG-003,Ana Clara Oliveira,(73) 98845-1200,Procedimento Estético,"R$ 1.200,50",21/11/2026,CONFIRMADO
+AG-004,Fernanda Costa,(73) 99901-8877,Avaliação Inicial,250,21/11/2026,CANC
+AG-005,Roberto Almeida,73-98111-2233,Limpeza Completa,"R$ 320,00",22/11/2026,Realizado
+AG-006,Juliana Mendes,(73) 99876-5432,Avaliação Inicial,null,23/11/2026,Pendente
+AG-001,MARIA DA SILVA,(73) 99812-3456,Avaliação Inicial,250.0,20/11/2026,Confirmado
+AG-007,Patricia Gomes,(73) 98800-9911,Pacote Trimestral,"R$ 2.400,00",24/11/2026,realizado
+AG-008,Beatriz Santana,73987654321,Avaliação Inicial,"R$ 250,00",25/11/2026,Confirmado
+AG-009,Rafael Nascimento,(73) 99112-3344,Retorno Especialista,180,25/11/2026,Cancelado
+AG-010,Camila Ribeiro,(73) 98877-6655,Procedimento Estético,"R$ 1.150,00",26/11/2026,Realizado
+AG-011,Thiago Barbosa,73 99855 4433,Avaliação Inicial,valor_a_definir,27/11/2026,Pendente
+AG-012,Larissa Martins,(73) 99711-0022,Limpeza Completa,320.00,28/11/2026,Confirmado
+AG-013,Felipe Araújo,(73) 99600-1122,Avaliação Inicial,"R$ 250,00",29/11/2026,Realizado
+AG-014,Aline Carvalho,(73) 98234-5678,Pacote Trimestral,"R$ 2.400,00",30/11/2026,Confirmado
+AG-015,Gabriel Dias,73994123456,Retorno Especialista,180.00,01/12/2026,CANC
+AG-016,Renata Moreira,(73) 99833-2211,Avaliação Inicial,"R$ 250,00",01/12/2026,Realizado
+AG-017,Cliente Sem Cadastro,(73) 99000-0000,Avaliação Inicial,"R$ 250,00",data_errada,Confirmado
