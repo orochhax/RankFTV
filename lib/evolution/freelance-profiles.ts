@@ -204,35 +204,35 @@ Já desenvolvi plataforma web completa em produção (gestão operacional e fina
   {
     id: "upwork",
     name: "Upwork (Global · USD)",
-    statusLabel: "Desbloqueia no Dia 71 · Projeto 1A",
-    unlockNote: "Abrir assim que entregar o Projeto 1A (19/03/2027) com painel visual + vídeo demo em inglês de 60s prontos.",
+    statusLabel: "Desbloqueia no Dia 61 · Fim da Fase 1 Bootcamp",
+    unlockNote: "Abrir em 02/03/2027 ao fechar a Fase 1 do Bootcamp com 2 projetos visuais prontos (WhatsApp/n8n + IA Privada de PDFs).",
     profileUrl: "https://www.upwork.com/",
-    warning: "Estratégia combinada: não abrir agora com portfólio vazio. Entrar no Dia 71 já com 1 sistema real rodando (AI Gateway + painel Next.js + vídeo demo de 60s) para cobrar em dólar desde o primeiro contrato.",
-    suggestedRate: "US$ 25–35/h (evoluindo até US$ 65–90/h no Marco 6)",
-    projectTicket: "US$ 500 a US$ 3.500+ por projeto",
+    warning: "Estratégia combinada: não abrir agora com portfólio vazio. Entrar no Dia 61 (02/03/2027) já com 2 sistemas reais rodando (Automação WhatsApp + IA Privada para Documentos + vídeos de 60s) para cobrar em dólar desde o primeiro contrato.",
+    suggestedRate: "US$ 30–45/h (evoluindo até US$ 65–90/h no Marco 6)",
+    projectTicket: "US$ 1.000 a US$ 5.000+ por projeto",
     checklist: [
-      { id: "freelance-setup-up-conta", label: "Criar perfil na Upwork no Dia 71 já anexando o Projeto 1A com demo visual" },
-      { id: "freelance-setup-up-video", label: "Gravar vídeo de apresentação / demo de 60 segundos mostrando o sistema funcionando" },
+      { id: "freelance-setup-up-conta", label: "Criar perfil na Upwork no Dia 61 (02/03/2027) já anexando os 2 projetos da Fase 1 com demos visuais" },
+      { id: "freelance-setup-up-video", label: "Gravar vídeo de apresentação / demo de 60 segundos mostrando as automações funcionando" },
       { id: "freelance-setup-up-bio", label: "Publicar Title + Overview em inglês focado em ROI, estabilidade e entrega rápida" },
     ],
     fields: [
       {
         id: "up-title",
-        label: "Profile Title (English — Marco 2 / Dia 71)",
-        value: "AI Automation & Python Systems Engineer | FastAPI, Web Dashboards & Resilient Integrations",
+        label: "Profile Title (English — Fim da Fase 1 / Dia 61)",
+        value: "Applied AI & Automation Engineer | Private Document AI (RAG), WhatsApp/n8n & Python APIs",
       },
       {
         id: "up-overview",
         label: "Overview (English — client-friendly, ROI-focused)",
         multiline: true,
-        value: `I help businesses turn manual workflows and fragile AI prototypes into reliable, production-ready web tools and automations.
+        value: `I help businesses automate repetitive operations and deploy private Document AI assistants that work reliably in production.
 
 With a background in mission-critical Telecom NOC operations (24/7 SLAs and incident response) and Software Engineering, I build systems that don't break on Friday night.
 
 What I build for clients:
-• Resilient AI Integrations & Cost-Saving Routing: connect OpenAI, Claude, or Gemini with automatic fallback so your app stays online and avoids overpaying on simple requests.
-• Custom Web Dashboards & APIs: clean interfaces (React/Next.js) backed by fast, well-tested Python APIs (FastAPI / Django).
-• Process & Webhook Automation: reliable background queues, CRM/WhatsApp/ERP integrations, and automated reporting that eliminate hours of repetitive manual work.
+• Private Document & Contract AI (RAG): search complex PDFs, policies, and tables in seconds with verifiable page citations and role-based access security.
+• WhatsApp & Operations Automation (n8n + Python): end-to-end customer triage, CRM/ERP integrations, and human-in-the-loop escalation with measurable ROI.
+• Custom Python APIs & Web Dashboards: clean, tested FastAPI/PostgreSQL backends ready for real daily team usage.
 
 What you can expect: clear English communication, realistic timelines, clean tested code, and a working demo you can click and verify at every milestone. Tell me which workflow is slowing your team down and I will share a clear plan to automate it.`,
       },

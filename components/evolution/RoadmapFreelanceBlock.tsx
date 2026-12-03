@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, BriefcaseBusiness, Check, Copy, ExternalLink } from "lucide-react";
-import type { RoadmapFreelanceMilestone } from "@/lib/evolution/types";
+import { ArrowRight, BriefcaseBusiness, Check, Copy, ExternalLink, Flame } from "lucide-react";
+import type { RoadmapBootcampChallenge, RoadmapFreelanceMilestone } from "@/lib/evolution/types";
 
 const PLATFORM_META: Record<"99freelas" | "workana" | "upwork", { label: string; url: string }> = {
   "99freelas": { label: "99Freelas", url: "https://www.99freelas.com.br/profile/edit" },
@@ -105,6 +105,45 @@ export function FreelanceDayBlock({
               </div>
             );
           })}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function BootcampChallengeBlock({
+  challenge,
+  completed,
+  onToggle,
+}: {
+  challenge: RoadmapBootcampChallenge;
+  completed: Set<string>;
+  onToggle: (id: string, checked: boolean) => void;
+}) {
+  const taskId = `career-bootcamp-${challenge.id}`;
+  const isDone = completed.has(taskId);
+  return (
+    <div className="evo-day-block is-bootcamp">
+      <div className="evo-day-block-head">
+        <Flame size={15} />
+        <span>DESAFIO PRÁTICO DE BOOTCAMP · MODO COMPETIÇÃO</span>
+      </div>
+      <div className={`evo-bootcamp-card${isDone ? " is-done-card" : ""}`}>
+        <div className="evo-career-action-top">
+          <div>
+            <span className="evo-card-kicker is-bootcamp">{challenge.sprint} · {challenge.timebox}</span>
+            <h4>{challenge.title}</h4>
+          </div>
+          <label className={`evo-action-check${isDone ? " is-done" : ""}`}>
+            <input type="checkbox" checked={isDone} onChange={(e) => onToggle(taskId, e.target.checked)} />
+            <span className="evo-check"><Check size={13} /></span>
+            <span><strong>{isDone ? "Desafio aprovado!" : "Marcar como concluído"}</strong></span>
+          </label>
+        </div>
+        <p className="evo-career-action-desc"><strong>Cenário de cliente real:</strong> {challenge.clientBrief}</p>
+        <div className="evo-cv-bullets-box">
+          <small>CRITÉRIOS RÍGIDOS DE APROVAÇÃO</small>
+          <ul>{challenge.criteria.map((c) => <li key={c}>{c}</li>)}</ul>
         </div>
       </div>
     </div>
