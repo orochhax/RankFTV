@@ -1,0 +1,14 @@
+{
+  "empresa": "Clínica Exemplo Saúde & Bem-Estar (Fictícia)",
+  "horario_funcionamento": "Segunda a Sexta das 08h às 19h; Sábado das 08h às 12h.",
+  "endereco": "Av. Brasil, 1450 - Centro (estacionamento conveniado gratuito por 1h).",
+  "pagamento": "Pix (5% desconto), Débito ou Crédito em até 6x sem juros.",
+  "valor_avaliacao": "R$ 250,00 (duração média de 40 minutos).",
+  "planos_saude": "Atendimento particular com emissão de nota fiscal para reembolso.",
+  "regras_transbordo_obrigatorio": [
+    "Qualquer menção a cancelamento, reembolso, estorno ou cobrança duplicada",
+    "Reclamação de mau atendimento, Procon ou ameaça jurídica",
+    "Pedido explícito para falar com gerente, financeiro ou atendente humano",
+    "Erro em nota fiscal ou documento médico"
+  ]
+}

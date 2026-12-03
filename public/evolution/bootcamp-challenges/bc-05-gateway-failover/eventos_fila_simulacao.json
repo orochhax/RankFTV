@@ -1,0 +1,15 @@
+{
+  "descricao": "10 eventos para simular fila RabbitMQ com retries exponenciais, fallback automático entre provedores de LLM e envio de carga corrompida para DLQ.",
+  "eventos": [
+    { "event_id": "evt-001", "tenant": "clinica_alfa", "prompt": "Resuma os horários de atendimento.", "simulate_primary": "ok", "esperado": "processado_primario" },
+    { "event_id": "evt-002", "tenant": "clinica_alfa", "prompt": "Classifique a urgência deste chamado.", "simulate_primary": "429_rate_limit", "esperado": "fallback_secundario_ok" },
+    { "event_id": "evt-003", "tenant": "loja_beta", "prompt": "Gere resposta educada de pós-venda.", "simulate_primary": "timeout_504", "esperado": "fallback_secundario_ok" },
+    { "event_id": "evt-001", "tenant": "clinica_alfa", "prompt": "Evento duplicado com mesmo event_id.", "simulate_primary": "ok", "esperado": "ignorado_idempotente" },
+    { "event_id": "evt-004", "tenant": "loja_beta", "prompt": "Extraia o SKU do pedido #4921.", "simulate_primary": "503_unavailable", "esperado": "fallback_secundario_ok" },
+    { "event_id": "evt-005", "tenant": "escritorio_gama", "prompt": "", "payload_corrompido": true, "esperado": "enviado_para_dlq_apos_3_retries" },
+    { "event_id": "evt-006", "tenant": "escritorio_gama", "prompt": "Liste os prazos críticos do mês.", "simulate_primary": "ok", "esperado": "processado_primario" },
+    { "event_id": "evt-007", "tenant": "clinica_alfa", "prompt": "Valide se o cliente pediu reembolso.", "simulate_primary": "timeout_504", "esperado": "fallback_secundario_ok" },
+    { "event_id": "evt-008", "tenant": "loja_beta", "prompt": null, "payload_corrompido": true, "esperado": "enviado_para_dlq_apos_3_retries" },
+    { "event_id": "evt-009", "tenant": "clinica_alfa", "prompt": "Escreva um lembrete de consulta.", "simulate_primary": "ok", "esperado": "processado_primario" }
+  ]
+}

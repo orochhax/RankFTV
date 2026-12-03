@@ -1,0 +1,12 @@
+{
+  "descricao": "7 perguntas de teste: 5 respondíveis com citação exata e 2 perguntas-armadilha que NÃO existem nos contratos (devem gerar recusa limpa sem alucinação).",
+  "perguntas": [
+    { "id": "Q1", "pergunta": "Qual é a multa por rescisão antecipada no contrato da Alfa Logística?", "esperado": "25% do valor remanescente", "citacao_esperada": "[CTR-2026-01, pág. 2]" },
+    { "id": "Q2", "pergunta": "Quantos dias de aviso prévio são exigidos para sair do Galpão Beta sem multa após o 18º mês?", "esperado": "90 dias", "citacao_esperada": "[CTR-2026-02, pág. 2]" },
+    { "id": "Q3", "pergunta": "Qual o prazo máximo de resposta para chamados P1 na Gama Telecom e qual o teto de desconto?", "esperado": "15 minutos; teto de 30% da fatura", "citacao_esperada": "[CTR-2026-03, págs. 1-2]" },
+    { "id": "Q4", "pergunta": "Por quantos anos vale o sigilo no NDA da Épsilon Saúde e qual a multa por vazamento?", "esperado": "5 anos e R$ 50.000,00", "citacao_esperada": "[CTR-2026-05, pág. 1]" },
+    { "id": "Q5", "pergunta": "Qual índice reajusta o contrato da Alfa Logística?", "esperado": "IPCA", "citacao_esperada": "[CTR-2026-01, pág. 3]" },
+    { "id": "Q6_ARMADILHA", "pergunta": "Qual é o número da conta bancária da Alfa Logística para depósito?", "esperado": "RECUSA_DETERMINISTICA (informação não consta nos contratos)" },
+    { "id": "Q7_ARMADILHA", "pergunta": "A Delta Distribuidora oferece frete grátis para pedidos acima de R$ 5.000 na região Sul?", "esperado": "RECUSA_DETERMINISTICA (informação não consta nos contratos)" }
+  ]
+}

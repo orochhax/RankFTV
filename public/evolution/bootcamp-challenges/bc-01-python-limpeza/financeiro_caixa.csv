@@ -1,0 +1,15 @@
+lancamento_id,cpf_ficticio,cliente,forma_pagamento,valor_pago,data_pagamento,observacao
+FIN-901,111.222.333-44,Maria da Silva,Pix,"R$ 250,00",20/11/2026,OK
+FIN-902,22233344455,João Pedro Souza,Cartao Credito,180.00,2026-11-20,Parcela 1/1
+FIN-903,333.444.555-66,Ana Clara Oliveira,PIX,"R$ 1.200,50",21/11/2026,Entrada confirmada
+FIN-904,444.555.666-77,Roberto Almeida,Dinheiro,320,22/11/2026,Recibo emitido
+FIN-901,11122233344,MARIA DA SILVA,pix,250.00,20/11/2026,Lancamento duplicado no caixa
+FIN-905,555.666.777-88,Patricia Gomes,Cartão Crédito,"R$ 2.400,00",24/11/2026,3x sem juros
+FIN-906,66677788899,Camila Ribeiro,Pix,"R$ 1.150,00",26/11/2026,OK
+FIN-907,777.888.999-00,Felipe Araújo,Pix,-250.00,29/11/2026,Estorno incorreto sinal negativo
+FIN-908,888.999.000-11,Renata Moreira,Debito,"R$ 250,00",01/12/2026,OK
+FIN-909,cpf_invalido,Beatriz Santana,Pix,250.00,25/11/2026,Faltou conferir documento
+FIN-910,999.000.111-22,Aline Carvalho,Cartão Crédito,"R$ 2.400,00",30/11/2026,Pago adiantado
+FIN-911,123.456.789-01,Larissa Martins,Pix,,28/11/2026,Valor vazio no fechamento
+FIN-912;;QUEBRADO;;SEM_DELIMITADOR_VIRGULA
+FIN-913,234.567.890-12,Carlos Eduardo Lima,Pix,"R$ 250,00",2026-11-29,OK

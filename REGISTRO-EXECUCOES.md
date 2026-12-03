@@ -5,6 +5,13 @@ de iniciar qualquer tarefa, consultar este arquivo, `PENDENCIAS-V1.md`, o Git e
 o serviço envolvido. Se houver evidência de conclusão, não repetir a tarefa;
 registrar apenas uma revalidação quando ela for necessária.
 
+## 2026-12-02 21:24 (America/Sao_Paulo) — 14 Arquivos Fictícios Baixáveis para os 8 Desafios do Bootcamp + Guia de Uso de IA com Auditoria
+
+- **O que foi feito**:
+  - Criados **14 arquivos fictícios realistas (com erros e cenários de borda intencionais)** em `public/evolution/bootcamp-challenges/<id>/` cobrindo **todos os 8 Desafios do Bootcamp** (3 CSVs bagunçados de clínica/PME para o Desafio 1, payloads FastAPI, simulador WhatsApp/FAQ n8n, 5 contratos paginados + perguntas-armadilha RAG, eventos RabbitMQ/DLQ, SQL de auditoria financeira + ataques SQL injection, mensagens PII LGPD + Golden Dataset 20 casos, e roteiro de regressão CI/CD).
+  - Atualizados `lib/evolution/types.ts`, `scripts/generate-datascience-roadmap-v2.mjs`, `components/evolution/RoadmapFreelanceBlock.tsx` e `app/admin/evolucao/evolution.css` exibindo botões de download direto + bloco **"Uso de IA + Auditoria"** em cada card de desafio.
+  - Adicionado teste automatizado em `lib/evolution/service-unlocks.test.ts` garantindo que 100% dos arquivos listados nos 8 desafios existem em `public/` e sincronizado o snapshot `roadmap` no Supabase Production.
+
 ## 2026-12-02 21:05 (America/Sao_Paulo) — Reordenação em 6 Sprints Orientados a Entrega (Fase 1 Bootcamp Freelance + Fase 2 Anti-Monotonia) e 8 Desafios Práticos
 
 - **O que foi feito**:

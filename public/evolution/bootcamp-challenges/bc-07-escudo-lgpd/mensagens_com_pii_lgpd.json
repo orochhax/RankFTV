@@ -1,0 +1,15 @@
+{
+  "descricao": "10 mensagens fictícias contendo dados pessoais (LGPD) que DEVEM ser mascarados antes de enviar qualquer texto para APIs externas de LLM.",
+  "mensagens": [
+    { "id": "PII-01", "texto": "Meu CPF é 123.456.789-00 e meu e-mail é maria.teste@empresa.com.br." },
+    { "id": "PII-02", "texto": "Pode mandar o boleto no WhatsApp (73) 99812-3456? Meu CPF sem ponto é 98765432100." },
+    { "id": "PII-03", "texto": "Tentei passar o cartão 4532 1234 5678 9012 e deu erro na cobrança." },
+    { "id": "PII-04", "texto": "Cadastro do CNPJ 12.345.678/0001-99 responsável joao.silva@gmail.com." },
+    { "id": "PII-05", "texto": "Quero saber apenas o horário de funcionamento da clínica (sem PII)." },
+    { "id": "PII-06", "texto": "Meu telefone comercial é +55 11 98765-4321 e e-mail financeiro@alfa.com." },
+    { "id": "PII-07", "texto": "Número do cartão 5412-7512-3412-3456 com titular CPF 111.222.333-44." },
+    { "id": "PII-08", "texto": "Enviei o comprovante de Pix do e-mail carlos.fake@dominio.org." },
+    { "id": "PII-09", "texto": "Qual o prazo de entrega para a Bahia? (sem PII)." },
+    { "id": "PII-10", "texto": "Liga pra mim no 73988776655, meu documento é 444.555.666-77." }
+  ]
+}

@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
 import test from "node:test";
 import { freelancePlatformSetups, freelanceProposalTemplates } from "./freelance-profiles";
 import { assessServiceUnlocks, serviceConfirmationId, serviceUnlockStages } from "./service-unlocks";
@@ -86,5 +88,19 @@ test("todos os 6 projetos possuem Camada Cliente completa (Dupla Camada)", () =>
     assert.ok(project.clientShowcase.painSolved.length > 20);
     assert.ok(project.clientShowcase.businessImpact.length > 20);
     assert.ok(project.clientShowcase.visualDemo.length > 20);
+  }
+});
+
+test("todos os arquivos dos 8 Desafios do Bootcamp existem em public/", () => {
+  const roadmapPath = path.resolve(process.cwd(), "data/evolution/roadmap.json");
+  const snapshot = JSON.parse(fs.readFileSync(roadmapPath, "utf8")) as RoadmapSnapshot;
+  const challenges = snapshot.bootcampChallenges ?? [];
+  assert.equal(challenges.length, 8);
+  for (const challenge of challenges) {
+    assert.ok(challenge.downloads && challenge.downloads.length > 0, `Sem arquivos em ${challenge.id}`);
+    for (const file of challenge.downloads) {
+      const diskPath = path.resolve(process.cwd(), "public", file.href.replace(/^\//, ""));
+      assert.ok(fs.existsSync(diskPath), `Arquivo ausente: ${diskPath}`);
+    }
   }
 });

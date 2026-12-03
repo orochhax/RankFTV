@@ -1,0 +1,17 @@
+{
+  "descricao": "12 payloads simulando envios reais do formulário de um cliente para testar validação Pydantic v2, normalização de telefone e bloqueio de duplicidade no FastAPI.",
+  "payloads": [
+    { "caso": "valido_padrao", "esperado_http": 201, "body": { "nome": "Mariana Alves", "email": "mariana.alves@empresa.com.br", "telefone": "(73) 99811-2233", "origem": "google_ads", "mensagem": "Quero automatizar relatórios semanais." } },
+    { "caso": "duplicado_mesmo_minuto", "esperado_http": 200, "body": { "nome": "Mariana Alves", "email": "mariana.alves@empresa.com.br", "telefone": "73998112233", "origem": "google_ads", "mensagem": "Cliquei duas vezes no botão enviar." } },
+    { "caso": "valido_sem_mascara", "esperado_http": 201, "body": { "nome": "  rodrigo mendes ", "email": "RODRIGO@CLINICA.COM", "telefone": "+55 11 98765-4321", "origem": "instagram", "mensagem": "Preciso de triagem no WhatsApp." } },
+    { "caso": "erro_email_invalido", "esperado_http": 422, "body": { "nome": "João Teste", "email": "joao_sem_arroba.com", "telefone": "73999001122", "origem": "site" } },
+    { "caso": "erro_telefone_curto", "esperado_http": 422, "body": { "nome": "Carla Souza", "email": "carla@loja.com", "telefone": "9999-1234", "origem": "site" } },
+    { "caso": "erro_nome_vazio", "esperado_http": 422, "body": { "nome": "   ", "email": "vazio@loja.com", "telefone": "73988776655", "origem": "indicacao" } },
+    { "caso": "erro_origem_desconhecida", "esperado_http": 422, "body": { "nome": "Pedro Lima", "email": "pedro@empresa.com", "telefone": "73988112233", "origem": "origem_aleatoria_xyz" } },
+    { "caso": "campo_extra_inesperado", "esperado_http": 422, "body": { "nome": "Luciana Costa", "email": "luciana@empresa.com", "telefone": "73981234567", "origem": "site", "is_admin": true } },
+    { "caso": "telefone_com_letras", "esperado_http": 422, "body": { "nome": "Paulo Henrique", "email": "paulo@empresa.com", "telefone": "(73) 99abc-1234", "origem": "whatsapp" } },
+    { "caso": "valido_origem_whatsapp", "esperado_http": 201, "body": { "nome": "Fernanda Dias", "email": "fernanda@clinica.com.br", "telefone": "73 99744-8899", "origem": "whatsapp", "mensagem": "Orçamento para painel web." } },
+    { "caso": "erro_sem_telefone", "esperado_http": 422, "body": { "nome": "Diego Rocha", "email": "diego@empresa.com", "origem": "site" } },
+    { "caso": "valido_mensagem_opcional", "esperado_http": 201, "body": { "nome": "Camila Nogueira", "email": "camila@escritorio.com", "telefone": "(21) 99123-4567", "origem": "indicacao" } }
+  ]
+}
