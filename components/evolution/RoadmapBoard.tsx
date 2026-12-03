@@ -5,7 +5,7 @@ import Link from "next/link";
 import { BookOpen, BriefcaseBusiness, Check, Clock3, ExternalLink } from "lucide-react";
 import type { RoadmapDay, RoadmapJobMilestone, RoadmapSnapshot } from "@/lib/evolution/types";
 import { FridayJobsBlock, JobMilestoneDayBlock, LinkedInDayBlock } from "./RoadmapCareerBlocks";
-import { FreelanceDayBlock } from "./RoadmapFreelanceBlock";
+import { BootcampChallengeBlock, FreelanceDayBlock } from "./RoadmapFreelanceBlock";
 
 function getActiveJobStage(roadmap: RoadmapSnapshot, dayNumber: number): RoadmapJobMilestone | null {
   const stages = roadmap.jobMilestones ?? [];
@@ -21,13 +21,15 @@ function collectCareerTaskIds(input: {
   postIds: string[];
   jobMilestone: RoadmapJobMilestone | null;
   freelanceMilestone: RoadmapSnapshot["freelanceMilestones"] extends Array<infer T> | undefined ? T | null : null;
+  bootcampChallenge: RoadmapSnapshot["bootcampChallenges"] extends Array<infer T> | undefined ? T | null : null;
   isFridayRoutine: boolean;
 }): string[] {
-  const { day, bioIds, skillIds, postIds, jobMilestone, freelanceMilestone, isFridayRoutine } = input;
+  const { day, bioIds, skillIds, postIds, jobMilestone, freelanceMilestone, bootcampChallenge, isFridayRoutine } = input;
   const cvIds = jobMilestone ? jobMilestone.cvSteps.map((_, idx) => `career-cv-${jobMilestone.id}-${idx + 1}`) : [];
   const flIds = freelanceMilestone ? freelanceMilestone.platforms.map((p) => `career-freelance-${freelanceMilestone.id}-${p}`) : [];
+  const bcIds = bootcampChallenge ? [`career-bootcamp-${bootcampChallenge.id}`] : [];
   const fridayIds = isFridayRoutine ? [`career-friday-apply-${day.date}`, `career-friday-notes-${day.date}`] : [];
-  return [...bioIds, ...skillIds, ...postIds, ...cvIds, ...flIds, ...fridayIds];
+  return [...bioIds, ...skillIds, ...postIds, ...cvIds, ...flIds, ...bcIds, ...fridayIds];
 }
 
 function getDayCareerContext(roadmap: RoadmapSnapshot, day: RoadmapDay) {
@@ -38,6 +40,7 @@ function getDayCareerContext(roadmap: RoadmapSnapshot, day: RoadmapDay) {
   const posts = (roadmap.careerPosts ?? []).filter((p) => p.afterDay === day.dayNumber);
   const jobMilestone = (roadmap.jobMilestones ?? []).find((j) => j.afterDay === day.dayNumber) ?? null;
   const freelanceMilestone = (roadmap.freelanceMilestones ?? []).find((f) => f.afterDay === day.dayNumber) ?? null;
+  const bootcampChallenge = (roadmap.bootcampChallenges ?? []).find((c) => c.afterDay === day.dayNumber) ?? null;
   const activeJobStage = getActiveJobStage(roadmap, day.dayNumber);
   const isFridayRoutine = !jobMilestone && day.weekday === "sexta-feira" && Boolean(activeJobStage);
 
@@ -48,10 +51,11 @@ function getDayCareerContext(roadmap: RoadmapSnapshot, day: RoadmapDay) {
     postIds: posts.map((p) => `career-post-${p.id}`),
     jobMilestone,
     freelanceMilestone,
+    bootcampChallenge,
     isFridayRoutine,
   });
 
-  return { bioUpdates, skills, posts, jobMilestone, freelanceMilestone, activeJobStage, isFridayRoutine, careerTaskIds };
+  return { bioUpdates, skills, posts, jobMilestone, freelanceMilestone, bootcampChallenge, activeJobStage, isFridayRoutine, careerTaskIds };
 }
 
 function findCurrentDay(roadmap: RoadmapSnapshot, completed: Set<string>) {
@@ -90,6 +94,7 @@ function DaySummaryBadges({ day, ctx }: { day: RoadmapDay; ctx: ReturnType<typeo
   if (ctx.posts.length > 0) badges.push({ cls: "is-post", label: "Post LinkedIn" });
   if (ctx.jobMilestone) badges.push({ cls: "is-jobs", label: "Vagas & CV" });
   if (ctx.freelanceMilestone) badges.push({ cls: "is-freelance", label: "Freelance" });
+  if (ctx.bootcampChallenge) badges.push({ cls: "is-bootcamp", label: "Desafio Bootcamp" });
   if (ctx.isFridayRoutine) badges.push({ cls: "is-friday", label: "Sexta de Vagas" });
   return <div className="evo-day-badges">{badges.map((b) => <span key={b.label} className={`evo-badge ${b.cls}`}>{b.label}</span>)}</div>;
 }
@@ -122,6 +127,9 @@ function DayCareerBlocks({
       />
       {ctx.jobMilestone ? (
         <JobMilestoneDayBlock job={ctx.jobMilestone} completed={completed} copiedId={copiedId} onToggle={onToggle} onCopy={onCopy} />
+      ) : null}
+      {ctx.bootcampChallenge ? (
+        <BootcampChallengeBlock challenge={ctx.bootcampChallenge} completed={completed} onToggle={onToggle} />
       ) : null}
       {ctx.freelanceMilestone ? (
         <FreelanceDayBlock milestone={ctx.freelanceMilestone} completed={completed} copiedId={copiedId} onToggle={onToggle} onCopy={onCopy} />

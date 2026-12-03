@@ -124,6 +124,16 @@ export type RoadmapFreelanceMilestone = {
   upworkOverview?: string;
 };
 
+export type RoadmapBootcampChallenge = {
+  id: string;
+  afterDay: number;
+  sprint: string;
+  title: string;
+  clientBrief: string;
+  timebox: string;
+  criteria: string[];
+};
+
 export type RoadmapSnapshot = {
   generatedAt: string;
   sourcePath: string;
@@ -138,6 +148,7 @@ export type RoadmapSnapshot = {
   careerPosts?: RoadmapCareerPost[];
   jobMilestones?: RoadmapJobMilestone[];
   freelanceMilestones?: RoadmapFreelanceMilestone[];
+  bootcampChallenges?: RoadmapBootcampChallenge[];
   curation?: {
     basis: string;
     level: string;

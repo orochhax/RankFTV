@@ -5,6 +5,16 @@ de iniciar qualquer tarefa, consultar este arquivo, `PENDENCIAS-V1.md`, o Git e
 o serviço envolvido. Se houver evidência de conclusão, não repetir a tarefa;
 registrar apenas uma revalidação quando ela for necessária.
 
+## 2026-12-02 21:05 (America/Sao_Paulo) — Reordenação em 6 Sprints Orientados a Entrega (Fase 1 Bootcamp Freelance + Fase 2 Anti-Monotonia) e 8 Desafios Práticos
+
+- **O que foi feito**:
+  - Reordenado o roadmap Curva C (`177 dias úteis · 02/12/2026 a 18/08/2027 · 2.233 itens oficiais preservados`) em **6 Sprints Orientados a Entrega**, mantendo os Dias 01–10 100% intactos (sem interromper o estudo em andamento):
+    - **Fase 1 · Bootcamp Freelance (`61 dias úteis · 02/12/2026 a 02/03/2027`):** Sprint 1 (Python de automação, Git, FastAPI, n8n → Projeto `orquestrador-n8n` até `28/01/2027`) + Sprint 2 (LangChain, LLMs/Ollama, PostgreSQL → Projeto `rag-multitenant` até `02/03/2027` + abertura da Upwork USD).
+    - **Fase 2A (`56 dias úteis · 03/03 a 25/05/2027`):** Sprint 3 (Python POO/SQLite, Pytest, RabbitMQ, JS/Node Parte 1 → Projeto `gateway-webhooks`) + Sprint 4 (React/TS/Next.js Parte 2, Agentic AI, LangGraph/MCP → Projeto `enxame-agentes`), eliminando blocos longos e monótonos num único assunto.
+    - **Fase 2B (`60 dias úteis · 26/05 a 18/08/2027`):** Sprint 5 (SQL analítico, Databricks, Discovery, NLP, MLOps → Projeto `evals-guardrails`) + Sprint 6 (Django/DRF, Docker/K8s, CI/CD, AWS → Projeto Capstone `enterprise-deploy-aws`).
+  - Adicionados **8 Desafios Práticos de Bootcamp (`bootcampChallenges`)** com cenário real de cliente, timebox, critérios rígidos de aprovação e checkbox salvo no Supabase (`components/evolution/RoadmapFreelanceBlock.tsx` + `RoadmapBoard.tsx`).
+  - Sincronizada a ordem cronológica dos 6 projetos em `app/admin/evolucao/datascience/page.tsx`, dos marcos de carreira/vagas/freelance, da Upwork (antecipada para o Dia 61 / `02/03/2027`) e das faixas dinâmicas em `lib/evolution/service-unlocks.ts`, com snapshot sincronizado no Supabase Production.
+
 ## 2026-12-02 18:30 (America/Sao_Paulo) — Ecossistema de Marca Pessoal, Central de Freelance (99Freelas, Workana e Upwork) & Projetos Dupla Camada
 
 - **O que foi feito**:

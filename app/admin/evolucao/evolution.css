@@ -1175,7 +1175,13 @@
 
 /* Central de Freelance & Gatilhos no Calendário */
 .evo-badge.is-freelance { color: #9a3412; background: #fff3eb; border: 1px solid #fdba74; }
+.evo-badge.is-bootcamp { color: #991b1b; background: #fef2f2; border: 1px solid #fca5a5; }
 .evo-day-block.is-freelance .evo-day-block-head { color: #9a3412; }
+.evo-day-block.is-bootcamp .evo-day-block-head { color: #991b1b; }
+.evo-bootcamp-card { padding: 15px 16px; border: 1px solid #f7baba; border-radius: 12px; background: #fff7f7; display: grid; gap: 10px; }
+.evo-bootcamp-card.is-done-card { border-color: #a9dfc7; background: #f4fcf8; }
+.evo-bootcamp-card h4 { margin: 4px 0 0; color: #450a0a; font-size: 13px; }
+.evo-card-kicker.is-bootcamp { color: #b91c1c; }
 .evo-freelance-card { padding: 15px 16px; border: 1px solid #f5cba0; border-radius: 12px; background: #fffaf5; display: grid; gap: 11px; }
 .evo-freelance-card h4 { margin: 4px 0 0; color: #431407; font-size: 13px; }
 .evo-card-kicker.is-freelance { color: #b45309; }

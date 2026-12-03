@@ -66,7 +66,7 @@ test("alinha faixas de serviços dinamicamente para o roadmap Curva C (177 dias)
     })),
   };
   const result = assessServiceUnlocks(curveC, new Set<string>());
-  assert.deepEqual(result.map((s) => s.unlockDay), [39, 71, 127, 177]);
+  assert.deepEqual(result.map((s) => s.unlockDay), [23, 61, 117, 177]);
 });
 
 test("perfis de freelance BR não contêm links externos nem dados de contato proibidos", () => {

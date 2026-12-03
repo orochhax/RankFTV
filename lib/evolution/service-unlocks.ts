@@ -95,10 +95,10 @@ function resolveStageRanges(roadmap: RoadmapSnapshot, stage: ServiceUnlockStage)
   if (roadmap.totalBusinessDays < 100) {
     return { unlockDay: stage.unlockDay, dayRanges: stage.dayRanges };
   }
-  const jobs = roadmap.jobMilestones ?? [];
-  const d1 = jobs[0]?.afterDay ?? 39;
-  const d2 = jobs[1]?.afterDay ?? 71;
-  const d3 = jobs[3]?.afterDay ?? 127;
+  const jobs = [...(roadmap.jobMilestones ?? [])].sort((a, b) => a.afterDay - b.afterDay);
+  const d1 = jobs[0]?.afterDay ?? 23;
+  const d2 = jobs[2]?.afterDay ?? 61;
+  const d3 = jobs[4]?.afterDay ?? 117;
   const d4 = roadmap.totalBusinessDays;
   const mapped: Record<ServiceUnlockStage["id"], { unlockDay: number; dayRanges: Array<[number, number]> }> = {
     m1: { unlockDay: d1, dayRanges: [[1, d1]] },

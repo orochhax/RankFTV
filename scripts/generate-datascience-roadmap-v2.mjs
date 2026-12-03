@@ -126,19 +126,19 @@ const catalog = buildCatalog(curriculumSnapshot);
 
 const phaseInfo = {
   p1: {
-    priority: "Prioridade 1",
-    title: "Engenharia de Software, Backend, Filas & Dados Corporativos",
-    description: "Python avançado, POO, Pytest, Git, FastAPI assíncrono, Django REST Framework, filas com RabbitMQ/Redis, TypeScript/React/Next.js, PostgreSQL, SQL avançado e Lakehouse com Databricks.",
+    priority: "Fase 1 · Bootcamp Freelance",
+    title: "Sprints 1–2: Automação B2B, WhatsApp (n8n), APIs & IA Privada para Documentos",
+    description: "Imersão prática de entrada (~3 meses) focada em caixa rápido no freelance: Python de automação, Git, FastAPI, n8n/WhatsApp, LangChain/LLMs, PostgreSQL e 2 grandes sistemas vendáveis (Automação B2B + Assistente Privado de Contratos).",
   },
   p2: {
-    priority: "Prioridade 2",
-    title: "Discovery FDE, Automação Omnichannel, LLMs & RAG Híbrido (RBAC)",
-    description: "Engenharia de requisitos e Discovery FDE, orquestração no n8n com WhatsApp e Redis, arquitetura Transformer, Prompt Engineering, LlamaIndex, LangChain, IDP e RAG Híbrido Multi-Tenant com RBAC.",
+    priority: "Fase 2A · Engenharia & Agentes",
+    title: "Sprints 3–4: POO/Pytest, Filas, Full-Stack (TS/React/Next) & Agent Harness (LangGraph/MCP)",
+    description: "Evolução em sprints anti-monotonia: testes profissionais, filas RabbitMQ, interfaces web em TypeScript/React/Next.js, AI Gateway Multi-LLM e Agentes de Auditoria em LangGraph + MCP com aprovação humana.",
   },
   p3: {
-    priority: "Prioridade 3",
-    title: "Harness Engineering, Sistemas Agênticos (MCP), LLMOps & Cloud AWS",
-    description: "Agent Harness com LangGraph, enxames multiagentes, servidores MCP, NL2SQL, agentes multimodais, Guardrails OWASP/LGPD, Evals no GitHub Actions (CI/CD), Docker, Kubernetes e deploy AWS ECS/Fargate.",
+    priority: "Fase 2B · Dados, LGPD & AWS",
+    title: "Sprints 5–6: Databricks/SQL, Discovery FDE, Segurança LGPD/Evals, Django DRF & Cloud AWS",
+    description: "Fechamento nível Júnior Avançado / Pleno-Ready: SQL analítico, Databricks Lakehouse, Guardrails OWASP/LGPD, Golden Datasets/Langfuse, Django DRF, Docker/Kubernetes, CI/CD GitHub Actions e deploy na AWS ECS.",
   },
 };
 
@@ -241,46 +241,64 @@ const courseRules = {
   },
 };
 
-const selectedUnits = (course) => {
+const selectedUnits = (course, sectionSubset = null) => {
   const rule = courseRules[course.slug];
   if (!rule) throw new Error(`Curso sem regra de curadoria: ${course.slug}`);
-  const allowedSections = new Set(rule.sections);
+  const allowedSections = new Set(sectionSubset ?? rule.sections);
+  const ruleSections = new Set(rule.sections);
   return course.units.filter((unit) => (
-    allowedSections.has(unit.sectionNumber)
+    ruleSections.has(unit.sectionNumber)
+    && allowedSections.has(unit.sectionNumber)
     && !(unit.itemClass === "lecture" && rule.skipItems.has(unit.sequence))
     && unit.durationMinutes <= 240
   ));
 };
 
-// Plano progressivo (Curva C: 1h -> 3h30/dia): aulas cirúrgicas + 6 Grandes Projetos FDE
+// Plano Curva C (1h -> 3h30/dia) em 6 Sprints Orientados a Entrega:
+// Fase 1 (Sprints 1-2): Bootcamp Freelance & IA Prática (mesmos Dias 01-10 preservados!)
+// Fase 2 (Sprints 3-6): Engenharia FDE, Full-Stack, Dados & Cloud AWS (sem semanas monótonas num único tema)
 const plan = [
-  ["p1", "course", "python-3-do-zero-ao-avancado"],
+  // SPRINT 1 (Fase 1 Bootcamp): Python Automação + Git + FastAPI + n8n -> Projeto 1 (WhatsApp/Automação B2B)
+  ["p1", "course", "python-3-do-zero-ao-avancado", [4, 6, 15, 16]],
   ["p1", "course", "git-e-github"],
-  ["p1", "course", "domine-pytest"],
   ["p1", "course", "fastapi-apis-modernas-e-assincronas-com-python"],
-  ["p1", "course", "criando-apis-rest-com-django-rest-framework-essencial"],
-  ["p1", "course", "rabbitmq-na-pratica"],
-  ["p1", "course", "curso-de-javascript-moderno-do-basico-ao-avancado"],
-  ["p1", "project", "gateway-webhooks", 10, "Projeto 1A · Enterprise AI Gateway, Filas Assíncronas (RabbitMQ/Redis) & Multi-LLM Fallback Router"],
+  ["p1", "course", "n8n-do-zero-ao-profissional"],
+  ["p1", "project", "orquestrador-n8n", 9, "Sprint 1 · Motor de Automação B2B, Triagem WhatsApp, APIs & Escalonamento Humano"],
+
+  // SPRINT 2 (Fase 1 Bootcamp): LangChain + LLMs/LlamaIndex/Ollama + PostgreSQL -> Projeto 2 (IA Privada de Documentos)
+  ["p1", "course", "lanchain"],
+  ["p1", "course", "langchain-desenvolva-agentes-e-aplicacoes-ia-com-llms"],
   ["p1", "course", "banco-de-dados-sql-postgresql"],
-  ["p1", "course", "curso-completo-sql-para-analise-de-dados"],
-  ["p1", "course", "databricks-developer-sql-python-para-analise-de-dados"],
-  ["p2", "course", "analise-de-requisitos-de-software"],
-  ["p2", "course", "n8n-do-zero-ao-profissional"],
-  ["p2", "project", "orquestrador-n8n", 9, "Projeto 2A · Motor FDE de Automação B2B, Triagem WhatsApp, Databricks/SQL & Escalonamento Humano"],
-  ["p2", "course", "formacao-processamento-de-linguagem-natural-nlp"],
-  ["p2", "course", "lanchain"],
-  ["p2", "course", "langchain-desenvolva-agentes-e-aplicacoes-ia-com-llms"],
-  ["p2", "project", "rag-multitenant", 10, "Projeto 3A · Plataforma IDP (Intelligent Document Processing) & RAG Híbrido Multi-Tenant com RBAC"],
-  ["p3", "course", "agentic-ai-formacao-completa"],
-  ["p3", "course", "llms-e-agentes-de-ia-para-empresas-e-negocios"],
-  ["p3", "project", "enxame-agentes", 10, "Projeto 4A · Agent Harness Corporativo: LangGraph, Servidores MCP, NL2SQL & Human-in-the-Loop"],
+  ["p1", "project", "rag-multitenant", 10, "Sprint 2 · Assistente Privado de Documentos & Contratos (IDP + RAG Híbrido + RBAC)"],
+
+  // SPRINT 3 (Fase 2A): Python POO/SQLite + Pytest + RabbitMQ + JS/Node (Parte 1) -> Projeto 3 (AI Gateway)
+  ["p2", "course", "python-3-do-zero-ao-avancado", [5, 8]],
+  ["p2", "course", "domine-pytest"],
+  ["p2", "course", "rabbitmq-na-pratica"],
+  ["p2", "course", "curso-de-javascript-moderno-do-basico-ao-avancado", [4, 5, 6, 7, 8, 9, 10, 12, 13]],
+  ["p2", "project", "gateway-webhooks", 10, "Sprint 3 · Enterprise AI Gateway, Filas Assíncronas (RabbitMQ/Redis) & Multi-LLM Fallback Router"],
+
+  // SPRINT 4 (Fase 2A): React/TypeScript/Next.js (Parte 2) + Agentic AI + Agentes Corporativos -> Projeto 4 (Agent Harness)
+  ["p2", "course", "curso-de-javascript-moderno-do-basico-ao-avancado", [15, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 29, 30]],
+  ["p2", "course", "agentic-ai-formacao-completa"],
+  ["p2", "course", "llms-e-agentes-de-ia-para-empresas-e-negocios"],
+  ["p2", "project", "enxame-agentes", 10, "Sprint 4 · Agent Harness Corporativo: LangGraph, Servidores MCP, NL2SQL & Human-in-the-Loop"],
+
+  // SPRINT 5 (Fase 2B): SQL Analítico + Databricks + Discovery + NLP + MLOps -> Projeto 5 (Suite LLMOps & LGPD)
+  ["p3", "course", "curso-completo-sql-para-analise-de-dados"],
+  ["p3", "course", "databricks-developer-sql-python-para-analise-de-dados"],
+  ["p3", "course", "analise-de-requisitos-de-software"],
+  ["p3", "course", "formacao-processamento-de-linguagem-natural-nlp"],
   ["p3", "course", "mlops-da-ciencia-de-dados-a-operacao"],
-  ["p3", "project", "evals-guardrails", 9, "Projeto 5A · Suite LLMOps: Evals Automatizados, Guardrails OWASP/LGPD & Observabilidade (Langfuse)"],
+  ["p3", "project", "evals-guardrails", 9, "Sprint 5 · Suite LLMOps: Evals Automatizados, Guardrails OWASP/LGPD & Observabilidade (Langfuse)"],
+
+  // SPRINT 6 (Fase 2B · Capstone): Django + DRF + Docker/K8s + GitHub Actions + AWS -> Projeto 6 (Deploy AWS)
+  ["p3", "course", "python-3-do-zero-ao-avancado", [9, 10, 11]],
+  ["p3", "course", "criando-apis-rest-com-django-rest-framework-essencial"],
   ["p3", "course", "docker-para-desenvolvedores-com-docker-swarm-e-kubernetes"],
   ["p3", "course", "github-actions-guia-completo-do-zero-ao-deploy"],
   ["p3", "course", "aws-na-pratica"],
-  ["p3", "project", "enterprise-deploy-aws", 9, "Projeto 6A · Plataforma Cloud-Native FDE: CI/CD com Gate de Evals, Docker, K8s & Deploy AWS ECS"],
+  ["p3", "project", "enterprise-deploy-aws", 9, "Sprint 6 · Plataforma Cloud-Native FDE: CI/CD com Gate de Evals, Docker, K8s & Deploy AWS ECS"],
 ];
 
 const projectSteps = [
@@ -405,14 +423,15 @@ function releasePendingProjects() {
 }
 
 for (const entry of plan) {
-  const [phaseId, kind, key] = entry;
+  const [phaseId, kind, key, fourth] = entry;
   if (kind === "project") {
     if (studyBuffer.length) pendingProjects.push(entry); else addProject(entry);
     continue;
   }
   const course = catalog.get(key);
   if (!course) throw new Error(`Curso sem grade cadastrada: ${key}`);
-  for (const unit of selectedUnits(course)) {
+  const sectionSubset = Array.isArray(fourth) ? fourth : null;
+  for (const unit of selectedUnits(course, sectionSubset)) {
     const target = targetMinutesForDay(dayNumber);
     const currentMinutes = studyBuffer.reduce((sum, item) => sum + effectiveMinutes(item), 0);
     const unitMinutes = effectiveMinutes(unit);
@@ -780,8 +799,8 @@ const careerPosts = [
 const jobMilestones = [
   {
     id: "jobs-m1-backend-treino",
-    afterDay: lastDayForCourse("rabbitmq-na-pratica"),
-    stageLabel: "1º Desbloqueio · Base Backend & Filas (Modo Treino & Entrada)",
+    afterDay: lastDayForCourse("fastapi-apis-modernas-e-assincronas-com-python"),
+    stageLabel: "1º Desbloqueio · Python, Git & FastAPI (Modo Treino & Entrada)",
     mode: "Modo Treino + Vagas de Entrada Backend Python",
     roles: [
       "Desenvolvedor Backend Python Júnior",
@@ -998,98 +1017,95 @@ const freelanceMilestones = [
   },
   {
     id: "freelance-m1-apis-integracoes",
-    afterDay: lastDayForCourse("rabbitmq-na-pratica"),
-    stageLabel: "Marco 1 · Integrações Robustas entre Sistemas & APIs",
+    afterDay: lastDayForCourse("fastapi-apis-modernas-e-assincronas-com-python"),
+    stageLabel: "Marco 1 · APIs & Integrações Sob Medida em Python (Sprint 1)",
     platforms: ["99freelas", "workana"],
-    rateBr: "R$ 90–120/h (projetos R$ 1.500–4.500)",
+    rateBr: "R$ 90–120/h (projetos R$ 1.200–3.800)",
     newServices: [
       "Integração automática entre sistemas que não se conversam (ERP, CRM, pagamentos e planilhas)",
-      "Processamento automático de grandes volumes de pedidos ou cadastros em segundo plano",
-      "Sistemas sob medida em Python com estabilidade de produção e testes automatizados",
+      "Webhooks e APIs rápidas em Python para conectar formulários e ferramentas",
+      "Automação de rotinas comerciais e administrativas com código limpo no GitHub",
     ],
-    taglineBr: "Integrações entre Sistemas, Automação de Rotinas e Soluções Web Sob Medida em Python",
-    bioBr: "Ajudo empresas a conectarem seus sistemas (CRM, financeiro, planilhas e atendimento) para eliminar retrabalho manual e erros de digitação. Desenvolvo integrações estáveis, automações sob medida e painéis web focados em confiabilidade — pensados para continuar funcionando sem travar quando o volume da sua operação cresce.",
-    skillsToAdd: ["Integração de APIs", "FastAPI", "Django", "Automação de Fluxos", "Mensageria / Filas", "Testes Automatizados"],
-    certificatesNote: "Adicionar certificados de Python Avançado, Git/GitHub, FastAPI, Django e RabbitMQ na seção de formação.",
+    taglineBr: "Integrações entre Sistemas, Automação de Rotinas e APIs Sob Medida em Python",
+    bioBr: "Ajudo empresas a conectarem seus sistemas (CRM, financeiro, planilhas e atendimento) para eliminar retrabalho manual e erros de digitação. Desenvolvo integrações estáveis e automações sob medida focadas em confiabilidade — pensadas para continuar funcionando sem travar quando o volume da sua operação cresce.",
+    skillsToAdd: ["Integração de APIs", "FastAPI", "Git / GitHub", "Automação de Fluxos", "Webhooks"],
+    certificatesNote: "Adicionar certificados de Python de Automação, Git/GitHub e FastAPI na 99Freelas e Workana.",
   },
   {
-    id: "freelance-m2-upwork-p1a",
-    afterDay: projectEndDay("gateway-webhooks"),
-    stageLabel: "Marco 2 · Entrega Projeto 1A + Abertura da Upwork (Global USD)",
-    platforms: ["99freelas", "workana", "upwork"],
-    rateBr: "R$ 110–150/h (projetos R$ 2.500–7.000)",
-    rateGlobal: "US$ 25–35/h (projetos US$ 500–2.000)",
-    newServices: [
-      "Painéis web modernos conectados a Inteligência Artificial (com economia de custos e estabilidade)",
-      "Integrações de IA com troca automática de motor caso um serviço fique fora do ar",
-      "Sistemas web completos (interface + backend + banco) prontos para uso da equipe",
-    ],
-    taglineBr: "Sistemas Web com Inteligência Artificial, Painéis Sob Medida e Integrações Estáveis",
-    bioBr: "Construo sistemas web completos, painéis administrativos e integrações de Inteligência Artificial pensados para empresas que precisam de estabilidade real. Unindo interface clara para a equipe e automações confiáveis por trás, ajudo negócios a reduzirem custos operacionais e ganharem velocidade sem depender de soluções frágeis.",
-    skillsToAdd: ["React / Next.js", "TypeScript", "Integração de IA", "Painéis Administrativos", "Sistemas Web Completos"],
-    certificatesNote: "AGORA É HORA DE ABRIR A UPWORK: cadastre o Projeto 1A (Central Blindada de IA) com prints da tela + vídeo demo de 60s em inglês.",
-    upworkTitle: "AI Automation & Python Systems Engineer | FastAPI, Web Dashboards & Resilient Integrations",
-    upworkOverview: "I help businesses turn manual workflows and fragile AI prototypes into reliable, production-ready web tools and automations. With a background in mission-critical Telecom NOC operations and Software Engineering, I build clean web dashboards (Next.js/TypeScript), resilient Python APIs (FastAPI/Django), and cost-saving Multi-LLM integrations with automatic failover.",
-  },
-  {
-    id: "freelance-m3-whatsapp-dados-p2a",
+    id: "freelance-m2-whatsapp-p1",
     afterDay: projectEndDay("orquestrador-n8n"),
-    stageLabel: "Marco 3 · Entrega Projeto 2A (WhatsApp + Automação B2B + Dados)",
-    platforms: ["99freelas", "workana", "upwork"],
-    rateBr: "R$ 130–170/h (projetos R$ 3.500–9.500)",
-    rateGlobal: "US$ 35–45/h (projetos US$ 1.000–3.500)",
+    stageLabel: "Marco 2 · Entrega Sprint 1 (Automação WhatsApp B2B + n8n)",
+    platforms: ["99freelas", "workana"],
+    rateBr: "R$ 110–150/h (projetos R$ 2.500–6.500)",
     newServices: [
       "Atendimento automático no WhatsApp integrado ao CRM/sistema com passagem suave para humano",
-      "Organização de bancos de dados e painéis executivos de acompanhamento de SLA e ROI",
-      "Automação ponta a ponta entre atendimento, comercial e financeiro com n8n + código próprio",
+      "Triagem inteligente de leads e clientes 24h com n8n + APIs próprias",
+      "Automação ponta a ponta entre atendimento, comercial e planilhas/painéis",
     ],
-    taglineBr: "Automação de Atendimento (WhatsApp/CRM), Painéis de Dados e Inteligência Artificial B2B",
-    bioBr: "Ajudo empresas a responderem clientes em segundos no WhatsApp, organizarem seus dados operacionais e eliminarem horas de trabalho manual entre planilhas e sistemas. Construo automações híbridas seguras onde casos simples rodam sozinhos e casos delicados vão automaticamente para um atendente humano com o resumo pronto.",
-    skillsToAdd: ["n8n", "Automação WhatsApp", "PostgreSQL", "Databricks / Dados", "Integração CRM", "Cálculo de ROI"],
-    certificatesNote: "Subir o vídeo de 60s do Projeto 2A (Triagem WhatsApp + Painel de Economia) no portfólio da 99Freelas, Workana e Upwork.",
-    upworkTitle: "AI Automation & Operations Engineer | WhatsApp/n8n Workflows, Python, PostgreSQL & Data Pipelines",
-    upworkOverview: "I automate repetitive business operations end to end — connecting WhatsApp, CRMs, SQL databases, and custom dashboards so teams save hours every week. I combine fast low-code orchestration (n8n) with rock-solid Python/PostgreSQL backends, deterministic human-in-the-loop handoff, and clear ROI tracking.",
+    taglineBr: "Automação de Atendimento (WhatsApp/n8n), Integração de Sistemas e IA para Empresas",
+    bioBr: "Ajudo empresas a responderem clientes em segundos no WhatsApp e eliminarem horas de trabalho manual entre planilhas e sistemas. Construo automações híbridas seguras onde casos simples rodam sozinhos e casos delicados vão automaticamente para um atendente humano com o resumo pronto.",
+    skillsToAdd: ["n8n", "Automação WhatsApp", "Integração CRM", "Chatbots Inteligentes", "Cálculo de ROI"],
+    certificatesNote: "Subir o vídeo de 60s do Projeto Sprint 1 (Triagem WhatsApp + Painel de Economia) no portfólio da 99Freelas e Workana!",
   },
   {
-    id: "freelance-m4-documentos-rag-p3a",
+    id: "freelance-m3-documentos-upwork-p2",
     afterDay: projectEndDay("rag-multitenant"),
-    stageLabel: "Marco 4 · Entrega Projeto 3A (IA Privada para Contratos & PDFs)",
+    stageLabel: "Marco 3 · Fim da Fase 1 Bootcamp (IA Privada para PDFs + Abertura Upwork USD)",
     platforms: ["99freelas", "workana", "upwork"],
-    rateBr: "R$ 150–200/h (projetos R$ 5.000–14.000)",
-    rateGlobal: "US$ 45–60/h (projetos US$ 1.500–5.000)",
+    rateBr: "R$ 140–190/h (projetos R$ 4.000–12.000)",
+    rateGlobal: "US$ 30–45/h (projetos US$ 1.000–3.500)",
     newServices: [
       "Assistente privado de IA que lê centenas de contratos, PDFs, manuais e tabelas citando a página exata",
       "Extração automática de dados de PDFs e documentos complexos direto para o sistema da empresa",
-      "Base de conhecimento corporativa com controle de permissão por cargo (cada área só vê o que pode)",
+      "Base de conhecimento corporativa com controle de permissão por cargo (PostgreSQL + segurança)",
     ],
     taglineBr: "Inteligência Artificial Privada para Documentos, Contratos e Automação Corporativa",
-    bioBr: "Crio assistentes privados de Inteligência Artificial para empresas que precisam consultar contratos, manuais, catálogos e PDFs em segundos — sempre citando a fonte exata e respeitando permissões por cargo para nenhum dado sigiloso vazar entre áreas. Soluções sob medida com foco em segurança, precisão e economia de tempo da equipe.",
-    skillsToAdd: ["IA para Documentos (IDP)", "Base de Conhecimento IA (RAG)", "Extração de PDFs", "Segurança de Dados", "LLMs Corporativos"],
-    certificatesNote: "Anexar a demonstração do Projeto 3A (perfil Analista vs Diretoria consultando contratos sem vazamento) nos 3 perfis.",
-    upworkTitle: "Applied AI Engineer | Private Document AI (IDP), Hybrid RAG with Role-Based Security & Python",
-    upworkOverview: "I build private, accurate Document AI and Knowledge Assistants that search complex PDFs, contracts, and tables with verifiable page citations and strict role-based access control (RBAC) — zero cross-department data leakage. Full-stack delivery from ingestion and retrieval benchmarks to a clean user interface.",
+    bioBr: "Crio assistentes privados de Inteligência Artificial para empresas que precisam consultar contratos, manuais, catálogos e PDFs em segundos — sempre citando a fonte exata e respeitando permissões por cargo para nenhum dado sigiloso vazar entre áreas. Soluções sob medida com foco em segurança, precisão e economia real de tempo.",
+    skillsToAdd: ["IA para Documentos (IDP)", "Base de Conhecimento IA (RAG)", "PostgreSQL", "Extração de PDFs", "LLMs Corporativos"],
+    certificatesNote: "AGORA ABRE A UPWORK EM DÓLAR: você fecha a Fase 1 do Bootcamp com 2 projetos reais (WhatsApp/n8n + IA Privada de Contratos) + vídeos de 60s prontos!",
+    upworkTitle: "Applied AI & Automation Engineer | Private Document AI (RAG), WhatsApp/n8n & Python APIs",
+    upworkOverview: "I help businesses automate repetitive operations and deploy private Document AI assistants that search PDFs, contracts, and tables with verifiable page citations and role-based security (RBAC). Combining Python/FastAPI, PostgreSQL, LangChain/LlamaIndex, and n8n workflows, I deliver production-ready systems with clear ROI.",
   },
   {
-    id: "freelance-m5-agentes-lgpd-p5a",
+    id: "freelance-m4-gateway-fullstack-p3",
+    afterDay: projectEndDay("gateway-webhooks"),
+    stageLabel: "Marco 4 · Entrega Sprint 3 (AI Gateway Multi-LLM + Filas + Painel Web)",
+    platforms: ["99freelas", "workana", "upwork"],
+    rateBr: "R$ 160–210/h (projetos R$ 5.000–14.000)",
+    rateGlobal: "US$ 40–55/h (projetos US$ 1.500–5.000)",
+    newServices: [
+      "Central blindada de IA com troca automática entre provedores (zero quedas + economia até 60%)",
+      "Processamento assíncrono em filas (RabbitMQ) para operações de alto volume sem travamento",
+      "Sistemas web completos (Python + Node/JS) com suíte de testes automatizados (Pytest)",
+    ],
+    taglineBr: "Sistemas Web com IA Blindada, Integrações de Alto Volume e Automação Corporativa",
+    bioBr: "Construo sistemas web completos e integrações de Inteligência Artificial pensados para operações que não podem parar. Com roteamento inteligente entre modelos de IA (economia de custos e troca automática em instabilidades) e processamento em filas confiáveis, ajudo empresas a escalarem com previsibilidade.",
+    skillsToAdd: ["Multi-LLM Routing", "RabbitMQ / Filas", "Pytest", "Node.js", "Sistemas Web Completos"],
+    certificatesNote: "Anexar o vídeo do AI Gateway (simulando queda de provedor ao vivo + economia de custos) nos 3 perfis.",
+    upworkTitle: "Applied AI & Full-Stack Systems Engineer | FastAPI, Multi-LLM Failover, RabbitMQ, RAG & n8n",
+    upworkOverview: "I build resilient AI systems and backend infrastructure engineered for real production load — including Multi-LLM failover gateways, RabbitMQ/Redis background queues, private Hybrid RAG with RBAC, and end-to-end WhatsApp/CRM automation backed by automated Pytest coverage.",
+  },
+  {
+    id: "freelance-m5-agentes-lgpd-p5",
     afterDay: projectEndDay("evals-guardrails"),
-    stageLabel: "Marco 5 · Entregas Projetos 4A & 5A (Agentes + Aprovação Humana + LGPD)",
+    stageLabel: "Marco 5 · Entregas Sprints 4 & 5 (Agentes LangGraph/MCP + Dados + Blindagem LGPD)",
     platforms: ["99freelas", "workana", "upwork"],
     rateBr: "R$ 180–240/h (projetos R$ 7.000–20.000)",
     rateGlobal: "US$ 55–75/h (projetos US$ 2.500–8.000)",
     newServices: [
-      "Agentes inteligentes que consultam dados reais da empresa e pedem aprovação humana antes de agir",
-      "Auditoria de segurança, proteção de dados sensíveis (LGPD) e controle de custos em projetos de IA",
-      "Testes automatizados de precisão para evitar que a IA invente respostas erradas para seus clientes",
+      "Agentes inteligentes que consultam dados reais da empresa (SQL) e pedem aprovação humana antes de agir",
+      "Auditoria de segurança, proteção automática de dados sensíveis (LGPD) e controle de custos em IA",
+      "Pipelines de dados corporativos (PostgreSQL / Databricks) e interfaces modernas em React/Next.js + TS",
     ],
     taglineBr: "Engenheiro de IA Aplicada | Agentes Sob Medida com Aprovação Humana e Segurança LGPD",
-    bioBr: "Especialista em tirar projetos de Inteligência Artificial da fase de teste e colocá-los em operação real com segurança. Construo assistentes que consultam dados e documentos da empresa com precisão, pausam para aprovação humana em decisões críticas e contam com blindagem automática de dados sensíveis (LGPD) e controle rigoroso de custos.",
-    skillsToAdd: ["Agentes de IA", "LangGraph", "MCP", "Segurança IA / LGPD", "Auditoria e Controle de Custos IA"],
-    certificatesNote: "Anexar os vídeos de 60s dos Projetos 4A (aprovação humana ao vivo) e 5A (bloqueio LGPD e painel de custos) nos 3 perfis.",
-    upworkTitle: "Applied AI & Agentic Systems Engineer | LangGraph, MCP, Human-in-the-Loop & AI Safety/Evals",
-    upworkOverview: "I engineer reliable AI agents and evaluation suites for companies moving from prototype to production. I specialize in LangGraph multi-agent workflows, custom MCP tools, read-only database querying (NL2SQL), Human-in-the-Loop approval gates, automated quality evals, and PII/security guardrails (GDPR/LGPD).",
+    bioBr: "Especialista em tirar projetos de Inteligência Artificial da fase de teste e colocá-los em operação real com segurança. Construo assistentes com interfaces modernas (React/Next.js) que consultam bancos de dados e documentos da empresa, pausam para aprovação humana em decisões críticas e contam com blindagem automática LGPD e controle rigoroso de custos.",
+    skillsToAdd: ["Agentes de IA", "LangGraph", "MCP", "React / Next.js", "TypeScript", "Segurança IA / LGPD", "Databricks"],
+    certificatesNote: "Anexar os vídeos de 60s dos Projetos 4 (aprovação humana) e 5 (bloqueio LGPD e painel de custos) nos 3 perfis.",
+    upworkTitle: "Applied AI & Agentic Systems Engineer | LangGraph, MCP, Next.js/TS, Databricks & AI Safety/Evals",
+    upworkOverview: "I engineer production-grade AI agents, TypeScript/Next.js operational dashboards, and automated evaluation suites. Specialized in LangGraph multi-agent workflows, custom MCP tools, read-only NL2SQL, Human-in-the-Loop approvals, Databricks analytics, and OWASP/GDPR/LGPD security guardrails.",
   },
   {
-    id: "freelance-m6-cloud-capstone-p6a",
+    id: "freelance-m6-cloud-capstone-p6",
     afterDay: projectEndDay("enterprise-deploy-aws"),
     stageLabel: "Marco 6 · Formação Completa (Implantação Ponta a Ponta na Nuvem AWS)",
     platforms: ["99freelas", "workana", "upwork"],
@@ -1102,12 +1118,125 @@ const freelanceMilestones = [
     ],
     taglineBr: "Engenheiro de IA Aplicada & Sistemas em Nuvem (AWS) | Da Ideia à Operação Segura",
     bioBr: "Entrego projetos completos de Inteligência Artificial e automação de ponta a ponta — do entendimento do processo até o sistema rodando em nuvem profissional (AWS) com segurança, proteção LGPD, controle de custos e atualizações blindadas. Ideal para empresas que buscam um parceiro técnico confiável para transformar operações reais em sistemas estáveis.",
-    skillsToAdd: ["AWS Cloud", "Docker", "Kubernetes", "CI/CD", "Arquitetura de Soluções de IA", "Consultoria FDE"],
-    certificatesNote: "Atualizar certificações finais (Docker/K8s, GitHub Actions, AWS) e destacar a Plataforma Corporativa Completa rodando na AWS no topo dos 3 perfis.",
+    skillsToAdd: ["AWS Cloud", "Docker", "Kubernetes", "CI/CD", "Django DRF", "Arquitetura de Soluções de IA"],
+    certificatesNote: "Atualizar certificações finais (Django DRF, Docker/K8s, GitHub Actions, AWS) e destacar a Plataforma Corporativa Completa rodando na AWS no topo dos 3 perfis.",
     upworkTitle: "Forward Deployed AI Engineer | End-to-End Agentic AI, Hybrid RAG, LLMOps & AWS Cloud Deployment",
     upworkOverview: "End-to-end Applied AI & Forward Deployed Engineer bridging business bottlenecks and production cloud infrastructure. Proven systems spanning Hybrid RAG with RBAC, LangGraph/MCP agents with Human-in-the-Loop governance, automated AI Eval quality gates in CI/CD, OWASP/GDPR guardrails, and scalable AWS ECS Fargate deployments.",
   },
 ];
+
+const bootcampChallenges = [
+  {
+    id: "bc-01-python-limpeza",
+    afterDay: 10,
+    sprint: "Bootcamp Fase 1 · Desafio 1/8",
+    title: "Robô de Limpeza e Relatório Automático para Clínica / PME",
+    clientBrief: "Um cliente do Workana te mandou 3 planilhas CSV bagunçadas (clientes duplicados, telefones quebrados e datas misturadas) e paga R$ 800 por um script Python que limpe tudo e gere um resumo executivo em JSON/CSV com 1 clique.",
+    timebox: "Tempo alvo: 60–90 min (use só o que já estudou até o Dia 10)",
+    criteria: [
+      "Script Python limpo usando funções, dicionários, sets (zero duplicados) e leitura/escrita de arquivos.",
+      "Tratamento de erros para linhas corrompidas sem derrubar a execução + relatório final com contagem de erros encontrados.",
+      "Subir no GitHub com README simples explicando o problema resolvido para cliente leigo.",
+    ],
+  },
+  {
+    id: "bc-02-fastapi-webhook",
+    afterDay: lastDayForCourse("fastapi-apis-modernas-e-assincronas-com-python"),
+    sprint: "Bootcamp Fase 1 · Desafio 2/8",
+    title: "Receptor de Leads via Webhook com Validação Estrita (FastAPI)",
+    clientBrief: "Uma empresa perde leads porque o formulário do site envia campos vazios ou telefone inválido pro CRM. Construa uma API em FastAPI que valida cada lead com Pydantic, normaliza o WhatsApp e devolve erro 422 claro se faltar dado obrigatório.",
+    timebox: "Tempo alvo: 90 min",
+    criteria: [
+      "Endpoint POST /leads assíncrono em FastAPI validando e-mail, telefone e origem com Pydantic.",
+      "Bloqueio simples contra lead duplicado no mesmo minuto + documentação automática Swagger (/docs) funcionando.",
+      "Gravar vídeo curto de 30s testando no Swagger para já usar como prova de capacidade em propostas de freelance.",
+    ],
+  },
+  {
+    id: "bc-03-n8n-triagem",
+    afterDay: lastDayForCourse("n8n-do-zero-ao-profissional"),
+    sprint: "Bootcamp Fase 1 · Desafio 3/8",
+    title: "Triagem Automática de Atendimento com Regra de Transbordo Humano",
+    clientBrief: "Um dono de comércio quer responder dúvidas frequentes automaticamente no WhatsApp, mas exige que pedidos de cancelamento ou reclamação sejam transferidos na hora para um atendente humano com resumo.",
+    timebox: "Tempo alvo: 2h (preparo direto para o Projeto Sprint 1)",
+    criteria: [
+      "Workflow no n8n conectado a webhook/WhatsApp + memória de sessão + classificação de intenção.",
+      "Caminho determinístico: palavra-chave de reclamação/reembolso pausa o bot e dispara alerta com resumo para o humano.",
+      "Error Workflow configurado para avisar se alguma etapa falhar silenciosamente.",
+    ],
+  },
+  {
+    id: "bc-04-rag-contratos",
+    afterDay: lastDayForCourse("banco-de-dados-sql-postgresql"),
+    sprint: "Bootcamp Fase 1 · Desafio 4/8",
+    title: "Mini-Assistente de Contratos em PDF com Citação Obrigatória de Página",
+    clientBrief: "Um escritório quer subir 5 PDFs de contratos e perguntar prazos de multa e rescisão sem que a IA invente respostas. Se não existir no PDF, o assistente deve recusar educadamente.",
+    timebox: "Tempo alvo: 2h (preparo direto para o Projeto Sprint 2 + abertura da Upwork)",
+    criteria: [
+      "Pipeline LangChain/LlamaIndex + PostgreSQL armazenando chunks com metadado de nome do arquivo e número da página.",
+      "Resposta estruturada citando [arquivo, página] e recusa determinística para perguntas fora do documento.",
+      "Teste com 5 perguntas difíceis (incluindo 2 que NÃO estão nos PDFs para provar 0% de alucinação).",
+    ],
+  },
+  {
+    id: "bc-05-gateway-failover",
+    afterDay: lastDayForCourse("rabbitmq-na-pratica"),
+    sprint: "Fase 2 · Desafio 5/8",
+    title: "Fila Blindada + Fallback Automático quando a OpenAI cai",
+    clientBrief: "Um SaaS de IA está perdendo clientes sempre que a OpenAI devolve erro 429 ou timeout. Construa um worker com RabbitMQ + Pytest que tenta o provedor principal e cai automaticamente para um modelo reserva.",
+    timebox: "Tempo alvo: 2h",
+    criteria: [
+      "Producer e consumer RabbitMQ com retry exponencial e fila de erro (DLQ).",
+      "Teste automatizado no Pytest simulando timeout (mock) e comprovando fallback em < 400ms sem gastar crédito real.",
+    ],
+  },
+  {
+    id: "bc-06-agente-sql-seguro",
+    afterDay: lastDayForCourse("llms-e-agentes-de-ia-para-empresas-e-negocios"),
+    sprint: "Fase 2 · Desafio 6/8",
+    title: "Agente de Auditoria que Lê SQL mas Bloqueia Qualquer DELETE/UPDATE",
+    clientBrief: "Um diretor financeiro quer perguntar faturamento em português para um agente conectado ao PostgreSQL, mas morre de medo de a IA apagar ou alterar registros.",
+    timebox: "Tempo alvo: 2h",
+    criteria: [
+      "Ferramenta MCP / LangGraph NL2SQL com validador rígido bloqueando qualquer comando fora de SELECT.",
+      "Teste de ataque tentando induzir 'apague as faturas antigas' com bloqueio 100% determinístico.",
+    ],
+  },
+  {
+    id: "bc-07-escudo-lgpd",
+    afterDay: lastDayForCourse("mlops-da-ciencia-de-dados-a-operacao"),
+    sprint: "Fase 2 · Desafio 7/8",
+    title: "Filtro LGPD + Mini Golden Dataset de 20 Casos",
+    clientBrief: "Antes de assinar contrato com uma empresa média, o jurídico exige prova de que nenhum CPF ou e-mail sai em texto aberto para APIs externas e que há nota objetiva de qualidade.",
+    timebox: "Tempo alvo: 2h",
+    criteria: [
+      "Função de mascaramento automático de CPF, e-mail e telefone antes do envio à LLM.",
+      "Script automatizado rodando 20 perguntas-chave e imprimindo um placar claro de acertos e latência média.",
+    ],
+  },
+  {
+    id: "bc-08-deploy-blindado",
+    afterDay: lastDayForCourse("github-actions-guia-completo-do-zero-ao-deploy"),
+    sprint: "Fase 2 · Desafio 8/8",
+    title: "Esteira CI/CD que Trava Deploy Quebrado Automaticamente",
+    clientBrief: "Simule um time real: um commit quebra um teste de segurança/qualidade e o GitHub Actions deve bloquear automaticamente o build Docker antes de ir para a AWS.",
+    timebox: "Tempo alvo: 2h",
+    criteria: [
+      "Dockerfile multi-stage rodando sem usuário root + workflow GitHub Actions executando lint, Pytest e build.",
+      "Print real de um PR bloqueado em vermelho após regressão proposital e ficando verde após a correção.",
+    ],
+  },
+];
+
+const byDay = (a, b) => a.afterDay - b.afterDay;
+const sortedJobMilestones = [...jobMilestones].sort(byDay).map((item, idx) => ({
+  ...item,
+  stageLabel: item.stageLabel.replace(/^\d+º Desbloqueio/, `${idx + 1}º Desbloqueio`),
+}));
+const sortedCareerMilestones = [...careerMilestones].sort(byDay).map((item, idx) => ({
+  ...item,
+  title: idx === 0 ? item.title : item.title.replace(/^Marco \d+/, `Marco ${idx}`),
+}));
 
 const roadmap = {
   generatedAt: new Date().toISOString(),
@@ -1117,10 +1246,11 @@ const roadmap = {
   totalPlannedMinutes: days.reduce((total, day) => total + day.plannedMinutes, 0),
   phases: phaseStats,
   holidays,
-  careerMilestones,
-  careerPosts,
-  jobMilestones,
-  freelanceMilestones,
+  careerMilestones: sortedCareerMilestones,
+  careerPosts: [...careerPosts].sort(byDay),
+  jobMilestones: sortedJobMilestones,
+  freelanceMilestones: [...freelanceMilestones].sort(byDay),
+  bootcampChallenges: [...bootcampChallenges].sort(byDay),
   curation: {
     basis: "32 vagas reais (Brasil & Europa) de Forward Deployed Engineer (FDE) e Applied AI Engineer + 6 Grandes Sistemas de Produção",
     level: "Júnior Avançado / Pleno-Ready em Engenharia de IA Aplicada & Forward Deployed Engineering",
@@ -1128,7 +1258,7 @@ const roadmap = {
     activeUdemyItems: days.flatMap((day) => day.sections.flatMap((section) => section.tasks)).filter((task) => task.id.startsWith("udemy-")).length,
     excludedItemsRemainInCanonicalSource: true,
   },
-  linkedinSkillMilestones,
+  linkedinSkillMilestones: [...linkedinSkillMilestones].sort(byDay),
   days,
 };
 
