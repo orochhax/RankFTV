@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T22:28:55.789Z",
+  "generatedAt": "2026-12-06T23:08:34.831Z",
   "sourcePath": "Grades oficiais completas da Udemy (Cyber) registradas em data/evolution/udemy-cyber-curricula.json",
   "period": {
     "start": "2026-12-07",
@@ -352,10 +352,126 @@
   ],
   "jobMilestones": [
     {
+      "id": "cyber-job-0",
+      "afterDay": 10,
+      "stageLabel": "Estágio 1 · Aquecimento de Mercado (Redes TCP/IP + NOC 24/7)",
+      "mode": "Treino de Aplicações (5 vagas · Redes / NOC Remoto / Infra Jr)",
+      "roles": [
+        "Analista de Redes Júnior",
+        "Analista de NOC (Remoto)",
+        "Analista de Infraestrutura Jr",
+        "Suporte de Redes N2/N3"
+      ],
+      "booleanSearchBr": "(\"Analista de Redes\" OR \"NOC\" OR \"Infraestrutura de Redes\" OR \"Redes e Segurança\") AND (\"TCP/IP\" OR \"Zabbix\" OR \"Grafana\" OR \"Firewall\" OR \"Linux\") NOT \"Sênior\" NOT \"Estágio\"",
+      "booleanSearchGlobal": "(\"Network Analyst\" OR \"NOC Engineer\" OR \"Network Support\") AND (\"TCP/IP\" OR \"Linux\" OR \"Zabbix\" OR \"Firewall\") AND \"Remote\"",
+      "cvHeadline": "Analista de Redes & Operações Críticas (NOC 24/7) | TCP/IP, Wireshark, Zabbix, Grafana & Engenharia de Software",
+      "atsKeywords": [
+        "NOC",
+        "Redes",
+        "TCP/IP",
+        "Wireshark",
+        "Zabbix",
+        "Grafana",
+        "DNS",
+        "DHCP",
+        "SSH",
+        "Firewall",
+        "SLA",
+        "Infraestrutura"
+      ],
+      "cvSteps": [
+        "Revisar se o CV destaca sua experiência real de 2+ anos no NOC (Zabbix, Grafana, diagnóstico TCP/IP e SLAs 24/7)",
+        "Copiar a pesquisa booleana BR acima, selecionar 5 vagas reais e mandar no chat da IA (dizendo 'estou no Dia 10') para validar antes de aplicar",
+        "Aplicar nas 5 vagas validadas (objetivo: movimentar o LinkedIn, testar resposta do mercado e mapear requisitos reais)"
+      ],
+      "cvBullets": [
+        "Analista de Redes e Comunicação de Dados em ambiente NOC 24/7, atuando no monitoramento de infraestrutura crítica (Zabbix, Grafana) e análise de causa raiz.",
+        "Domínio prático de fundamentos TCP/IP, DNS, HTTP/HTTPS, SSH, portas de rede e diagnóstico de tráfego com Wireshark.",
+        "Graduando em Engenharia de Software com foco estruturado em transição para Cloud Security e Infraestrutura AWS."
+      ]
+    },
+    {
+      "id": "cyber-job-linux",
+      "afterDay": 23,
+      "stageLabel": "Estágio 2 · Redes TCP/IP + Linux & Hardening",
+      "mode": "Aplicações Práticas (5 vagas · Infra Linux / Redes & Segurança Jr / SOC N1)",
+      "roles": [
+        "Analista de Infraestrutura Linux Jr",
+        "Analista de Redes & Segurança Jr",
+        "Analista de Segurança N1 / SOC N1",
+        "Suporte Cloud & Linux N2"
+      ],
+      "booleanSearchBr": "(\"Linux\" AND (\"Redes\" OR \"Infraestrutura\" OR \"NOC\" OR \"SOC\" OR \"Segurança\")) AND (\"SSH\" OR \"Firewall\" OR \"TCP/IP\" OR \"Zabbix\" OR \"Cloud\") NOT \"Sênior\" NOT \"Especialista\"",
+      "booleanSearchGlobal": "(\"Linux Administrator\" OR \"Junior Infrastructure\" OR \"NOC\" OR \"SOC L1\") AND (\"Linux\" AND (\"Networking\" OR \"Firewall\" OR \"Cloud\")) AND \"Remote\"",
+      "cvHeadline": "Analista de Redes & Infraestrutura Linux | NOC 24/7, TCP/IP, Hardening SSH/Firewall & Cloud AWS em Formação",
+      "atsKeywords": [
+        "Linux",
+        "SSH",
+        "Firewall",
+        "UFW",
+        "systemd",
+        "TCP/IP",
+        "CIDR",
+        "Wireshark",
+        "NOC",
+        "Zabbix",
+        "Grafana",
+        "Segurança da Informação"
+      ],
+      "cvSteps": [
+        "Adicionar Linux (permissões, systemd, SSH hardening e firewall) + Desafio Escudo Linux no currículo e no LinkedIn",
+        "Copiar a pesquisa booleana BR, escolher 5 vagas de Infra Linux / Redes & Segurança Jr e validar com a IA no chat antes de aplicar",
+        "Anotar os 3 requisitos mais repetidos nas vagas desta semana para reforçar durante os estudos da AWS"
+      ],
+      "cvBullets": [
+        "Administração e hardening de servidores Linux (controle de usuários/permissões, systemd, firewall restritivo e acesso SSH seguro sem root/senha).",
+        "Diagnóstico de redes corporativas em operação 24/7 (CIDR/sub-redes, roteamento, DNS, Wireshark, Zabbix e Grafana).",
+        "Experiência prática em análise de logs de autenticação SSH e contenção de exposição indevida de portas críticas."
+      ]
+    },
+    {
+      "id": "cyber-job-aws-base",
+      "afterDay": 31,
+      "stageLabel": "Estágio 3 · Base AWS em Formação (IAM, VPC, EC2 & Segurança)",
+      "mode": "Primeiras Aplicações em Cloud AWS (5 vagas · Cloud Support / Cloud Jr)",
+      "roles": [
+        "Cloud Support Engineer Jr",
+        "Analista Cloud AWS Júnior",
+        "Analista de Infraestrutura Cloud",
+        "Analista de Segurança Cloud Jr"
+      ],
+      "booleanSearchBr": "(\"Cloud\" OR \"AWS\") AND (\"Linux\" OR \"Redes\" OR \"VPC\" OR \"IAM\") AND (\"Júnior\" OR \"Jr\" OR \"Support\" OR \"Analista\") NOT \"Sênior\" NOT \"Principal\"",
+      "booleanSearchGlobal": "(\"Cloud Support\" OR \"Junior Cloud Engineer\" OR \"AWS Support\") AND (\"Linux\" OR \"IAM\" OR \"VPC\") AND \"Remote\"",
+      "cvHeadline": "Analista de Redes, Linux & Cloud AWS (em preparação CLF-C02) | IAM, VPC, EC2, S3 & Operações Críticas",
+      "atsKeywords": [
+        "AWS",
+        "IAM",
+        "VPC",
+        "EC2",
+        "S3",
+        "CloudTrail",
+        "Linux",
+        "TCP/IP",
+        "NOC",
+        "Segurança em Nuvem",
+        "Cloud Support"
+      ],
+      "cvSteps": [
+        "Incluir seção 'Em preparação para AWS Certified Cloud Practitioner (CLF-C02 — exame agendado)' com os serviços já dominados",
+        "Copiar a pesquisa booleana BR, separar 5 vagas reais de Cloud Support / Cloud Jr e validar no chat da IA antes de enviar",
+        "Testar aderência do currículo nas primeiras vagas Cloud enquanto entra na reta final de simulados da CLF-C02"
+      ],
+      "cvBullets": [
+        "Base prática em serviços essenciais AWS (IAM com menor privilégio, VPC, EC2, S3, KMS, WAF e CloudTrail) combinada com vivência diária em NOC 24/7.",
+        "Sólida base em Redes TCP/IP e administração Linux aplicada à resolução de incidentes e segurança de ambientes em nuvem.",
+        "Em reta final de certificação oficial AWS Certified Cloud Practitioner (CLF-C02)."
+      ]
+    },
+    {
       "id": "cyber-job-1",
       "afterDay": 44,
-      "stageLabel": "Estágio 1 · Pós AWS CLF-C02 + Projeto Zero-Trust",
-      "mode": "Entrada Remota Brasil (Cloud Support / Infra / Júnior)",
+      "stageLabel": "Estágio 4 · Pós AWS CLF-C02 + Projeto Zero-Trust",
+      "mode": "Entrada Remota Brasil (Cloud Support / Infra AWS / Cloud Security Jr)",
       "roles": [
         "Analista de Cloud Júnior",
         "Cloud Support Engineer",
@@ -381,8 +497,8 @@
       ],
       "cvSteps": [
         "Adicionar o selo oficial AWS Certified Cloud Practitioner (CLF-C02) com link de verificação do Credly no topo do CV",
-        "Destacar na experiência de NOC a conexão direta com segurança: SLAs 24/7, redes TCP/IP, Zabbix/Grafana e resposta a incidentes",
-        "Incluir o Projeto 1 (NovaPay Zero-Trust) na seção Projetos com link do GitHub e resumo de impacto em 2 linhas"
+        "Incluir o Projeto 1 (NovaPay Zero-Trust) na seção Projetos com link do GitHub e resumo de impacto em 2 linhas",
+        "Escolher 5 vagas reais desta busca, validar com a IA no chat e aplicar já levando a certificação AWS + Projeto 1"
       ],
       "cvBullets": [
         "Certificado AWS Certified Cloud Practitioner (CLF-C02) com domínio prático de VPC, IAM, Security Groups, NACLs e modelo de responsabilidade compartilhada.",
@@ -393,7 +509,7 @@
     {
       "id": "cyber-job-2",
       "afterDay": 62,
-      "stageLabel": "Estágio 2 · Pós Terraform, Docker/K8s & DevSecOps",
+      "stageLabel": "Estágio 5 · Pós Terraform, Docker/K8s & DevSecOps",
       "mode": "Vagas Remotas Brasil (Cloud / DevSecOps Jr)",
       "roles": [
         "Analista de DevSecOps Júnior",
@@ -422,7 +538,7 @@
       "cvSteps": [
         "Adicionar seção de Stack Técnica agrupada por Cloud/IaC, Containers, DevSecOps/CI-CD e Redes/Linux",
         "Inserir o Projeto 2 (Esteira DevSecOps 'Porteira Fechada') destacando bloqueio automático de PRs vulneráveis",
-        "Ativar busca semanal nas sextas-feiras para vagas remotas BR de DevSecOps e Cloud Jr"
+        "Selecionar 5 vagas remotas de DevSecOps / Cloud Jr desta busca, validar com a IA no chat e aplicar hoje"
       ],
       "cvBullets": [
         "Implementei infraestrutura AWS modular em Terraform (VPC isolada, RDS privado criptografado, S3 bloqueado e IAM de menor privilégio).",
@@ -442,7 +558,7 @@
     {
       "id": "cyber-job-3",
       "afterDay": 71,
-      "stageLabel": "Estágio 3 · Pós Python & Mini-CSPM",
+      "stageLabel": "Estágio 6 · Pós Python & Mini-CSPM",
       "mode": "Vagas Remotas Brasil + Primeiras Aplicações LatAm/Global",
       "roles": [
         "Analista de Cloud Security",
@@ -470,7 +586,7 @@
       "cvSteps": [
         "Adicionar o Projeto 3 (Mini-CSPM em Python) destacando automação de auditoria CIS/LGPD e relatório executivo visual",
         "Revisar versão em inglês do CV (1 página, formato ATS limpo sem colunas complexas)",
-        "Começar a mapear vagas de Cloud Security Jr/Pleno e anotar perguntas técnicas frequentes de IAM e redes"
+        "Escolher 5 vagas de Cloud Security / DevSecOps (BR ou LatAm), validar no chat da IA e aplicar hoje"
       ],
       "cvBullets": [
         "Desenvolvi auditor automático de segurança em nuvem (Mini-CSPM) em Python para análise de políticas IAM, buckets S3 e eventos CloudTrail sob regras CIS Benchmark e LGPD.",
@@ -488,9 +604,56 @@
       }
     },
     {
+      "id": "cyber-job-saa",
+      "afterDay": 84,
+      "stageLabel": "Estágio 7 · Dupla Certificação AWS (SAA-C03 + CLF-C02)",
+      "mode": "Vagas Remotas Brasil (Cloud / Cloud Security Jr Avançado & Pleno)",
+      "roles": [
+        "Cloud Engineer AWS (SAA-C03)",
+        "Cloud Security Engineer",
+        "DevSecOps Engineer",
+        "Solutions Architect Jr"
+      ],
+      "booleanSearchBr": "(\"AWS\" AND (\"Solutions Architect\" OR \"SAA\" OR \"Cloud Security\" OR \"Cloud Engineer\")) AND (\"Terraform\" OR \"Python\" OR \"IAM\" OR \"VPC\")",
+      "booleanSearchGlobal": "(\"AWS Solutions Architect\" OR \"Cloud Security Engineer\" OR \"AWS Cloud Engineer\") AND (\"SAA\" OR \"Terraform\") AND \"Remote\"",
+      "cvHeadline": "Cloud & Security Engineer | AWS Certified Solutions Architect (SAA-C03) & CLF-C02 | Terraform, DevSecOps & Python",
+      "atsKeywords": [
+        "AWS Solutions Architect",
+        "SAA-C03",
+        "CLF-C02",
+        "Well-Architected",
+        "Cloud Security",
+        "VPC",
+        "KMS",
+        "WAF",
+        "Terraform",
+        "DevSecOps",
+        "Python"
+      ],
+      "cvSteps": [
+        "Atualizar imediatamente o selo oficial AWS Solutions Architect Associate (SAA-C03) no topo do CV e no LinkedIn",
+        "Copiar a nova pesquisa booleana focada em SAA-C03 / Cloud Security, selecionar 5 vagas e validar no chat da IA",
+        "Aplicar nas 5 vagas validadas já destacando a dupla certificação AWS + 3 projetos publicados"
+      ],
+      "cvBullets": [
+        "Duplamente certificado AWS (Solutions Architect Associate SAA-C03 e Cloud Practitioner CLF-C02), projetando arquiteturas Multi-AZ seguras e eficientes em custo.",
+        "Domínio prático de Terraform, Docker/Kubernetes, GitHub Actions DevSecOps e automação de auditoria Cloud Security em Python.",
+        "Vivência real em operações críticas 24/7 (NOC) aplicada à resiliência, observabilidade e resposta a incidentes em nuvem."
+      ],
+      "englishCv": {
+        "headline": "Cloud & Security Engineer | AWS Solutions Architect (SAA-C03) & CLF-C02 | Terraform, DevSecOps & Python",
+        "summary": "Dual AWS-certified Cloud & Security Engineer (SAA-C03, CLF-C02) combining 24/7 Telecom NOC operations experience with Software Engineering. Hands-on portfolio covering AWS Zero-Trust networking, Terraform IaC, automated DevSecOps gates, and Python CSPM auditing.",
+        "bullets": [
+          "Earned both AWS Certified Solutions Architect – Associate (SAA-C03) and AWS Cloud Practitioner (CLF-C02).",
+          "Architected secure Multi-AZ AWS workloads applying Well-Architected best practices (VPC isolation, KMS, WAF, least-privilege IAM).",
+          "Delivered production-style Terraform IaC, GitHub Actions security gates (Checkov/Trivy/Bandit), and Python CIS security audits."
+        ]
+      }
+    },
+    {
       "id": "cyber-job-4",
       "afterDay": 92,
-      "stageLabel": "Estágio 4 · Formação Completa (AWS SAA-C03 + Capstone ARB/IA Security)",
+      "stageLabel": "Estágio 8 · Formação Completa (AWS SAA-C03 + Capstone ARB/IA Security)",
       "mode": "Alta Competitividade Remota Brasil (Jr Avançado / Pleno) & Global",
       "roles": [
         "Cloud Security Engineer",
@@ -523,7 +686,7 @@
       "cvSteps": [
         "Destacar no topo a dupla certificação oficial AWS (SAA-C03 + CLF-C02) e o portfólio com 4 projetos de Dupla Camada",
         "Adicionar o Projeto Capstone (ARB + STRIDE + Guardrails de IA/LGPD) com foco em visão de arquitetura e negócio",
-        "Preparar pitch de 90 segundos em PT e EN explicando sua transição NOC -> Cloud Security -> Arquitetura de Segurança"
+        "Preparar pitch de 90 segundos em PT/EN e disparar 5 aplicações estratégicas validadas no chat da IA"
       ],
       "cvBullets": [
         "Duplamente certificado AWS (Solutions Architect Associate SAA-C03 e Cloud Practitioner CLF-C02), aplicando o AWS Well-Architected Framework em arquiteturas Multi-AZ seguras e eficientes em custo.",

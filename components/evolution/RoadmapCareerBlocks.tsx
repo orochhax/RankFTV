@@ -14,6 +14,10 @@ export function linkedInJobsUrl(keywords: string, location: string) {
   return `https://www.linkedin.com/jobs/search/?keywords=${encodeURIComponent(keywords)}&location=${encodeURIComponent(location)}&f_TPR=r2592000`;
 }
 
+function buildAiReviewPrompt(dayNumber: number, stage: RoadmapJobMilestone) {
+  return `Estou no Dia ${String(dayNumber).padStart(2, "0")} (${stage.stageLabel}) e vou aplicar em 5 vagas desta busca hoje:\n${stage.booleanSearchBr}\n\nVeja se faz sentido eu aplicar nessas 5 vagas agora ou se devo trocar alguma:\n1. \n2. \n3. \n4. \n5. `;
+}
+
 export function LinkedInDayBlock({
   bioUpdates,
   skills,
@@ -139,12 +143,14 @@ export function LinkedInDayBlock({
 }
 
 export function JobMilestoneDayBlock({
+  dayNumber,
   job,
   completed,
   copiedId,
   onToggle,
   onCopy,
 }: {
+  dayNumber: number;
   job: RoadmapJobMilestone;
   completed: Set<string>;
   copiedId: string | null;
@@ -155,6 +161,7 @@ export function JobMilestoneDayBlock({
   const englishPayload = englishCv
     ? `${englishCv.headline}\n\nSUMMARY\n${englishCv.summary}\n\nHIGHLIGHTS\n${englishCv.bullets.map((b) => `• ${b}`).join("\n")}`
     : "";
+  const aiPrompt = buildAiReviewPrompt(dayNumber, job);
 
   return (
     <div className="evo-day-block is-jobs">
@@ -180,6 +187,15 @@ export function JobMilestoneDayBlock({
           </button>
           <button type="button" className="evo-mini-copy" onClick={() => onCopy(`bool-gl-${job.id}`, job.booleanSearchGlobal)}>
             <Copy size={12} /> {copiedId === `bool-gl-${job.id}` ? "Copiada!" : "Copiar busca Global"}
+          </button>
+          <button type="button" className="evo-mini-copy" onClick={() => onCopy(`ai-rev-${job.id}`, aiPrompt)}>
+            <Copy size={12} /> {copiedId === `ai-rev-${job.id}` ? "Prompt copiado!" : "Copiar msg p/ validar 5 vagas na IA"}
+          </button>
+        </div>
+        <div className="evo-copy-box">
+          <div><small>PESQUISA BOOLEANA (LINKEDIN BRASIL · META: 5 VAGAS HOJE)</small><strong>{job.booleanSearchBr}</strong></div>
+          <button type="button" onClick={() => onCopy(`bool-box-${job.id}`, job.booleanSearchBr)}>
+            <Copy size={13} /> {copiedId === `bool-box-${job.id}` ? "Copiada!" : "Copiar"}
           </button>
         </div>
         <div className="evo-cv-guide">
@@ -245,20 +261,27 @@ export function JobMilestoneDayBlock({
 }
 
 export function FridayJobsBlock({
+  dayNumber,
   date,
   stage,
   completed,
+  copiedId,
   onToggle,
+  onCopy,
   taskPrefix = "",
 }: {
+  dayNumber: number;
   date: string;
   stage: RoadmapJobMilestone;
   completed: Set<string>;
+  copiedId: string | null;
   onToggle: (id: string, checked: boolean) => void;
+  onCopy: (id: string, value: string) => void;
   taskPrefix?: string;
 }) {
+  const aiPrompt = buildAiReviewPrompt(dayNumber, stage);
   const items = [
-    { id: `${taskPrefix}career-friday-apply-${date}`, text: "Aplicar em 5 vagas reais do meu nível atual (treino de currículo e processo seletivo)" },
+    { id: `${taskPrefix}career-friday-apply-${date}`, text: "Aplicar em 5 vagas reais desta busca (dica: mande as 5 no chat da IA antes para validarmos aderência)" },
     { id: `${taskPrefix}career-friday-notes-${date}`, text: "Anotar requisitos recorrentes ou perguntas técnicas das entrevistas/vagas da semana" },
   ];
   return (
@@ -276,6 +299,18 @@ export function FridayJobsBlock({
           <a href={linkedInJobsUrl(stage.booleanSearchGlobal, "European Union")} target="_blank" rel="noreferrer" className="evo-job-btn is-secondary">
             Abrir vagas Europa / Global <ExternalLink size={13} />
           </a>
+          <button type="button" className="evo-mini-copy" onClick={() => onCopy(`fri-br-${date}`, stage.booleanSearchBr)}>
+            <Copy size={12} /> {copiedId === `fri-br-${date}` ? "Copiada!" : "Copiar busca BR"}
+          </button>
+          <button type="button" className="evo-mini-copy" onClick={() => onCopy(`fri-ai-${date}`, aiPrompt)}>
+            <Copy size={12} /> {copiedId === `fri-ai-${date}` ? "Prompt copiado!" : "Copiar msg p/ validar 5 vagas na IA"}
+          </button>
+        </div>
+        <div className="evo-copy-box">
+          <div><small>PESQUISA BOOLEANA ATIVA NESTE NÍVEL ({stage.stageLabel.toUpperCase()})</small><strong>{stage.booleanSearchBr}</strong></div>
+          <button type="button" onClick={() => onCopy(`fri-box-${date}`, stage.booleanSearchBr)}>
+            <Copy size={13} /> {copiedId === `fri-box-${date}` ? "Copiada!" : "Copiar"}
+          </button>
         </div>
         <div className="evo-cv-checklist">
           {items.map((item) => {

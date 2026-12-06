@@ -153,6 +153,14 @@ test("trilha Cyber: 4 projetos Dupla Camada, 5 desafios, arquivos físicos e fre
   assert.equal(cyberChallenges.length, 5);
   for (const challenge of cyberChallenges) assertDiskFiles(challenge.downloads, challenge.id);
 
+  const cyberJobs = cyberSnapshot.jobMilestones ?? [];
+  assert.equal(cyberJobs.length, 8);
+  assert.equal(cyberJobs[0].afterDay, 10);
+  for (const job of cyberJobs) {
+    assert.ok(job.booleanSearchBr.length > 20, `Busca booleana BR vazia em ${job.id}`);
+    assert.ok(job.booleanSearchGlobal.length > 20, `Busca booleana Global vazia em ${job.id}`);
+  }
+
   const forbidden = /(https?:\/\/|www\.|@|whatsapp\.com|\b\d{2}\s?9\d{4}[-\s]?\d{4}\b)/i;
   for (const platform of cyberFreelancePlatformSetups.filter((p) => p.id !== "upwork")) {
     for (const field of platform.fields) {
