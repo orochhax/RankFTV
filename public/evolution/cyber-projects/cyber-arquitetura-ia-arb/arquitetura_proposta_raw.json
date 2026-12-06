@@ -1,0 +1,26 @@
+{
+  "nomeProjeto": "NovaPay Copilot IA (Proposta Inicial do Time Dev — Com Falhas)",
+  "camadas": {
+    "frontend": {
+      "hospedagem": "S3 Publico sem CloudFront/WAF",
+      "observacao": "Chave da API da LLM embutida no bundle JavaScript do navegador"
+    },
+    "backend": {
+      "hospedagem": "1 unica instancia EC2 t3.large em subnet publica (Single-AZ)",
+      "autenticacao": "Token estatico compartilhado entre atendentes"
+    },
+    "bancoDados": {
+      "tipo": "RDS PostgreSQL Single-AZ em subnet publica sem criptografia KMS",
+      "observacao": "Contem CPF, nome completo, limite de credito e extrato"
+    },
+    "moduloIA": {
+      "fluxo": "Envia o prompt livre do usuario + linha inteira do banco (com CPF e cartao) direto para API externa sem filtro",
+      "guardrails": false,
+      "limiteCustoMensal": false
+    },
+    "observabilidade": {
+      "cloudtrail": false,
+      "cloudwatchLogs": "Imprime payload completo com CPF no console para facilitar debug"
+    }
+  }
+}

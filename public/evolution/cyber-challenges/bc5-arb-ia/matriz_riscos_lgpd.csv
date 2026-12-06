@@ -1,0 +1,5 @@
+dado,tipo_lgpd,volume_registros,risco_envio_llm,impacto_financeiro_estimado
+CPF e data de nascimento,Pessoal Critico,120000,ALTO (proibido sem mascara),Multa LGPD + processos individuais
+Historico financeiro e inadimplencia,Sensivel Financeiro,120000,CRITICO (nao enviar),Perda de parceria bancaria e dano reputacional
+Chave de API da LLM no frontend,Segredo Tecnico,1,CRITICO (roubo imediato),Estouro de fatura em milhares de dolares em horas
+Politicas de atendimento e FAQ,Publico,350,BAIXO (permitido),Nenhum

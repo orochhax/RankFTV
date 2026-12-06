@@ -1,19 +1,23 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, CheckCircle2, Download, ExternalLink, Eye, Sparkles, Wrench } from "lucide-react";
+import { cyberStudyProjects, getCyberStudyProject } from "@/lib/evolution/cyber-projects";
 import { getStudyProject, studyProjects } from "@/lib/evolution/study-projects";
+import { trackHref } from "@/lib/evolution/tracks";
 
 export function generateStaticParams() {
-  return studyProjects.map(({ slug }) => ({ slug }));
+  return [...studyProjects, ...cyberStudyProjects].map(({ slug }) => ({ slug }));
 }
 
 export default async function StudyProjectPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const project = getStudyProject(slug);
+  const cyberProject = getCyberStudyProject(slug);
+  const project = cyberProject ?? getStudyProject(slug);
   if (!project) notFound();
+  const isCyber = Boolean(cyberProject);
 
-  return <main className="evo-page evo-study-project-page">
-    <Link className="evo-back-link" href="/admin/evolucao/datascience"><ArrowLeft size={15} /> Voltar ao plano</Link>
+  return <main className={`evo-page evo-study-project-page${isCyber ? " is-cyber-track" : ""}`}>
+    <Link className="evo-back-link" href={trackHref("/admin/evolucao/datascience", isCyber ? "cyber" : "ai")}><ArrowLeft size={15} /> Voltar ao plano</Link>
     <header className="evo-project-hero">
       <div><p className="evo-eyebrow">PROJETO DE PORTFÓLIO · {project.date}</p><h1>{project.title}</h1><p>{project.summary}</p></div>
       <span>Dados 100% fictícios</span>
@@ -38,14 +42,14 @@ export default async function StudyProjectPage({ params }: { params: Promise<{ s
     </section>
 
     <section className="evo-project-intro-grid">
-      <article className="evo-panel"><h2>Cenário técnico (Recrutador / FDE)</h2><p>{project.scenario}</p></article>
-      <article className="evo-panel"><h2>Objetivo de engenharia</h2><p>{project.objective}</p></article>
+      <article className="evo-panel"><h2>{isCyber ? "Cenário técnico (Recrutador / Cloud Security)" : "Cenário técnico (Recrutador / FDE)"}</h2><p>{project.scenario}</p></article>
+      <article className="evo-panel"><h2>{isCyber ? "Objetivo de arquitetura e segurança" : "Objetivo de engenharia"}</h2><p>{project.objective}</p></article>
     </section>
 
     <section className="evo-panel evo-project-downloads">
       <div className="evo-panel-heading"><div><p className="evo-eyebrow">COMECE AQUI</p><h2>Arquivos para baixar</h2></div><Download size={22} /></div>
       {project.downloads.map((download) => <a key={download.href} href={download.href} download><div><strong>{download.label}</strong><small>{download.description}</small></div><ExternalLink size={17} /></a>)}
-      <p>Não corrija as abas <strong>raw</strong> diretamente. Elas contêm erros intencionais para você diagnosticar, tratar e justificar.</p>
+      <p>{isCyber ? "Mantenha os arquivos originais (raw) intactos como evidência do estado 'Antes'. Crie versões corrigidas para comprovar cada vulnerabilidade mitigada." : <>Não corrija as abas <strong>raw</strong> diretamente. Elas contêm erros intencionais para você diagnosticar, tratar e justificar.</>}</p>
     </section>
 
     <section className="evo-section"><div className="evo-section-heading"><div><p className="evo-eyebrow">EXECUÇÃO</p><h2>Passo a passo</h2></div><p>Siga a ordem, mas registre as decisões com suas próprias palavras.</p></div>

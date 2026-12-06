@@ -1,0 +1,6 @@
+servico,regiao,recurso,custo_usd_mes_anterior,custo_usd_mes_atual,observacao
+Amazon EC2,sa-east-1,app-web-prod (t3.medium),38.50,39.10,Servidor legitimo de producao
+Amazon EC2,us-west-2,4x g4dn.xlarge sem tag,0.00,1420.00,Instancias GPU suspeitas criadas fora da regiao padrao
+Amazon RDS,sa-east-1,db-prod (db.t3.small),42.00,43.00,Banco principal
+Amazon EBS,sa-east-1,14 volumes unattached,68.40,68.40,Discos orfaos de servidores ja apagados
+Amazon S3,sa-east-1,pagrapido-notas-fiscais-2026,12.00,84.50,Pico anomalo de downloads publicos externos

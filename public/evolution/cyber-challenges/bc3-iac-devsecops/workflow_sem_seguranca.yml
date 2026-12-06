@@ -1,0 +1,8 @@
+name: Deploy Sexta Feira
+on: [push]
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "Publicando sem Checkov, Trivy ou testes!"

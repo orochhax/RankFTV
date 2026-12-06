@@ -7,7 +7,7 @@ import { Activity, BarChart3, BrainCircuit, BriefcaseBusiness, Clapperboard, Dat
 const base = "/admin/evolucao";
 const navigation = [
   { href: base, label: "Visão geral", icon: House },
-  { href: `${base}/datascience`, label: "Engenharia de IA", icon: BrainCircuit },
+  { href: `${base}/datascience`, label: "IA & Cibersegurança", icon: BrainCircuit },
   { href: `${base}/rocha-tech`, label: "Canal Rocha Tech", icon: Clapperboard },
   { href: `${base}/carlos-rocha`, label: "Canal Carlos Rocha", icon: UserRound },
   { href: `${base}/insta-shape`, label: "Insta / Shape", icon: Dumbbell },
@@ -39,6 +39,7 @@ const carlosRochaNavigation = [
 export function EvolutionShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const trackSuffix = searchParams.get("track") === "cyber" ? "?track=cyber" : "";
 
   return (
     <div className="evo-shell">
@@ -58,7 +59,7 @@ export function EvolutionShell({ children }: { children: React.ReactNode }) {
                 </Link>
                 {href.endsWith("/datascience") && active ? <div className="evo-subnav">{dataScienceNavigation.map(({ href: childHref, label: childLabel, icon: ChildIcon }) => {
                   const childActive = childHref === `${base}/datascience` ? pathname === childHref : pathname.startsWith(childHref);
-                  return <Link key={childHref} href={childHref} className={childActive ? "is-active" : ""} aria-current={childActive ? "page" : undefined}><ChildIcon size={14} /><span>{childLabel}</span></Link>;
+                  return <Link key={childHref} href={`${childHref}${trackSuffix}`} className={childActive ? "is-active" : ""} aria-current={childActive ? "page" : undefined}><ChildIcon size={14} /><span>{childLabel}</span></Link>;
                 })}</div> : null}
                 {href.endsWith("/rocha-tech") && active ? <div className="evo-subnav">{rochaTechNavigation.map(({ href: childHref, label: childLabel, icon: ChildIcon }) => {
                   const childActive = childHref.includes("?") ? pathname === `${base}/rocha-tech` && searchParams.get("view") === "inteligencia" : childHref === `${base}/rocha-tech` ? pathname === childHref && !searchParams.get("view") : pathname.startsWith(childHref);

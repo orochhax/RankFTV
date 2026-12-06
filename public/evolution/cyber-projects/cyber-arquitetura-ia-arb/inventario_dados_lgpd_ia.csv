@@ -1,0 +1,6 @@
+ativo_dado,classificacao_lgpd,origem,pode_ir_para_llm_externa,impacto_vazamento
+CPF e RG do cliente,Dado Pessoal Sensivel/Restrito,RDS PostgreSQL,NAO (mascarar antes),Multa LGPD + fraude de identidade
+Numero de cartao e limite bancario,Financeiro Critico (PCI/LGPD),RDS PostgreSQL,NAO (nunca enviar),Prejuizo financeiro direto e bloqueio regulatorios
+Nome e telefone de contato,Dado Pessoal,RDS PostgreSQL,Somente anonimizado/tokenizado,Engenharia social e phishing contra clientes
+Perguntas frequentes e politicas publicas,Publico,S3 Knowledge Base,SIM,Baixo impacto
+Prompt de sistema e chaves de API,Segredo Corporativo,Secrets Manager,NAO,Sequestro de conta e estouro de fatura de IA

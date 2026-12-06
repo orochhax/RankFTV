@@ -1,0 +1,49 @@
+{
+  "empresa": "NovaPay Pagamentos Digitais (Dados 100% Fictícios)",
+  "ambiente": "producao-legado",
+  "vpc": {
+    "id": "vpc-0f91novapay001",
+    "cidr": "10.0.0.0/16",
+    "subnets": [
+      {
+        "id": "subnet-publica-unica",
+        "cidr": "10.0.1.0/24",
+        "mapPublicIpOnLaunch": true,
+        "recursos": [
+          "ec2-web-api-01",
+          "rds-postgres-prod",
+          "bastion-esquecido"
+        ]
+      }
+    ]
+  },
+  "recursosExpostos": [
+    {
+      "nome": "ec2-web-api-01",
+      "ipPublico": "198.51.100.14",
+      "portasAbertas": [
+        22,
+        80,
+        443,
+        8080
+      ],
+      "observacao": "SSH aberto para 0.0.0.0/0 com login root habilitado"
+    },
+    {
+      "nome": "rds-postgres-prod",
+      "endpointPublico": true,
+      "porta": 5432,
+      "origemPermitida": "0.0.0.0/0",
+      "observacao": "Banco com dados cadastrais de 48.000 clientes acessível na internet"
+    },
+    {
+      "nome": "bastion-esquecido",
+      "ipPublico": "198.51.100.89",
+      "portasAbertas": [
+        22,
+        23
+      ],
+      "observacao": "Servidor de testes legado com Telnet ativo e sem atualização há 14 meses"
+    }
+  ]
+}

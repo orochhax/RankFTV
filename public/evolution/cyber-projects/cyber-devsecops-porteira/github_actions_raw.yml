@@ -1,0 +1,11 @@
+name: Deploy Sem Validacao (INSEGURO)
+on:
+  push:
+    branches: [ main ]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Subir direto em producao sem testes nem scanners
+        run: echo "Deploying direto sem Checkov, Trivy ou Bandit!"

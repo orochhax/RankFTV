@@ -1,0 +1,19 @@
+{
+  "conta": "Fintech PagRapido (Ficticia)",
+  "regiaoPrincipal": "sa-east-1",
+  "achados": {
+    "rootMfaHabilitado": false,
+    "usuariosIamSemMfa": [
+      "financeiro-joao",
+      "suporte-maria",
+      "dev-lucas"
+    ],
+    "cloudTrailAtivo": false,
+    "awsBudgetsConfigurado": false,
+    "s3BucketsPublicos": [
+      "pagrapido-notas-fiscais-2026"
+    ],
+    "volumesEbsSemCriptografia": 6,
+    "instanciasEc2DesconhecidasEmUsWest2": 4
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "contaId": "111122223333",
+  "dataColeta": "2027-03-18",
+  "rootAccount": {
+    "mfaAtivo": false,
+    "chavesAcessoAtivas": 1
+  },
+  "usuarios": [
+    {
+      "nome": "carlos-admin-antigo",
+      "mfaAtivo": false,
+      "diasSemLogin": 192,
+      "chaveIdadeDias": 245,
+      "politicas": [
+        {
+          "Effect": "Allow",
+          "Action": "*",
+          "Resource": "*"
+        }
+      ]
+    },
+    {
+      "nome": "deploy-ci-bot",
+      "mfaAtivo": false,
+      "diasSemLogin": 2,
+      "chaveIdadeDias": 140,
+      "politicas": [
+        {
+          "Effect": "Allow",
+          "Action": [
+            "s3:*",
+            "iam:PassRole"
+          ],
+          "Resource": "*"
+        }
+      ]
+    },
+    {
+      "nome": "estagiario-temp",
+      "mfaAtivo": false,
+      "diasSemLogin": 98,
+      "chaveIdadeDias": 112,
+      "politicas": [
+        {
+          "Effect": "Allow",
+          "Action": "rds:*",
+          "Resource": "*"
+        }
+      ]
+    },
+    {
+      "nome": "ana-auditora",
+      "mfaAtivo": true,
+      "diasSemLogin": 1,
+      "chaveIdadeDias": 25,
+      "politicas": [
+        {
+          "Effect": "Allow",
+          "Action": [
+            "s3:GetObject",
+            "cloudtrail:LookupEvents"
+          ],
+          "Resource": "arn:aws:s3:::novapay-audit/*"
+        }
+      ]
+    }
+  ]
+}

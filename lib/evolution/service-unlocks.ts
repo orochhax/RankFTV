@@ -83,8 +83,8 @@ export const serviceUnlockStages: ServiceUnlockStage[] = [
   },
 ];
 
-export function serviceConfirmationId(stageId: ServiceUnlockStage["id"], index: number) {
-  return `servico-${stageId}-confirmacao-${index + 1}`;
+export function serviceConfirmationId(stageId: ServiceUnlockStage["id"], index: number, prefix = "") {
+  return `${prefix}servico-${stageId}-confirmacao-${index + 1}`;
 }
 
 function isInRanges(dayNumber: number, ranges: Array<[number, number]>) {
@@ -117,13 +117,19 @@ function qualifyingTasks(roadmap: RoadmapSnapshot, dayRanges: Array<[number, num
     .filter((task) => task.kind === "aula");
 }
 
-export function assessServiceUnlocks(roadmap: RoadmapSnapshot, completed: ReadonlySet<string>): ServiceUnlockAssessment[] {
+export function assessServiceUnlocks(
+  roadmap: RoadmapSnapshot,
+  completed: ReadonlySet<string>,
+  options?: { stages?: ServiceUnlockStage[]; confirmationPrefix?: string },
+): ServiceUnlockAssessment[] {
+  const stages = options?.stages ?? serviceUnlockStages;
+  const confirmationPrefix = options?.confirmationPrefix ?? "";
   const unlocked = new Set<ServiceUnlockStage["id"]>();
-  return serviceUnlockStages.map((stage) => {
+  return stages.map((stage) => {
     const resolved = resolveStageRanges(roadmap, stage);
     const tasks = qualifyingTasks(roadmap, resolved.dayRanges);
     const completedTasks = tasks.filter((task) => completed.has(task.id)).length;
-    const confirmationIds = stage.confirmations.map((_, index) => serviceConfirmationId(stage.id, index));
+    const confirmationIds = stage.confirmations.map((_, index) => serviceConfirmationId(stage.id, index, confirmationPrefix));
     const completedConfirmations = confirmationIds.filter((id) => completed.has(id)).length;
     const prerequisitesMet = stage.prerequisites.every((id) => unlocked.has(id));
     const evidenceComplete = completedTasks === tasks.length && tasks.length > 0;

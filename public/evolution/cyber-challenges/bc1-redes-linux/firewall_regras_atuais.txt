@@ -1,0 +1,12 @@
+# UFW Status Export — Servidor Clinica Digital (Ficticio)
+Status: active
+Default: allow (incoming), allow (outgoing)
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    Anywhere (0.0.0.0/0)
+23/tcp                     ALLOW IN    Anywhere (0.0.0.0/0)   # Telnet legado
+80/tcp                     ALLOW IN    Anywhere (0.0.0.0/0)
+443/tcp                    ALLOW IN    Anywhere (0.0.0.0/0)
+3306/tcp                   ALLOW IN    Anywhere (0.0.0.0/0)   # MySQL banco de pacientes
+8080/tcp                   ALLOW IN    Anywhere (0.0.0.0/0)   # Admin painel teste

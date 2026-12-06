@@ -1,0 +1,21 @@
+{
+  "nome": "Politica Porteira Fechada DevSecOps",
+  "bloqueioAutomaticoPullRequest": true,
+  "gatesObrigatorios": [
+    {
+      "ferramenta": "Checkov",
+      "alvo": "Terraform (*.tf)",
+      "criterioFalha": "Qualquer falha em criptografia, acesso publico S3/RDS, SG 0.0.0.0/0 ou segredo hardcoded"
+    },
+    {
+      "ferramenta": "Trivy",
+      "alvo": "Dockerfile e imagem container",
+      "criterioFalha": "Vulnerabilidades HIGH ou CRITICAL e execucao como usuario root"
+    },
+    {
+      "ferramenta": "Bandit",
+      "alvo": "Codigo Python (*.py)",
+      "criterioFalha": "Severidade HIGH/MEDIUM (credenciais fixas, shell=True inseguro, eval/exec)"
+    }
+  ]
+}
