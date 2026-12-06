@@ -133,7 +133,7 @@ function DayCareerBlocks({
         onCopy={onCopy}
       />
       {ctx.jobMilestone ? (
-        <JobMilestoneDayBlock job={ctx.jobMilestone} completed={completed} copiedId={copiedId} onToggle={onToggle} onCopy={onCopy} />
+        <JobMilestoneDayBlock dayNumber={day.dayNumber} job={ctx.jobMilestone} completed={completed} copiedId={copiedId} onToggle={onToggle} onCopy={onCopy} />
       ) : null}
       {ctx.bootcampChallenge ? (
         <BootcampChallengeBlock challenge={ctx.bootcampChallenge} completed={completed} onToggle={onToggle} />
@@ -142,7 +142,7 @@ function DayCareerBlocks({
         <FreelanceDayBlock milestone={ctx.freelanceMilestone} completed={completed} copiedId={copiedId} onToggle={onToggle} onCopy={onCopy} servicesHref={trackHref("/admin/evolucao/datascience/servicos", track)} />
       ) : null}
       {ctx.isFridayRoutine && ctx.activeJobStage ? (
-        <FridayJobsBlock date={day.date} stage={ctx.activeJobStage} completed={completed} onToggle={onToggle} taskPrefix={taskPrefix} />
+        <FridayJobsBlock dayNumber={day.dayNumber} date={day.date} stage={ctx.activeJobStage} completed={completed} copiedId={copiedId} onToggle={onToggle} onCopy={onCopy} taskPrefix={taskPrefix} />
       ) : null}
     </>
   );
