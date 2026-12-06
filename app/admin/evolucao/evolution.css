@@ -1237,3 +1237,68 @@
 @media (max-width: 960px) {
   .evo-client-showcase-grid, .evo-platform-tabs, .evo-platform-meta, .evo-proposals-grid { grid-template-columns: 1fr; }
 }
+
+/* Seletor de Trilhas no Topo (Engenharia de IA | Cibersegurança & Cloud AWS) */
+.evo-track-switcher {
+  display: inline-grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 22px;
+  padding: 6px;
+  border: 1px solid var(--evo-line);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: var(--evo-shadow);
+  width: min(100%, 640px);
+}
+.evo-track-option {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  color: var(--evo-muted);
+  transition: background-color .16s ease, border-color .16s ease, color .16s ease, box-shadow .16s ease;
+}
+.evo-track-option:hover {
+  background: #f5f8fc;
+  color: var(--evo-ink);
+}
+.evo-track-icon {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: #edf2f8;
+  color: #5b6a80;
+}
+.evo-track-option div { display: grid; gap: 2px; min-width: 0; }
+.evo-track-option strong { font-size: 13px; color: inherit; letter-spacing: -.015em; }
+.evo-track-option small { font-size: 10px; color: var(--evo-muted); }
+.evo-track-option.is-ai.is-active {
+  color: var(--evo-blue-dark);
+  background: linear-gradient(135deg, #eef5ff, #f8fbff);
+  border-color: #b7d2fb;
+  box-shadow: 0 4px 14px rgba(23, 105, 232, 0.12);
+}
+.evo-track-option.is-ai.is-active .evo-track-icon {
+  background: var(--evo-blue);
+  color: #fff;
+}
+.evo-track-option.is-cyber.is-active {
+  color: #0e5f40;
+  background: linear-gradient(135deg, #e9faf2, #f5fdf9);
+  border-color: #9ddbc5;
+  box-shadow: 0 4px 14px rgba(22, 128, 90, 0.14);
+}
+.evo-track-option.is-cyber.is-active .evo-track-icon {
+  background: #147a55;
+  color: #fff;
+}
+.evo-page.is-cyber-track .evo-page-header > svg { color: #147a55; }
+@media (max-width: 680px) {
+  .evo-track-switcher { grid-template-columns: 1fr; width: 100%; }
+}

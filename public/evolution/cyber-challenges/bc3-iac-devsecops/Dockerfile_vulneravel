@@ -1,0 +1,7 @@
+FROM python:latest
+WORKDIR /srv/app
+ENV API_TOKEN="tok_live_ficticio_99887766"
+COPY . .
+RUN pip install flask requests
+USER root
+CMD ["python", "server.py"]

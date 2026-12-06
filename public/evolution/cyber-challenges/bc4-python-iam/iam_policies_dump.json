@@ -1,0 +1,47 @@
+{
+  "geradoEm": "2027-03-20",
+  "entidades": [
+    {
+      "tipo": "user",
+      "nome": "root",
+      "mfa": false,
+      "accessKeyDias": 310,
+      "actions": [
+        "*"
+      ]
+    },
+    {
+      "tipo": "user",
+      "nome": "ex-dev-rafael",
+      "mfa": false,
+      "diasInativo": 185,
+      "accessKeyDias": 210,
+      "actions": [
+        "*"
+      ]
+    },
+    {
+      "tipo": "role",
+      "nome": "ci-deploy-role",
+      "mfa": false,
+      "diasInativo": 0,
+      "accessKeyDias": 0,
+      "actions": [
+        "iam:PassRole",
+        "ec2:*"
+      ]
+    },
+    {
+      "tipo": "user",
+      "nome": "carlos-sec",
+      "mfa": true,
+      "diasInativo": 0,
+      "accessKeyDias": 18,
+      "actions": [
+        "iam:Get*",
+        "iam:List*",
+        "s3:GetBucketPolicy"
+      ]
+    }
+  ]
+}

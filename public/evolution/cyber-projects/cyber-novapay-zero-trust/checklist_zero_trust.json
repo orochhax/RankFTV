@@ -1,0 +1,35 @@
+{
+  "framework": "NovaPay Zero-Trust Baseline (Redes + Linux + AWS VPC)",
+  "controlesObrigatorios": [
+    {
+      "id": "ZT-01",
+      "severidade": "CRITICO",
+      "regra": "Isolar banco de dados em subnet privada sem IP público",
+      "impactoNegocio": "Evita acesso direto externo e vazamento massivo sob LGPD"
+    },
+    {
+      "id": "ZT-02",
+      "severidade": "CRITICO",
+      "regra": "Remover 0.0.0.0/0 de SSH (22), Telnet (23) e bancos (3306/5432)",
+      "impactoNegocio": "Bloqueia ataques automatizados de força bruta e sequestro de servidor"
+    },
+    {
+      "id": "ZT-03",
+      "severidade": "ALTO",
+      "regra": "Encadear Security Groups (ALB -> App -> DB) pelo menor privilégio",
+      "impactoNegocio": "Impede movimentação lateral caso um componente seja comprometido"
+    },
+    {
+      "id": "ZT-04",
+      "severidade": "ALTO",
+      "regra": "Endurecer sshd_config (PermitRootLogin no, PasswordAuthentication no, LogLevel VERBOSE)",
+      "impactoNegocio": "Elimina roubo de senha administrativa e garante trilha de auditoria"
+    },
+    {
+      "id": "ZT-05",
+      "severidade": "MEDIO",
+      "regra": "Substituir acesso SSH exposto por AWS Systems Manager Session Manager",
+      "impactoNegocio": "Reduz superfície de ataque a zero na camada administrativa"
+    }
+  ]
+}

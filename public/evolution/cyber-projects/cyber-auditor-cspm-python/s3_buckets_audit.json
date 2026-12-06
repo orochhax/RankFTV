@@ -1,0 +1,28 @@
+{
+  "buckets": [
+    {
+      "nome": "novapay-notas-fiscais-clientes",
+      "publicAccessBlock": false,
+      "aclPublica": true,
+      "criptografiaAtiva": false,
+      "versionamento": false,
+      "contemDadosLGPD": true
+    },
+    {
+      "nome": "novapay-backups-db",
+      "publicAccessBlock": false,
+      "aclPublica": false,
+      "criptografiaAtiva": false,
+      "versionamento": false,
+      "contemDadosLGPD": true
+    },
+    {
+      "nome": "novapay-assets-site",
+      "publicAccessBlock": true,
+      "aclPublica": false,
+      "criptografiaAtiva": true,
+      "versionamento": true,
+      "contemDadosLGPD": false
+    }
+  ]
+}

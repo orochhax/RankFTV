@@ -1,0 +1,10 @@
+# DOCKERFILE FICTICIO PROPOSITALMENTE INSEGURO
+FROM python:latest
+WORKDIR /app
+ENV AWS_SECRET_ACCESS_KEY="segredo-ficticio-exposto-na-imagem"
+ENV DB_PASSWORD="NovaPay2026!"
+COPY . .
+RUN pip install -r requirements.txt
+USER root
+EXPOSE 8000
+CMD ["python", "app.py"]

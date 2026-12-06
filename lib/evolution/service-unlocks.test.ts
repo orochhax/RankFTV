@@ -2,9 +2,12 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
+import { cyberFreelancePlatformSetups, cyberFreelanceProposalTemplates, cyberServiceUnlockStages } from "./cyber-freelance";
+import { cyberStudyProjects } from "./cyber-projects";
 import { freelancePlatformSetups, freelanceProposalTemplates } from "./freelance-profiles";
 import { assessServiceUnlocks, serviceConfirmationId, serviceUnlockStages } from "./service-unlocks";
 import { studyProjects } from "./study-projects";
+import { parseEvolutionTrack, trackHref } from "./tracks";
 import type { RoadmapSnapshot } from "./types";
 
 function roadmap(): RoadmapSnapshot {
@@ -103,4 +106,73 @@ test("todos os arquivos dos 8 Desafios do Bootcamp existem em public/", () => {
       assert.ok(fs.existsSync(diskPath), `Arquivo ausente: ${diskPath}`);
     }
   }
+});
+
+test("trilha Cyber: roteamento e isolamento total de IDs contra Engenharia de IA", () => {
+  assert.equal(parseEvolutionTrack("cyber"), "cyber");
+  assert.equal(parseEvolutionTrack("ai"), "ai");
+  assert.equal(parseEvolutionTrack(undefined), "ai");
+  assert.equal(trackHref("/admin/evolucao/datascience", "cyber"), "/admin/evolucao/datascience?track=cyber");
+  assert.equal(trackHref("/admin/evolucao/datascience", "ai"), "/admin/evolucao/datascience");
+
+  const aiSnapshot = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), "data/evolution/roadmap.json"), "utf8")) as RoadmapSnapshot;
+  const cyberSnapshot = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), "data/evolution/roadmap-cyber.json"), "utf8")) as RoadmapSnapshot;
+
+  const aiTaskIds = new Set(aiSnapshot.days.flatMap((d) => d.sections.flatMap((s) => s.tasks.map((t) => t.id))));
+  const cyberTaskIds = new Set<string>();
+  const allCyberTasks = cyberSnapshot.days.flatMap((d) => d.sections.flatMap((s) => s.tasks));
+  for (const task of allCyberTasks) {
+    assert.ok(task.id.startsWith("cyber-"), `Task Cyber sem prefixo: ${task.id}`);
+    assert.ok(task.id.length <= 160, `Task ID excede limite de 160 chars: ${task.id}`);
+    assert.equal(aiTaskIds.has(task.id), false, `Colisão de taskId com IA: ${task.id}`);
+    assert.equal(cyberTaskIds.has(task.id), false, `Task ID duplicado em Cyber: ${task.id}`);
+    cyberTaskIds.add(task.id);
+  }
+});
+
+test("trilha Cyber: 4 projetos Dupla Camada, 5 desafios, arquivos físicos e freelance BR limpo", () => {
+  const cyberSnapshot = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), "data/evolution/roadmap-cyber.json"), "utf8")) as RoadmapSnapshot;
+  const assertDiskFiles = (files: Array<{ href: string }> | undefined, label: string) => {
+    assert.ok(files && files.length > 0, `Sem arquivos em ${label}`);
+    for (const file of files) {
+      const diskPath = path.resolve(process.cwd(), "public", file.href.replace(/^\//, ""));
+      assert.ok(fs.existsSync(diskPath), `Arquivo ausente (${label}): ${diskPath}`);
+    }
+  };
+
+  assert.equal(cyberStudyProjects.length, 4);
+  for (const project of cyberStudyProjects) {
+    assert.ok(project.clientShowcase.commercialTitle.length > 10);
+    assert.ok(project.clientShowcase.painSolved.length > 20);
+    assert.ok(project.clientShowcase.businessImpact.length > 20);
+    assert.ok(project.clientShowcase.visualDemo.length > 20);
+    assertDiskFiles(project.downloads, project.slug);
+  }
+
+  const cyberChallenges = cyberSnapshot.bootcampChallenges ?? [];
+  assert.equal(cyberChallenges.length, 5);
+  for (const challenge of cyberChallenges) assertDiskFiles(challenge.downloads, challenge.id);
+
+  const forbidden = /(https?:\/\/|www\.|@|whatsapp\.com|\b\d{2}\s?9\d{4}[-\s]?\d{4}\b)/i;
+  for (const platform of cyberFreelancePlatformSetups.filter((p) => p.id !== "upwork")) {
+    for (const field of platform.fields) {
+      assert.equal(forbidden.test(field.value), false, `Campo proibido em Cyber ${platform.id}/${field.id}`);
+    }
+  }
+  assert.equal(cyberFreelanceProposalTemplates.length, 3);
+
+  const stages = assessServiceUnlocks(cyberSnapshot, new Set<string>(), {
+    stages: cyberServiceUnlockStages,
+    confirmationPrefix: "cyber-",
+  });
+  assert.equal(stages.length, 4);
+  for (const stage of stages) assert.ok(stage.requiredTaskIds.length > 0, `Bloco Cyber ${stage.id} sem aulas`);
+
+  const doneAllM1 = new Set<string>(stages[0].requiredTaskIds);
+  stages[0].confirmations.forEach((_, idx) => doneAllM1.add(serviceConfirmationId("m1", idx, "cyber-")));
+  const afterM1 = assessServiceUnlocks(cyberSnapshot, doneAllM1, {
+    stages: cyberServiceUnlockStages,
+    confirmationPrefix: "cyber-",
+  });
+  assert.equal(afterM1[0].status, "desbloqueado");
 });

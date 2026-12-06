@@ -1,0 +1,68 @@
+{
+  "notaInicial": 100,
+  "regras": [
+    {
+      "codigo": "CIS-1.5",
+      "titulo": "Conta Root sem MFA ativo",
+      "severidade": "CRITICO",
+      "penalidade": 20,
+      "traducaoLeiga": "A chave-mestra do cofre da nuvem nao tem verificacao em duas etapas."
+    },
+    {
+      "codigo": "CIS-1.4",
+      "titulo": "Conta Root com Access Key ativa",
+      "severidade": "CRITICO",
+      "penalidade": 15,
+      "traducaoLeiga": "Existe uma senha automatica com poder total circulando sem necessidade."
+    },
+    {
+      "codigo": "CIS-1.16",
+      "titulo": "Politica IAM com permissao total '*:*'",
+      "severidade": "CRITICO",
+      "penalidade": 12,
+      "traducaoLeiga": "Um usuario pode apagar bancos, criar servidores e copiar qualquer dado sem bloqueio."
+    },
+    {
+      "codigo": "CIS-1.14",
+      "titulo": "Chave de acesso sem rotacao ha mais de 90 dias",
+      "severidade": "ALTO",
+      "penalidade": 8,
+      "traducaoLeiga": "Chaves antigas aumentam a chance de credenciais vazadas continuarem funcionando."
+    },
+    {
+      "codigo": "CIS-1.12",
+      "titulo": "Usuario inativo ha mais de 90 dias com acesso ativo",
+      "severidade": "ALTO",
+      "penalidade": 7,
+      "traducaoLeiga": "Contas esquecidas sao alvo preferido de invasores por ninguem monitorar."
+    },
+    {
+      "codigo": "CIS-2.1.5",
+      "titulo": "Bucket S3 com acesso publico ou sem Public Access Block",
+      "severidade": "CRITICO",
+      "penalidade": 18,
+      "traducaoLeiga": "Documentos e notas fiscais de clientes podem ser baixados por qualquer pessoa na internet."
+    },
+    {
+      "codigo": "CIS-2.1.1",
+      "titulo": "Bucket S3 com dados LGPD sem criptografia",
+      "severidade": "ALTO",
+      "penalidade": 8,
+      "traducaoLeiga": "Dados sensiveis estao armazenados sem protecao criptografica em repouso."
+    },
+    {
+      "codigo": "CIS-3.1",
+      "titulo": "CloudTrail multi-regiao desativado ou apagado (DeleteTrail)",
+      "severidade": "CRITICO",
+      "penalidade": 15,
+      "traducaoLeiga": "As cameras de seguranca da nuvem foram desligadas — impossivel auditar invasoes."
+    },
+    {
+      "codigo": "CIS-3.6",
+      "titulo": "Login no console AWS sem MFA",
+      "severidade": "ALTO",
+      "penalidade": 7,
+      "traducaoLeiga": "Entrada administrativa feita apenas com usuario e senha simples."
+    }
+  ]
+}

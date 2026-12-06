@@ -1,0 +1,37 @@
+{
+  "trilhaMultiRegiaoAtiva": false,
+  "eventos": [
+    {
+      "timestamp": "2027-03-15T03:14:22Z",
+      "eventName": "ConsoleLogin",
+      "user": "root",
+      "mfaUsed": "No",
+      "sourceIP": "203.0.113.77",
+      "risco": "CRITICO"
+    },
+    {
+      "timestamp": "2027-03-16T22:41:09Z",
+      "eventName": "DeleteTrail",
+      "user": "carlos-admin-antigo",
+      "mfaUsed": "No",
+      "sourceIP": "198.51.100.201",
+      "risco": "CRITICO"
+    },
+    {
+      "timestamp": "2027-03-17T01:08:55Z",
+      "eventName": "CreateAccessKey",
+      "user": "deploy-ci-bot",
+      "targetUser": "estagiario-temp",
+      "sourceIP": "203.0.113.77",
+      "risco": "ALTO"
+    },
+    {
+      "timestamp": "2027-03-17T14:20:00Z",
+      "eventName": "ListBuckets",
+      "user": "ana-auditora",
+      "mfaUsed": "Yes",
+      "sourceIP": "192.0.2.15",
+      "risco": "NORMAL"
+    }
+  ]
+}

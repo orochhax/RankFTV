@@ -6,6 +6,8 @@ import {
   freelancePlatformSetups,
   freelanceProposalTemplates,
   type FreelancePlatformId,
+  type FreelancePlatformSetup,
+  type ProposalTemplate,
 } from "@/lib/evolution/freelance-profiles";
 import type { RoadmapFreelanceMilestone } from "@/lib/evolution/types";
 
@@ -13,18 +15,22 @@ function FreelanceLadderSection({
   milestones,
   copiedId,
   onCopy,
+  eyebrow,
+  title,
 }: {
   milestones: RoadmapFreelanceMilestone[];
   copiedId: string | null;
   onCopy: (id: string, value: string) => void;
+  eyebrow: string;
+  title: string;
 }) {
   if (!milestones.length) return null;
   return (
     <section className="evo-panel">
       <div className="evo-panel-heading">
         <div>
-          <p className="evo-eyebrow">EVOLUÇÃO SINCRONIZADA COM A CURVA C</p>
-          <h2>Escada de Serviços, Bios e Reajuste de Preço (7 Marcos)</h2>
+          <p className="evo-eyebrow">{eyebrow}</p>
+          <h2>{title}</h2>
         </div>
         <Globe2 size={20} />
       </div>
@@ -65,14 +71,22 @@ export function FreelanceProfilesPanel({
   milestones,
   completed,
   onToggle,
+  platformSetups = freelancePlatformSetups,
+  proposalTemplates = freelanceProposalTemplates,
+  ladderEyebrow = "EVOLUÇÃO SINCRONIZADA COM A CURVA C",
+  ladderTitle = "Escada de Serviços, Bios e Reajuste de Preço (7 Marcos)",
 }: {
   milestones: RoadmapFreelanceMilestone[];
   completed: Set<string>;
   onToggle: (taskId: string, checked: boolean) => void;
+  platformSetups?: FreelancePlatformSetup[];
+  proposalTemplates?: ProposalTemplate[];
+  ladderEyebrow?: string;
+  ladderTitle?: string;
 }) {
   const [activePlatform, setActivePlatform] = useState<FreelancePlatformId>("99freelas");
   const [copiedId, setCopiedId] = useState<string | null>(null);
-  const setup = freelancePlatformSetups.find((p) => p.id === activePlatform) ?? freelancePlatformSetups[0];
+  const setup = platformSetups.find((p) => p.id === activePlatform) ?? platformSetups[0];
 
   const copy = (id: string, value: string) => {
     void navigator.clipboard?.writeText(value);
@@ -94,7 +108,7 @@ export function FreelanceProfilesPanel({
         </div>
 
         <div className="evo-platform-tabs" role="tablist">
-          {freelancePlatformSetups.map((item) => (
+          {platformSetups.map((item) => (
             <button
               key={item.id}
               type="button"
@@ -175,7 +189,7 @@ export function FreelanceProfilesPanel({
           <FileText size={20} />
         </div>
         <div className="evo-proposals-grid">
-          {freelanceProposalTemplates.map((tpl) => (
+          {proposalTemplates.map((tpl) => (
             <article key={tpl.id} className="evo-proposal-card">
               <div className="evo-career-action-top">
                 <div>
@@ -192,7 +206,7 @@ export function FreelanceProfilesPanel({
         </div>
       </section>
 
-      <FreelanceLadderSection milestones={milestones} copiedId={copiedId} onCopy={copy} />
+      <FreelanceLadderSection milestones={milestones} copiedId={copiedId} onCopy={copy} eyebrow={ladderEyebrow} title={ladderTitle} />
     </div>
   );
 }

@@ -4,6 +4,7 @@ import { useEffect, useState, useTransition } from "react";
 import Link from "next/link";
 import { BookOpen, BriefcaseBusiness, Check, Clock3, ExternalLink } from "lucide-react";
 import type { RoadmapDay, RoadmapJobMilestone, RoadmapSnapshot } from "@/lib/evolution/types";
+import { trackHref, type EvolutionTrackId } from "@/lib/evolution/tracks";
 import { FridayJobsBlock, JobMilestoneDayBlock, LinkedInDayBlock } from "./RoadmapCareerBlocks";
 import { BootcampChallengeBlock, FreelanceDayBlock } from "./RoadmapFreelanceBlock";
 
@@ -23,16 +24,17 @@ function collectCareerTaskIds(input: {
   freelanceMilestone: RoadmapSnapshot["freelanceMilestones"] extends Array<infer T> | undefined ? T | null : null;
   bootcampChallenge: RoadmapSnapshot["bootcampChallenges"] extends Array<infer T> | undefined ? T | null : null;
   isFridayRoutine: boolean;
+  taskPrefix: string;
 }): string[] {
-  const { day, bioIds, skillIds, postIds, jobMilestone, freelanceMilestone, bootcampChallenge, isFridayRoutine } = input;
+  const { day, bioIds, skillIds, postIds, jobMilestone, freelanceMilestone, bootcampChallenge, isFridayRoutine, taskPrefix } = input;
   const cvIds = jobMilestone ? jobMilestone.cvSteps.map((_, idx) => `career-cv-${jobMilestone.id}-${idx + 1}`) : [];
   const flIds = freelanceMilestone ? freelanceMilestone.platforms.map((p) => `career-freelance-${freelanceMilestone.id}-${p}`) : [];
   const bcIds = bootcampChallenge ? [`career-bootcamp-${bootcampChallenge.id}`] : [];
-  const fridayIds = isFridayRoutine ? [`career-friday-apply-${day.date}`, `career-friday-notes-${day.date}`] : [];
+  const fridayIds = isFridayRoutine ? [`${taskPrefix}career-friday-apply-${day.date}`, `${taskPrefix}career-friday-notes-${day.date}`] : [];
   return [...bioIds, ...skillIds, ...postIds, ...cvIds, ...flIds, ...bcIds, ...fridayIds];
 }
 
-function getDayCareerContext(roadmap: RoadmapSnapshot, day: RoadmapDay) {
+function getDayCareerContext(roadmap: RoadmapSnapshot, day: RoadmapDay, taskPrefix: string) {
   const bioUpdates = (roadmap.careerMilestones ?? []).filter(
     (m) => m.afterDay === day.dayNumber || (day.dayNumber === 1 && m.afterDay === 0),
   );
@@ -53,6 +55,7 @@ function getDayCareerContext(roadmap: RoadmapSnapshot, day: RoadmapDay) {
     freelanceMilestone,
     bootcampChallenge,
     isFridayRoutine,
+    taskPrefix,
   });
 
   return { bioUpdates, skills, posts, jobMilestone, freelanceMilestone, bootcampChallenge, activeJobStage, isFridayRoutine, careerTaskIds };
@@ -67,7 +70,7 @@ function findCurrentDay(roadmap: RoadmapSnapshot, completed: Set<string>) {
   return roadmap.days.at(-1);
 }
 
-function countRoadmapTasks(roadmap: RoadmapSnapshot, completed: Set<string>) {
+function countRoadmapTasks(roadmap: RoadmapSnapshot, completed: Set<string>, taskPrefix: string) {
   let total = 0;
   let done = 0;
   for (const day of roadmap.days) {
@@ -77,7 +80,7 @@ function countRoadmapTasks(roadmap: RoadmapSnapshot, completed: Set<string>) {
         if (completed.has(task.id)) done += 1;
       }
     }
-    for (const id of getDayCareerContext(roadmap, day).careerTaskIds) {
+    for (const id of getDayCareerContext(roadmap, day, taskPrefix).careerTaskIds) {
       total += 1;
       if (completed.has(id)) done += 1;
     }
@@ -106,6 +109,8 @@ function DayCareerBlocks({
   copiedId,
   onToggle,
   onCopy,
+  track,
+  taskPrefix,
 }: {
   day: RoadmapDay;
   ctx: ReturnType<typeof getDayCareerContext>;
@@ -113,6 +118,8 @@ function DayCareerBlocks({
   copiedId: string | null;
   onToggle: (id: string, checked: boolean) => void;
   onCopy: (id: string, value: string) => void;
+  track: EvolutionTrackId;
+  taskPrefix: string;
 }) {
   return (
     <>
@@ -132,10 +139,10 @@ function DayCareerBlocks({
         <BootcampChallengeBlock challenge={ctx.bootcampChallenge} completed={completed} onToggle={onToggle} />
       ) : null}
       {ctx.freelanceMilestone ? (
-        <FreelanceDayBlock milestone={ctx.freelanceMilestone} completed={completed} copiedId={copiedId} onToggle={onToggle} onCopy={onCopy} />
+        <FreelanceDayBlock milestone={ctx.freelanceMilestone} completed={completed} copiedId={copiedId} onToggle={onToggle} onCopy={onCopy} servicesHref={trackHref("/admin/evolucao/datascience/servicos", track)} />
       ) : null}
       {ctx.isFridayRoutine && ctx.activeJobStage ? (
-        <FridayJobsBlock date={day.date} stage={ctx.activeJobStage} completed={completed} onToggle={onToggle} />
+        <FridayJobsBlock date={day.date} stage={ctx.activeJobStage} completed={completed} onToggle={onToggle} taskPrefix={taskPrefix} />
       ) : null}
     </>
   );
@@ -150,6 +157,8 @@ function DayCard({
   copiedId,
   onToggle,
   onCopy,
+  track,
+  taskPrefix,
 }: {
   day: RoadmapDay;
   roadmap: RoadmapSnapshot;
@@ -159,9 +168,11 @@ function DayCard({
   copiedId: string | null;
   onToggle: (id: string, checked: boolean) => void;
   onCopy: (id: string, value: string) => void;
+  track: EvolutionTrackId;
+  taskPrefix: string;
 }) {
   const studyTasks = day.sections.flatMap((section) => section.tasks);
-  const ctx = getDayCareerContext(roadmap, day);
+  const ctx = getDayCareerContext(roadmap, day, taskPrefix);
   const totalDayTasks = studyTasks.length + ctx.careerTaskIds.length;
   const doneDayTasks = studyTasks.filter((t) => completed.has(t.id)).length
     + ctx.careerTaskIds.filter((id) => completed.has(id)).length;
@@ -197,7 +208,7 @@ function DayCard({
                 <strong>{day.note}</strong>
                 <small>Baixe os arquivos sintéticos e siga o roteiro de execução na página do projeto.</small>
               </div>
-              <Link href={`/admin/evolucao/datascience/projetos/${day.projectSlug}`}>Abrir projeto →</Link>
+              <Link href={trackHref(`/admin/evolucao/datascience/projetos/${day.projectSlug}`, track)}>Abrir projeto →</Link>
             </div>
           ) : null}
 
@@ -231,7 +242,7 @@ function DayCard({
           ))}
         </div>
 
-        <DayCareerBlocks day={day} ctx={ctx} completed={completed} copiedId={copiedId} onToggle={onToggle} onCopy={onCopy} />
+        <DayCareerBlocks day={day} ctx={ctx} completed={completed} copiedId={copiedId} onToggle={onToggle} onCopy={onCopy} track={track} taskPrefix={taskPrefix} />
       </div>
     </details>
   );
@@ -243,17 +254,21 @@ export function RoadmapBoard({
   today,
   onToggle,
   localStorageKey,
+  track = "ai",
+  taskPrefix = "",
 }: {
   roadmap: RoadmapSnapshot;
   initialCompleted: string[];
   today: string;
   onToggle?: (taskId: string, completed: boolean) => Promise<void>;
   localStorageKey?: string;
+  track?: EvolutionTrackId;
+  taskPrefix?: string;
 }) {
   const [completed, setCompleted] = useState(() => new Set(initialCompleted));
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
-  const { total: taskCount, done: doneCount } = countRoadmapTasks(roadmap, completed);
+  const { total: taskCount, done: doneCount } = countRoadmapTasks(roadmap, completed, taskPrefix);
   const currentDay = findCurrentDay(roadmap, completed);
 
   useEffect(() => {
@@ -323,6 +338,8 @@ export function RoadmapBoard({
             copiedId={copiedId}
             onToggle={toggle}
             onCopy={copyText}
+            track={track}
+            taskPrefix={taskPrefix}
           />
         ))}
       </div>

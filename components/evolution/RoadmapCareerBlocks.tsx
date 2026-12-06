@@ -249,15 +249,17 @@ export function FridayJobsBlock({
   stage,
   completed,
   onToggle,
+  taskPrefix = "",
 }: {
   date: string;
   stage: RoadmapJobMilestone;
   completed: Set<string>;
   onToggle: (id: string, checked: boolean) => void;
+  taskPrefix?: string;
 }) {
   const items = [
-    { id: `career-friday-apply-${date}`, text: "Aplicar em 5 vagas reais do meu nível atual (treino de currículo e processo seletivo)" },
-    { id: `career-friday-notes-${date}`, text: "Anotar requisitos recorrentes ou perguntas técnicas das entrevistas/vagas da semana" },
+    { id: `${taskPrefix}career-friday-apply-${date}`, text: "Aplicar em 5 vagas reais do meu nível atual (treino de currículo e processo seletivo)" },
+    { id: `${taskPrefix}career-friday-notes-${date}`, text: "Anotar requisitos recorrentes ou perguntas técnicas das entrevistas/vagas da semana" },
   ];
   return (
     <div className="evo-day-block is-friday">

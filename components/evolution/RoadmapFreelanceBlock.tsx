@@ -16,12 +16,14 @@ export function FreelanceDayBlock({
   copiedId,
   onToggle,
   onCopy,
+  servicesHref = "/admin/evolucao/datascience/servicos",
 }: {
   milestone: RoadmapFreelanceMilestone;
   completed: Set<string>;
   copiedId: string | null;
   onToggle: (id: string, checked: boolean) => void;
   onCopy: (id: string, value: string) => void;
+  servicesHref?: string;
 }) {
   return (
     <div className="evo-day-block is-freelance">
@@ -35,7 +37,7 @@ export function FreelanceDayBlock({
             <span className="evo-card-kicker is-freelance">{milestone.stageLabel}</span>
             <h4>Faixa sugerida: {milestone.rateBr}{milestone.rateGlobal ? ` · Global: ${milestone.rateGlobal}` : ""}</h4>
           </div>
-          <Link href="/admin/evolucao/datascience/servicos" className="evo-action-link is-freelance">
+          <Link href={servicesHref} className="evo-action-link is-freelance">
             Abrir Central de Freelance <ArrowRight size={12} />
           </Link>
         </div>

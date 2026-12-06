@@ -1,0 +1,7 @@
+regra_id,recurso,direcao,protocolo,porta,origem,acao,observacao
+SG-01,ec2-web-api-01,INBOUND,TCP,22,0.0.0.0/0,ALLOW,Acesso SSH liberado para toda a internet
+SG-02,ec2-web-api-01,INBOUND,TCP,80,0.0.0.0/0,ALLOW,HTTP sem redirecionamento obrigatorio para HTTPS
+SG-03,ec2-web-api-01,INBOUND,TCP,8080,0.0.0.0/0,ALLOW,Painel interno de debug exposto publicamente
+SG-04,rds-postgres-prod,INBOUND,TCP,5432,0.0.0.0/0,ALLOW,Banco de dados de producao aberto ao mundo
+SG-05,bastion-esquecido,INBOUND,TCP,23,0.0.0.0/0,ALLOW,Protocolo Telnet em texto aberto
+SG-06,todos,OUTBOUND,ALL,ALL,0.0.0.0/0,ALLOW,Saida irrestrita sem filtragem ou NAT Gateway

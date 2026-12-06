@@ -1,6 +1,7 @@
 import "server-only";
 
 import roadmapJson from "@/data/evolution/roadmap.json";
+import cyberRoadmapJson from "@/data/evolution/roadmap-cyber.json";
 import rankJson from "@/data/evolution/rankftv.json";
 import { requireEvolutionOwner } from "./access";
 import { todayInSaoPaulo } from "./date";
@@ -21,6 +22,7 @@ function getLocalPreviewData() {
   };
   const sessions: StudySession[] = [];
   const roadmap = roadmapJson as RoadmapSnapshot;
+  const cyberRoadmap = cyberRoadmapJson as RoadmapSnapshot;
   const rank = rankJson as RankSnapshot;
   const study = computeStudyWeek(
     sessions,
@@ -56,6 +58,7 @@ function getLocalPreviewData() {
     ideas: [],
     score,
     roadmap,
+    cyberRoadmap,
     rank,
   };
 }
@@ -114,6 +117,7 @@ export async function getEvolutionData() {
   }));
   const sourceSnapshots = sourceSnapshotsResult.data ?? [];
   const roadmap = (sourceSnapshots.find((snapshot) => snapshot.source_kind === "roadmap")?.payload ?? roadmapJson) as RoadmapSnapshot;
+  const cyberRoadmap = cyberRoadmapJson as RoadmapSnapshot;
   const rank = (sourceSnapshots.find((snapshot) => snapshot.source_kind === "rankftv")?.payload ?? rankJson) as RankSnapshot;
   const study = computeStudyWeek(
     sessions,
@@ -153,6 +157,7 @@ export async function getEvolutionData() {
     ideas: ideasResult.data ?? [],
     score,
     roadmap,
+    cyberRoadmap,
     rank,
   };
 }
