@@ -10,12 +10,19 @@ if (!fs.existsSync(curriculumPath)) {
   throw new Error(`Grade oficial da Udemy (Cyber) não encontrada em: ${curriculumPath}`);
 }
 
-const startDate = new Date(2026, 11, 7, 12); // 2026-12-07 (Segunda-feira)
+const startDate = new Date(2026, 11, 9, 12); // 2026-12-09 (Quarta-feira)
 
-// Progressão aprovada por Carlos: sobe +30 min a cada 2 semanas (10 dias úteis), de 1h até 4h/dia (75% vídeo / 25% pausa e prática).
-function dailyBudgetForDay(dayNumber) {
-  const block = Math.floor((dayNumber - 1) / 10);
-  const totalMinutes = Math.min(240, 60 + block * 30);
+const isDecember2026 = (date) => date.getFullYear() === 2026 && date.getMonth() === 11;
+
+// Progressão aprovada por Carlos: sobe +30 min a cada 2 semanas, de 1h até 4h/dia (75% vídeo / 25% pausa e prática).
+// Regra especial de Dezembro/2026: segundas e terças (dias de folga) têm teto máximo de 1h30 (90 min).
+function dailyBudgetForDay(date) {
+  const daysSinceStart = Math.max(0, Math.floor((date.getTime() - startDate.getTime()) / 86_400_000));
+  const twoWeekBlock = Math.floor(daysSinceStart / 14);
+  let totalMinutes = Math.min(240, 60 + twoWeekBlock * 30);
+  if (isDecember2026(date) && (date.getDay() === 1 || date.getDay() === 2)) {
+    totalMinutes = Math.min(totalMinutes, 90);
+  }
   const videoMinutes = Math.round(totalMinutes * 0.75);
   return { totalMinutes, videoMinutes };
 }
@@ -60,12 +67,25 @@ const weekdays = ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "q
 const dateKey = (date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
 const slugify = (value) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
+function weekdayLabel(date) {
+  if (isDecember2026(date)) {
+    if (date.getDay() === 6) return "sáb ou dom (plantão fds)";
+    if (date.getDay() === 1 || date.getDay() === 2) return `${weekdays[date.getDay()]} (folga · máx 1h30)`;
+  }
+  return weekdays[date.getDay()];
+}
+
 function nextStudyDate(date) {
   const next = new Date(date);
-  while (next.getDay() === 0 || next.getDay() === 6 || blockedDates.has(dateKey(next))) {
+  while (true) {
+    const dow = next.getDay();
+    const blocked = blockedDates.has(dateKey(next));
+    // Dezembro/2026: 1 dia de estudo no fim de semana (representado no sábado para escolher sáb ou dom do plantão); domingo livre.
+    // Janeiro/2027 em diante: escala normal Seg-Sex (sábado e domingo livres).
+    const isOffWeekend = isDecember2026(next) ? dow === 0 : (dow === 0 || dow === 6);
+    if (!blocked && !isOffWeekend) return next;
     next.setDate(next.getDate() + 1);
   }
-  return next;
 }
 
 function formatDuration(seconds) {
@@ -243,7 +263,8 @@ function taskForUnit(unit) {
 function packCourseUnits(phaseId, units) {
   let pos = 0;
   while (pos < units.length) {
-    const { totalMinutes, videoMinutes } = dailyBudgetForDay(dayNumber);
+    const date = consumeDate();
+    const { totalMinutes, videoMinutes } = dailyBudgetForDay(date);
     const capSec = videoMinutes * 60;
     const dayUnits = [];
     let usedSec = 0;
@@ -258,7 +279,6 @@ function packCourseUnits(phaseId, units) {
       if (usedSec >= capSec) break;
     }
 
-    const date = consumeDate();
     const sectionMap = new Map();
     const courseMap = new Map();
     for (const unit of dayUnits) {
@@ -277,7 +297,7 @@ function packCourseUnits(phaseId, units) {
       id: `cyber-dia-${String(dayNumber).padStart(3, "0")}`,
       dayNumber,
       date: dateKey(date),
-      weekday: weekdays[date.getDay()],
+      weekday: weekdayLabel(date),
       plannedMinutes: Math.max(plannedMinutes, 30),
       phaseId,
       phaseTitle: phaseInfo[phaseId].title,
@@ -299,7 +319,7 @@ function packCourseUnits(phaseId, units) {
 
 function addMilestoneStudyDay(phaseId, idSuffix, sectionTitle, tasksList, courseLink = null, note = "") {
   const date = consumeDate();
-  const { totalMinutes } = dailyBudgetForDay(dayNumber);
+  const { totalMinutes } = dailyBudgetForDay(date);
   const perTask = Math.max(30, Math.round(totalMinutes / tasksList.length));
   const tasks = tasksList.map((label, idx) => ({
     id: `cyber-${idSuffix}-${String(idx + 1).padStart(2, "0")}`,
@@ -311,7 +331,7 @@ function addMilestoneStudyDay(phaseId, idSuffix, sectionTitle, tasksList, course
     id: `cyber-dia-${String(dayNumber).padStart(3, "0")}`,
     dayNumber,
     date: dateKey(date),
-    weekday: weekdays[date.getDay()],
+    weekday: weekdayLabel(date),
     plannedMinutes: totalMinutes,
     phaseId,
     phaseTitle: phaseInfo[phaseId].title,
@@ -328,7 +348,7 @@ function addMilestoneStudyDay(phaseId, idSuffix, sectionTitle, tasksList, course
 function addProjectDays(phaseId, projectSlug, projectTitle, steps) {
   for (let i = 0; i < steps.length; i += 1) {
     const date = consumeDate();
-    const { totalMinutes } = dailyBudgetForDay(dayNumber);
+    const { totalMinutes } = dailyBudgetForDay(date);
     const task = {
       id: `cyber-proj-${projectSlug}-${String(i + 1).padStart(2, "0")}`,
       label: `Etapa ${i + 1}/${steps.length}: ${steps[i]} — ${formatHourLabel(totalMinutes)}`,
@@ -339,7 +359,7 @@ function addProjectDays(phaseId, projectSlug, projectTitle, steps) {
       id: `cyber-dia-${String(dayNumber).padStart(3, "0")}`,
       dayNumber,
       date: dateKey(date),
-      weekday: weekdays[date.getDay()],
+      weekday: weekdayLabel(date),
       plannedMinutes: totalMinutes,
       phaseId,
       phaseTitle: phaseInfo[phaseId].title,
@@ -762,14 +782,14 @@ const careerPosts = [
     id: "cyber-post-8",
     afterDay: marks.finalLaunchDay,
     title: "Jornada completa em números: do NOC à dupla certificação AWS + 4 projetos de Cloud Security",
-    hook: "Sem atalhos e sem inventar senioridade: tudo que construí na prática em 92 dias úteis estudando em cima de 46 vagas reais do mercado.",
+    hook: `Sem atalhos e sem inventar senioridade: tudo que construí na prática em ${days.length} dias de estudo em cima de 46 vagas reais do mercado.`,
     visualTip: "Carrossel de 5 slides: (1) Ponto de partida no NOC, (2) 2 Certificações AWS, (3) Os 4 Projetos com QR/link, (4) Stack real, (5) Aberto a oportunidades remotas.",
     outline: [
       "A decisão de guiar 100% dos estudos por vagas reais em vez de acumular certificados aleatórios.",
       "Resumo dos 4 projetos publicados (Zero-Trust, DevSecOps, Mini-CSPM Python e Arquitetura ARB + IA Security).",
       "Aberto a oportunidades 100% remotas em Cloud Engineering, Cloud Security e DevSecOps.",
     ],
-    copyText: "Encerrando um ciclo de 92 dias úteis de execução consistente — saindo da operação 24/7 de redes (NOC) com um portfólio sólido em Cloud & Cibersegurança:\n\n• 2 Certificações oficiais AWS: Cloud Practitioner (CLF-C02) e Solutions Architect Associate (SAA-C03)\n• 4 projetos reais com camada técnica no GitHub + vitrine visual para gestores:\n  1. Rede Zero-Trust & Hardening Linux na AWS\n  2. Infraestrutura Terraform + Esteira DevSecOps (Checkov/Trivy/Bandit)\n  3. Mini-CSPM em Python com Nota de Saúde CIS/LGPD\n  4. Revisão de Arquitetura Segura (ARB/STRIDE) para Nuvem + IA Corporativa\n\nEstou aberto a conversas para posições remotas de Cloud Engineer, Analista de Cloud Security e DevSecOps. Ficarei feliz em trocar uma ideia!",
+    copyText: `Encerrando um ciclo de ${days.length} dias de execução consistente — saindo da operação 24/7 de redes (NOC) com um portfólio sólido em Cloud & Cibersegurança:\n\n• 2 Certificações oficiais AWS: Cloud Practitioner (CLF-C02) e Solutions Architect Associate (SAA-C03)\n• 4 projetos reais com camada técnica no GitHub + vitrine visual para gestores:\n  1. Rede Zero-Trust & Hardening Linux na AWS\n  2. Infraestrutura Terraform + Esteira DevSecOps (Checkov/Trivy/Bandit)\n  3. Mini-CSPM em Python com Nota de Saúde CIS/LGPD\n  4. Revisão de Arquitetura Segura (ARB/STRIDE) para Nuvem + IA Corporativa\n\nEstou aberto a conversas para posições remotas de Cloud Engineer, Analista de Cloud Security e DevSecOps. Ficarei feliz em trocar uma ideia!`,
   },
 ];
 
