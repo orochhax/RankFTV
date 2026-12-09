@@ -140,8 +140,10 @@ function filterCourseUnits(courseIdx) {
       let keep = false;
 
       if (courseIdx === 0) {
-        // Seções 1, 2, 3 e Aula 23 já assistidas por Carlos -> substituídas por 1 dia de Revisão Expressa no Dia 01.
-        keep = [4, 5, 6, 7].includes(sn) && !(sn === 4 && type === "lecture" && num === 23);
+        // Seções 1–3 e Aula 23 já assistidas; mantemos Aulas 18 e 19 (reforço cirúrgico do Teste 2) + Seções 4–7 (a partir da Aula 24).
+        const isReforcoTeste2 = sn === 3 && type === "lecture" && (num === 18 || num === 19);
+        const isConteudoNovo = [4, 5, 6, 7].includes(sn) && !(sn === 4 && type === "lecture" && num === 23);
+        keep = isReforcoTeste2 || isConteudoNovo;
       } else if (courseIdx === 1) {
         keep = [2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 26, 27, 28].includes(sn);
       } else if (courseIdx === 2) {
