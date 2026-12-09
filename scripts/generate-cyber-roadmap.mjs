@@ -140,7 +140,8 @@ function filterCourseUnits(courseIdx) {
       let keep = false;
 
       if (courseIdx === 0) {
-        keep = [1, 2, 3, 4, 5, 6, 7].includes(sn);
+        // Seções 1, 2, 3 e Aula 23 já assistidas por Carlos -> substituídas por 1 dia de Revisão Expressa no Dia 01.
+        keep = [4, 5, 6, 7].includes(sn) && !(sn === 4 && type === "lecture" && num === 23);
       } else if (courseIdx === 1) {
         keep = [2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 26, 27, 28].includes(sn);
       } else if (courseIdx === 2) {
@@ -320,10 +321,10 @@ function packCourseUnits(phaseId, units) {
 function addMilestoneStudyDay(phaseId, idSuffix, sectionTitle, tasksList, courseLink = null, note = "") {
   const date = consumeDate();
   const { totalMinutes } = dailyBudgetForDay(date);
-  const perTask = Math.max(30, Math.round(totalMinutes / tasksList.length));
+  const perTask = Math.max(10, Math.round(totalMinutes / tasksList.length));
   const tasks = tasksList.map((label, idx) => ({
     id: `cyber-${idSuffix}-${String(idx + 1).padStart(2, "0")}`,
-    label: `${label} — ${formatHourLabel(perTask)}`,
+    label: /\d+min/.test(label) ? label : `${label} — ${formatHourLabel(perTask)}`,
     kind: label.toLowerCase().includes("simulado") ? "simulacao" : label.toLowerCase().includes("prova") ? "entrega" : "aula",
     durationMinutes: perTask,
   }));
@@ -377,8 +378,23 @@ function addProjectDays(phaseId, projectSlug, projectTitle, steps) {
 const marks = {};
 
 // ============================================================================
-// FASE 1: Redes -> Linux -> AWS CLF-C02 -> Simulados & Prova 1 -> Projeto 1
+// FASE 1: Revisão Expressa Redes (S1-S3) -> Redes (S4-S7) -> Linux -> AWS CLF-C02 -> Simulados & Prova 1 -> Projeto 1
 // ============================================================================
+const redesCourseRef = { title: courses[0].title, url: courses[0].url };
+marks.redesRevisao = addMilestoneStudyDay(
+  "cyber-p1",
+  "rev-redes-s1-s3",
+  "Revisão Expressa · Redes Seções 1 a 3 (já assistidas — sem repetir 3h de vídeo)",
+  [
+    "Aula 15 (Seção 2): Revisão e encerramento do módulo — Fundamentos de Redes (5min59s)",
+    "Refazer Teste 1 (Seção 2): Quiz Fundamentos de Redes de Computadores para checar o que lembrou",
+    "Aula 21 (Seção 3): Resumo com animação sobre Encapsulamento (2min23s) + Aula 22: Revisão do módulo (3min11s)",
+    "Refazer Teste 2 (Seção 3): Quiz Modelo OSI e Conjunto de Protocolos TCP/IP",
+    "Checagem prática rápida: abrir o Wireshark e revisar mentalmente OSI (7 camadas) x TCP/IP (4) e PDU (Dados → Segmento → Pacote → Quadro → Bits)",
+  ],
+  redesCourseRef,
+  "Seções 1–3 e Aula 23 já concluídas no seu perfil da Udemy foram removidas para não repetir ~3h de conteúdo; hoje é revisão ativa de ~12 min de vídeo + 2 quizzes antes de seguir direto da Aula 24 amanhã.",
+);
 marks.redesEnd = packCourseUnits("cyber-p1", curatedByCourse[0]);
 marks.linuxEnd = packCourseUnits("cyber-p1", curatedByCourse[1]);
 marks.fase1Lab = addMilestoneStudyDay(
@@ -841,7 +857,7 @@ const jobMilestones = [
   },
   {
     id: "cyber-job-aws-base",
-    afterDay: 31,
+    afterDay: Math.max(marks.fase1Lab + 5, marks.clfLessonsEnd - 3),
     stageLabel: "Estágio 3 · Base AWS em Formação (IAM, VPC, EC2 & Segurança)",
     mode: "Primeiras Aplicações em Cloud AWS (5 vagas · Cloud Support / Cloud Jr)",
     roles: ["Cloud Support Engineer Jr", "Analista Cloud AWS Júnior", "Analista de Infraestrutura Cloud", "Analista de Segurança Cloud Jr"],

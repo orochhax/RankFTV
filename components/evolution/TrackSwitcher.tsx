@@ -19,7 +19,7 @@ const TRACK_OPTIONS: Array<{
   {
     id: "cyber",
     label: "Cibersegurança & Cloud AWS",
-    meta: "2 Provas AWS · 4 Projetos · 92 dias",
+    meta: "2 Provas AWS · 4 Projetos · 91 dias",
     icon: ShieldCheck,
   },
 ];
