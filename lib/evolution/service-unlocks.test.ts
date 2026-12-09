@@ -188,6 +188,8 @@ test("trilha Cyber: 4 projetos Dupla Camada, 5 desafios, arquivos físicos e fre
 test("trilha Cyber: escala de dezembro (início 09/12, seg/ter máx 1h30, 1 dia fds) e jan+ seg-sex", () => {
   const cyberSnapshot = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), "data/evolution/roadmap-cyber.json"), "utf8")) as RoadmapSnapshot;
   assert.equal(cyberSnapshot.period.start, "2026-12-09");
+  assert.ok(cyberSnapshot.days[0].sections[0].title.includes("Revisão Expressa"));
+  assert.ok(cyberSnapshot.days[1].sections[0].tasks[0].label.startsWith("Aula 24:"));
   const decWeekendDays = cyberSnapshot.days.filter((d) => d.date.startsWith("2026-12-") && d.weekday.includes("sáb ou dom"));
   assert.equal(decWeekendDays.length, 3);
 

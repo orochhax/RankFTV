@@ -255,8 +255,8 @@ export const cyberServiceUnlockStages: ServiceUnlockStage[] = [
     id: "m1",
     title: "M1 · Fundação Redes, Linux & AWS CLF-C02",
     service: "Hardening Linux, Redes Zero-Trust & Check-up AWS",
-    unlockDay: 44,
-    dayRanges: [[1, 44]],
+    unlockDay: 43,
+    dayRanges: [[1, 43]],
     prerequisites: [],
     description: "Auditar servidores Linux, redes e contas AWS iniciantes corrigindo portas expostas, acessos sem MFA, buckets públicos e desperdícios de fatura.",
     deliverables: [
@@ -274,8 +274,8 @@ export const cyberServiceUnlockStages: ServiceUnlockStage[] = [
     id: "m2",
     title: "M2 · Terraform, Docker/K8s & DevSecOps",
     service: "Infraestrutura AWS como Código & Esteira 'Porteira Fechada'",
-    unlockDay: 62,
-    dayRanges: [[45, 62]],
+    unlockDay: 61,
+    dayRanges: [[44, 61]],
     prerequisites: ["m1"],
     description: "Padronizar infraestrutura segura na AWS com Terraform, endurecer containers Docker/Kubernetes e implantar gates automáticos de segurança no GitHub Actions.",
     deliverables: [
@@ -293,8 +293,8 @@ export const cyberServiceUnlockStages: ServiceUnlockStage[] = [
     id: "m3",
     title: "M3 · Automação Python & Auditoria Cloud (CSPM)",
     service: "Auditoria Automatizada IAM/S3/CloudTrail com Nota de Saúde",
-    unlockDay: 71,
-    dayRanges: [[63, 71]],
+    unlockDay: 70,
+    dayRanges: [[62, 70]],
     prerequisites: ["m1", "m2"],
     description: "Entregar auditorias rápidas e recorrentes de conformidade CIS Benchmark e LGPD via scripts Python com relatório executivo visual para diretoria.",
     deliverables: [
@@ -312,8 +312,8 @@ export const cyberServiceUnlockStages: ServiceUnlockStage[] = [
     id: "m4",
     title: "M4 · AWS SAA-C03, Arquitetura Segura & IA Security",
     service: "Consultoria de Arquitetura AWS (Well-Architected, STRIDE & LGPD/IA)",
-    unlockDay: 92,
-    dayRanges: [[72, 92]],
+    unlockDay: 91,
+    dayRanges: [[71, 91]],
     prerequisites: ["m1", "m2", "m3"],
     description: "Conduzir revisões formais de arquitetura em nuvem (ARB), modelagem de ameaças STRIDE e desenho de arquiteturas seguras para sistemas críticos e IA Corporativa.",
     deliverables: [
