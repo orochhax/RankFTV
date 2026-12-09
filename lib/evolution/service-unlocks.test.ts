@@ -184,3 +184,19 @@ test("trilha Cyber: 4 projetos Dupla Camada, 5 desafios, arquivos físicos e fre
   });
   assert.equal(afterM1[0].status, "desbloqueado");
 });
+
+test("trilha Cyber: escala de dezembro (início 09/12, seg/ter máx 1h30, 1 dia fds) e jan+ seg-sex", () => {
+  const cyberSnapshot = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), "data/evolution/roadmap-cyber.json"), "utf8")) as RoadmapSnapshot;
+  assert.equal(cyberSnapshot.period.start, "2026-12-09");
+  const decWeekendDays = cyberSnapshot.days.filter((d) => d.date.startsWith("2026-12-") && d.weekday.includes("sáb ou dom"));
+  assert.equal(decWeekendDays.length, 3);
+
+  for (const day of cyberSnapshot.days) {
+    const [y, m, dNum] = day.date.split("-").map(Number);
+    const dow = new Date(y, m - 1, dNum, 12).getDay();
+    assert.notEqual(dow, 0, `Domingo não deve aparecer no calendário (${day.date})`);
+    const isDecMonTue = y === 2026 && m === 12 && (dow === 1 || dow === 2);
+    if (isDecMonTue) assert.ok(day.plannedMinutes <= 90, `Seg/Ter dez acima de 90min em ${day.date}: ${day.plannedMinutes}`);
+    if (y >= 2027) assert.notEqual(dow, 6, `Sábado após dez/2026 não deve aparecer (${day.date})`);
+  }
+});

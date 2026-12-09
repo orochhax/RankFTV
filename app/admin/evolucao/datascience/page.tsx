@@ -30,6 +30,7 @@ function getTrackMeta(track: EvolutionTrackId, roadmap: RoadmapSnapshot, localPr
       projectsTitle: "Quatro provas de capacidade (Dupla Camada)",
       projectsCopy: "Cada projeto resolve uma dor real das 46 vagas e entrega camada técnica no GitHub + vitrine visual/vídeo de 60s para recrutadores e gestores leigos entenderem seu nível em segundos.",
       cardPrefix: "Projeto",
+      calendarCopy: "Início em 09/12/2026. Em dezembro/2026: seg/ter de folga com teto de 1h30 e 1 dia no fim de semana (sáb ou dom de plantão). A partir de janeiro/2027: seg–sex normal com sáb/dom livres, mantendo recessos, viagem (08–10/03) e feriados no seu plantão.",
       careerStorageKey: localPreview ? "rankftv-cyber-career-milestones-preview" : "rankftv-cyber-career-milestones",
       roadmapStorageKey: localPreview ? "rankftv-cyber-roadmap-preview" : undefined,
       taskPrefix: "cyber-",
@@ -50,6 +51,7 @@ function getTrackMeta(track: EvolutionTrackId, roadmap: RoadmapSnapshot, localPr
     projectsTitle: "Seis provas de capacidade (Dupla Camada)",
     projectsCopy: "Ordenados exatamente na sequência dos Sprints: os 2 primeiros fecham a Fase 1 Bootcamp Freelance (até 02/03/2027) e os 4 seguintes fecham Engenharia Full-Stack, Agentes, LGPD e Cloud AWS.",
     cardPrefix: "Sprint",
+    calendarCopy: "Finais de semana, viagens programadas e feriados sem escala de plantão foram retirados. Feriados na sua escala de plantão (Carlos) permanecem como dias ativos de estudo.",
     careerStorageKey: localPreview ? "rankftv-career-milestones-preview" : "rankftv-career-milestones",
     roadmapStorageKey: localPreview ? "rankftv-datascience-roadmap-v2-preview" : undefined,
     taskPrefix: "",
@@ -92,6 +94,6 @@ export default async function DataSciencePage({
     <section className="evo-section"><div className="evo-section-heading"><div><p className="evo-eyebrow">{meta.visionEyebrow}</p><h2>{meta.visionTitle}</h2></div><p>{meta.visionCopy}</p></div><div className="evo-phase-grid">{roadmap.phases?.map((phase) => <article key={phase.id}><span>{phase.priority}</span><h3>{phase.title}</h3><p>{phase.description}</p><footer><strong>{phase.days} dias</strong><small>{phase.start} a {phase.end}</small></footer></article>)}</div></section>
     <section className="evo-section"><div className="evo-section-heading"><div><p className="evo-eyebrow">{meta.projectsEyebrow}</p><h2>{meta.projectsTitle}</h2></div><p>{meta.projectsCopy}</p></div><div className="evo-project-grid">{orderedProjects.map((project, idx) => <Link className="evo-project-card" href={trackHref(`/admin/evolucao/datascience/projetos/${project.slug}`, track)} key={project.slug}><small>{meta.cardPrefix} {idx + 1} · {project.date}</small><h3>{project.clientShowcase.commercialTitle}</h3><p>{project.summary}</p><div className="evo-skill-tags">{project.skills.slice(0, 3).map((skill) => <em key={skill}>{skill}</em>)}</div><span>Abrir dupla camada <ArrowRight size={15} /></span></Link>)}</div></section>
     <CareerProgressPanel key={track} milestones={roadmap.careerMilestones ?? []} skills={roadmap.linkedinSkillMilestones ?? []} storageKey={meta.careerStorageKey} />
-    <section className="evo-section"><div className="evo-section-heading"><div><p className="evo-eyebrow">CALENDÁRIO COMPLETO</p><h2>Roadmap por dia útil</h2></div><p>Finais de semana, viagens programadas e feriados sem escala de plantão foram retirados. Feriados na sua escala de plantão (Carlos) permanecem como dias ativos de estudo.</p></div><RoadmapBoard key={track} roadmap={roadmap} initialCompleted={[...data.roadmapProgress]} today={data.today} onToggle={localPreview ? undefined : setRoadmapTask} localStorageKey={meta.roadmapStorageKey} track={track} taskPrefix={meta.taskPrefix} /></section>
+    <section className="evo-section"><div className="evo-section-heading"><div><p className="evo-eyebrow">CALENDÁRIO COMPLETO</p><h2>Roadmap por dia útil</h2></div><p>{meta.calendarCopy}</p></div><RoadmapBoard key={track} roadmap={roadmap} initialCompleted={[...data.roadmapProgress]} today={data.today} onToggle={localPreview ? undefined : setRoadmapTask} localStorageKey={meta.roadmapStorageKey} track={track} taskPrefix={meta.taskPrefix} /></section>
   </main>;
 }
