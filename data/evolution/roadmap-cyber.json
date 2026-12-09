@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-09T16:36:23.114Z",
+  "generatedAt": "2026-12-09T17:20:25.293Z",
   "sourcePath": "Grades oficiais completas da Udemy (Cyber) registradas em data/evolution/udemy-cyber-curricula.json",
   "period": {
     "start": "2026-12-09",
     "end": "2027-04-21"
   },
   "totalBusinessDays": 91,
-  "totalPlannedMinutes": 14967,
+  "totalPlannedMinutes": 15004,
   "phases": [
     {
       "id": "cyber-p1",
@@ -966,7 +966,7 @@
     "basis": "46 vagas reais de Cibersegurança & Cloud (Brasil & Europa) — Caminho 1 até AWS CLF-C02 + SAA-C03",
     "level": "Curadoria cirúrgica aula a aula (167h04m cortadas; 97h35m de vídeo útil + 2 provas AWS + 4 projetos Dupla Camada)",
     "canonicalItems": 1804,
-    "activeUdemyItems": 852,
+    "activeUdemyItems": 854,
     "excludedItemsRemainInCanonicalSource": true
   },
   "days": [
@@ -1063,12 +1063,39 @@
       "dayNumber": 2,
       "date": "2026-12-10",
       "weekday": "quinta-feira",
-      "plannedMinutes": 60,
+      "plannedMinutes": 59,
       "phaseId": "cyber-p1",
       "phaseTitle": "Redes, Linux, AWS Cloud Practitioner (CLF-C02) & Zero-Trust",
       "kind": "study",
-      "note": "Aulas filtradas cirurgicamente da grade oficial da Udemy (~49min de vídeo + margem de pausa e prática).",
+      "note": "Aulas filtradas cirurgicamente da grade oficial da Udemy (~44min de vídeo + margem de pausa e prática).",
       "sections": [
+        {
+          "title": "Redes de Computadores, TCP/IP e Wireshark · Seção 3: Modelo de Referência OSI e TCP/IP",
+          "tasks": [
+            {
+              "id": "cyber-udemy-6096359-lecture-48647215",
+              "label": "Aula 18: Conjunto de Protocolos TCP/IP — 9min30s",
+              "kind": "aula",
+              "durationMinutes": 10,
+              "durationSeconds": 570,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48647215,
+              "sectionNumber": 3,
+              "itemNumber": 18
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48647445",
+              "label": "Aula 19: Encapsulamento e PDU — 11min43s",
+              "kind": "aula",
+              "durationMinutes": 12,
+              "durationSeconds": 703,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48647445,
+              "sectionNumber": 3,
+              "itemNumber": 19
+            }
+          ]
+        },
         {
           "title": "Redes de Computadores, TCP/IP e Wireshark · Seção 4: Camadas 5, 6 e 7 - Serviços de Rede",
           "tasks": [
@@ -1093,39 +1120,6 @@
               "udemyItemId": 48648099,
               "sectionNumber": 4,
               "itemNumber": 25
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48648153",
-              "label": "Aula 26: Protocolo DNS: Conceitos e Funcionamento — 11min04s",
-              "kind": "aula",
-              "durationMinutes": 12,
-              "durationSeconds": 664,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48648153,
-              "sectionNumber": 4,
-              "itemNumber": 26
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48648183",
-              "label": "Aula 27: Protocolo DNS: Comando NSLOOKUP — 10min14s",
-              "kind": "aula",
-              "durationMinutes": 11,
-              "durationSeconds": 614,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48648183,
-              "sectionNumber": 4,
-              "itemNumber": 27
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48648211",
-              "label": "Aula 28: Protocolo DNS: Analisando as requisições no Wireshark — 4min21s",
-              "kind": "aula",
-              "durationMinutes": 5,
-              "durationSeconds": 261,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48648211,
-              "sectionNumber": 4,
-              "itemNumber": 28
             }
           ]
         }
@@ -1136,6 +1130,28 @@
           "title": "Redes de Computadores, TCP/IP e Wireshark",
           "url": "https://www.udemy.com/course/tcpip-wireshark/",
           "lessons": [
+            {
+              "id": "cyber-udemy-6096359-lecture-48647215",
+              "label": "Aula 18: Conjunto de Protocolos TCP/IP — 9min30s",
+              "kind": "aula",
+              "durationMinutes": 10,
+              "durationSeconds": 570,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48647215,
+              "sectionNumber": 3,
+              "itemNumber": 18
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48647445",
+              "label": "Aula 19: Encapsulamento e PDU — 11min43s",
+              "kind": "aula",
+              "durationMinutes": 12,
+              "durationSeconds": 703,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48647445,
+              "sectionNumber": 3,
+              "itemNumber": 19
+            },
             {
               "id": "cyber-udemy-6096359-lecture-48647801",
               "label": "Aula 24: Aprofundando no processo de encapsulamento e novos pontos importantes — 12min47s",
@@ -1157,39 +1173,6 @@
               "udemyItemId": 48648099,
               "sectionNumber": 4,
               "itemNumber": 25
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48648153",
-              "label": "Aula 26: Protocolo DNS: Conceitos e Funcionamento — 11min04s",
-              "kind": "aula",
-              "durationMinutes": 12,
-              "durationSeconds": 664,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48648153,
-              "sectionNumber": 4,
-              "itemNumber": 26
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48648183",
-              "label": "Aula 27: Protocolo DNS: Comando NSLOOKUP — 10min14s",
-              "kind": "aula",
-              "durationMinutes": 11,
-              "durationSeconds": 614,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48648183,
-              "sectionNumber": 4,
-              "itemNumber": 27
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48648211",
-              "label": "Aula 28: Protocolo DNS: Analisando as requisições no Wireshark — 4min21s",
-              "kind": "aula",
-              "durationMinutes": 5,
-              "durationSeconds": 261,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48648211,
-              "sectionNumber": 4,
-              "itemNumber": 28
             }
           ],
           "durationSource": "catalogo"
@@ -1205,11 +1188,44 @@
       "phaseId": "cyber-p1",
       "phaseTitle": "Redes, Linux, AWS Cloud Practitioner (CLF-C02) & Zero-Trust",
       "kind": "study",
-      "note": "Aulas filtradas cirurgicamente da grade oficial da Udemy (~47min de vídeo + margem de pausa e prática).",
+      "note": "Aulas filtradas cirurgicamente da grade oficial da Udemy (~45min de vídeo + margem de pausa e prática).",
       "sections": [
         {
           "title": "Redes de Computadores, TCP/IP e Wireshark · Seção 4: Camadas 5, 6 e 7 - Serviços de Rede",
           "tasks": [
+            {
+              "id": "cyber-udemy-6096359-lecture-48648153",
+              "label": "Aula 26: Protocolo DNS: Conceitos e Funcionamento — 11min04s",
+              "kind": "aula",
+              "durationMinutes": 12,
+              "durationSeconds": 664,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48648153,
+              "sectionNumber": 4,
+              "itemNumber": 26
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48648183",
+              "label": "Aula 27: Protocolo DNS: Comando NSLOOKUP — 10min14s",
+              "kind": "aula",
+              "durationMinutes": 11,
+              "durationSeconds": 614,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48648183,
+              "sectionNumber": 4,
+              "itemNumber": 27
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48648211",
+              "label": "Aula 28: Protocolo DNS: Analisando as requisições no Wireshark — 4min21s",
+              "kind": "aula",
+              "durationMinutes": 5,
+              "durationSeconds": 261,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48648211,
+              "sectionNumber": 4,
+              "itemNumber": 28
+            },
             {
               "id": "cyber-udemy-6096359-lecture-48648471",
               "label": "Aula 29: Protocolo DNS: Analisando o encapsulamento no Wireshark — 6min56s",
@@ -1242,50 +1258,6 @@
               "udemyItemId": 6844771,
               "sectionNumber": 4,
               "itemNumber": 3
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48648541",
-              "label": "Aula 31: Protocolo HTTP: Conceitos e Funcionamento — 9min43s",
-              "kind": "aula",
-              "durationMinutes": 10,
-              "durationSeconds": 583,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48648541,
-              "sectionNumber": 4,
-              "itemNumber": 31
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48648551",
-              "label": "Aula 32: Protocolo HTTP: Analisando o tráfego no Wireshark — 6min50s",
-              "kind": "aula",
-              "durationMinutes": 7,
-              "durationSeconds": 410,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48648551,
-              "sectionNumber": 4,
-              "itemNumber": 32
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48648563",
-              "label": "Aula 33: HTTP: Simulando um ambiente no Packet Tracer — 3min03s",
-              "kind": "aula",
-              "durationMinutes": 4,
-              "durationSeconds": 183,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48648563,
-              "sectionNumber": 4,
-              "itemNumber": 33
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48648579",
-              "label": "Aula 34: Protocolo FTP: Conceitos e Análise com Wireshark — 8min49s",
-              "kind": "aula",
-              "durationMinutes": 9,
-              "durationSeconds": 529,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48648579,
-              "sectionNumber": 4,
-              "itemNumber": 34
             }
           ]
         }
@@ -1297,6 +1269,39 @@
           "url": "https://www.udemy.com/course/tcpip-wireshark/",
           "lessons": [
             {
+              "id": "cyber-udemy-6096359-lecture-48648153",
+              "label": "Aula 26: Protocolo DNS: Conceitos e Funcionamento — 11min04s",
+              "kind": "aula",
+              "durationMinutes": 12,
+              "durationSeconds": 664,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48648153,
+              "sectionNumber": 4,
+              "itemNumber": 26
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48648183",
+              "label": "Aula 27: Protocolo DNS: Comando NSLOOKUP — 10min14s",
+              "kind": "aula",
+              "durationMinutes": 11,
+              "durationSeconds": 614,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48648183,
+              "sectionNumber": 4,
+              "itemNumber": 27
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48648211",
+              "label": "Aula 28: Protocolo DNS: Analisando as requisições no Wireshark — 4min21s",
+              "kind": "aula",
+              "durationMinutes": 5,
+              "durationSeconds": 261,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48648211,
+              "sectionNumber": 4,
+              "itemNumber": 28
+            },
+            {
               "id": "cyber-udemy-6096359-lecture-48648471",
               "label": "Aula 29: Protocolo DNS: Analisando o encapsulamento no Wireshark — 6min56s",
               "kind": "aula",
@@ -1328,50 +1333,6 @@
               "udemyItemId": 6844771,
               "sectionNumber": 4,
               "itemNumber": 3
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48648541",
-              "label": "Aula 31: Protocolo HTTP: Conceitos e Funcionamento — 9min43s",
-              "kind": "aula",
-              "durationMinutes": 10,
-              "durationSeconds": 583,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48648541,
-              "sectionNumber": 4,
-              "itemNumber": 31
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48648551",
-              "label": "Aula 32: Protocolo HTTP: Analisando o tráfego no Wireshark — 6min50s",
-              "kind": "aula",
-              "durationMinutes": 7,
-              "durationSeconds": 410,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48648551,
-              "sectionNumber": 4,
-              "itemNumber": 32
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48648563",
-              "label": "Aula 33: HTTP: Simulando um ambiente no Packet Tracer — 3min03s",
-              "kind": "aula",
-              "durationMinutes": 4,
-              "durationSeconds": 183,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48648563,
-              "sectionNumber": 4,
-              "itemNumber": 33
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48648579",
-              "label": "Aula 34: Protocolo FTP: Conceitos e Análise com Wireshark — 8min49s",
-              "kind": "aula",
-              "durationMinutes": 9,
-              "durationSeconds": 529,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48648579,
-              "sectionNumber": 4,
-              "itemNumber": 34
             }
           ],
           "durationSource": "estimativa"
@@ -1387,11 +1348,55 @@
       "phaseId": "cyber-p1",
       "phaseTitle": "Redes, Linux, AWS Cloud Practitioner (CLF-C02) & Zero-Trust",
       "kind": "study",
-      "note": "Aulas filtradas cirurgicamente da grade oficial da Udemy (~49min de vídeo + margem de pausa e prática).",
+      "note": "Aulas filtradas cirurgicamente da grade oficial da Udemy (~51min de vídeo + margem de pausa e prática).",
       "sections": [
         {
           "title": "Redes de Computadores, TCP/IP e Wireshark · Seção 4: Camadas 5, 6 e 7 - Serviços de Rede",
           "tasks": [
+            {
+              "id": "cyber-udemy-6096359-lecture-48648541",
+              "label": "Aula 31: Protocolo HTTP: Conceitos e Funcionamento — 9min43s",
+              "kind": "aula",
+              "durationMinutes": 10,
+              "durationSeconds": 583,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48648541,
+              "sectionNumber": 4,
+              "itemNumber": 31
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48648551",
+              "label": "Aula 32: Protocolo HTTP: Analisando o tráfego no Wireshark — 6min50s",
+              "kind": "aula",
+              "durationMinutes": 7,
+              "durationSeconds": 410,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48648551,
+              "sectionNumber": 4,
+              "itemNumber": 32
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48648563",
+              "label": "Aula 33: HTTP: Simulando um ambiente no Packet Tracer — 3min03s",
+              "kind": "aula",
+              "durationMinutes": 4,
+              "durationSeconds": 183,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48648563,
+              "sectionNumber": 4,
+              "itemNumber": 33
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48648579",
+              "label": "Aula 34: Protocolo FTP: Conceitos e Análise com Wireshark — 8min49s",
+              "kind": "aula",
+              "durationMinutes": 9,
+              "durationSeconds": 529,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48648579,
+              "sectionNumber": 4,
+              "itemNumber": 34
+            },
             {
               "id": "cyber-udemy-6096359-quiz-6844779",
               "label": "Quiz 4: HTTP (HyperText Transfer Protocol) & FTP (File Transfer Protocol) — atividade prática / quiz",
@@ -1424,61 +1429,6 @@
               "udemyItemId": 48648659,
               "sectionNumber": 4,
               "itemNumber": 36
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48648669",
-              "label": "Aula 37: DHCP: Simulando um ambiente no Packet Tracer — 4min32s",
-              "kind": "aula",
-              "durationMinutes": 5,
-              "durationSeconds": 272,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48648669,
-              "sectionNumber": 4,
-              "itemNumber": 37
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48648731",
-              "label": "Aula 38: Protocolos de Acesso Remoto: Introdução e Histórico — 5min43s",
-              "kind": "aula",
-              "durationMinutes": 6,
-              "durationSeconds": 343,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48648731,
-              "sectionNumber": 4,
-              "itemNumber": 38
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48648735",
-              "label": "Aula 39: Protocolos TELNET e SSH: Conceitos e Funcionamento — 6min53s",
-              "kind": "aula",
-              "durationMinutes": 7,
-              "durationSeconds": 413,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48648735,
-              "sectionNumber": 4,
-              "itemNumber": 39
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48648757",
-              "label": "Aula 40: Protocolos TELNET e SSH: Analisando o Tráfego no Wireshark — 4min32s",
-              "kind": "aula",
-              "durationMinutes": 5,
-              "durationSeconds": 272,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48648757,
-              "sectionNumber": 4,
-              "itemNumber": 40
-            },
-            {
-              "id": "cyber-udemy-6096359-quiz-6844791",
-              "label": "Quiz 5: DHCP (Dynamic Host Control Protocol) e Acesso Remoto (TELNET E SSH) — atividade prática / quiz",
-              "kind": "quiz",
-              "durationMinutes": 10,
-              "durationSeconds": 0,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 6844791,
-              "sectionNumber": 4,
-              "itemNumber": 5
             }
           ]
         }
@@ -1490,6 +1440,50 @@
           "url": "https://www.udemy.com/course/tcpip-wireshark/",
           "lessons": [
             {
+              "id": "cyber-udemy-6096359-lecture-48648541",
+              "label": "Aula 31: Protocolo HTTP: Conceitos e Funcionamento — 9min43s",
+              "kind": "aula",
+              "durationMinutes": 10,
+              "durationSeconds": 583,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48648541,
+              "sectionNumber": 4,
+              "itemNumber": 31
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48648551",
+              "label": "Aula 32: Protocolo HTTP: Analisando o tráfego no Wireshark — 6min50s",
+              "kind": "aula",
+              "durationMinutes": 7,
+              "durationSeconds": 410,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48648551,
+              "sectionNumber": 4,
+              "itemNumber": 32
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48648563",
+              "label": "Aula 33: HTTP: Simulando um ambiente no Packet Tracer — 3min03s",
+              "kind": "aula",
+              "durationMinutes": 4,
+              "durationSeconds": 183,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48648563,
+              "sectionNumber": 4,
+              "itemNumber": 33
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48648579",
+              "label": "Aula 34: Protocolo FTP: Conceitos e Análise com Wireshark — 8min49s",
+              "kind": "aula",
+              "durationMinutes": 9,
+              "durationSeconds": 529,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48648579,
+              "sectionNumber": 4,
+              "itemNumber": 34
+            },
+            {
               "id": "cyber-udemy-6096359-quiz-6844779",
               "label": "Quiz 4: HTTP (HyperText Transfer Protocol) & FTP (File Transfer Protocol) — atividade prática / quiz",
               "kind": "quiz",
@@ -1521,61 +1515,6 @@
               "udemyItemId": 48648659,
               "sectionNumber": 4,
               "itemNumber": 36
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48648669",
-              "label": "Aula 37: DHCP: Simulando um ambiente no Packet Tracer — 4min32s",
-              "kind": "aula",
-              "durationMinutes": 5,
-              "durationSeconds": 272,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48648669,
-              "sectionNumber": 4,
-              "itemNumber": 37
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48648731",
-              "label": "Aula 38: Protocolos de Acesso Remoto: Introdução e Histórico — 5min43s",
-              "kind": "aula",
-              "durationMinutes": 6,
-              "durationSeconds": 343,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48648731,
-              "sectionNumber": 4,
-              "itemNumber": 38
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48648735",
-              "label": "Aula 39: Protocolos TELNET e SSH: Conceitos e Funcionamento — 6min53s",
-              "kind": "aula",
-              "durationMinutes": 7,
-              "durationSeconds": 413,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48648735,
-              "sectionNumber": 4,
-              "itemNumber": 39
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48648757",
-              "label": "Aula 40: Protocolos TELNET e SSH: Analisando o Tráfego no Wireshark — 4min32s",
-              "kind": "aula",
-              "durationMinutes": 5,
-              "durationSeconds": 272,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48648757,
-              "sectionNumber": 4,
-              "itemNumber": 40
-            },
-            {
-              "id": "cyber-udemy-6096359-quiz-6844791",
-              "label": "Quiz 5: DHCP (Dynamic Host Control Protocol) e Acesso Remoto (TELNET E SSH) — atividade prática / quiz",
-              "kind": "quiz",
-              "durationMinutes": 10,
-              "durationSeconds": 0,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 6844791,
-              "sectionNumber": 4,
-              "itemNumber": 5
             }
           ],
           "durationSource": "estimativa"
@@ -1591,11 +1530,66 @@
       "phaseId": "cyber-p1",
       "phaseTitle": "Redes, Linux, AWS Cloud Practitioner (CLF-C02) & Zero-Trust",
       "kind": "study",
-      "note": "Aulas filtradas cirurgicamente da grade oficial da Udemy (~46min de vídeo + margem de pausa e prática).",
+      "note": "Aulas filtradas cirurgicamente da grade oficial da Udemy (~47min de vídeo + margem de pausa e prática).",
       "sections": [
         {
           "title": "Redes de Computadores, TCP/IP e Wireshark · Seção 4: Camadas 5, 6 e 7 - Serviços de Rede",
           "tasks": [
+            {
+              "id": "cyber-udemy-6096359-lecture-48648669",
+              "label": "Aula 37: DHCP: Simulando um ambiente no Packet Tracer — 4min32s",
+              "kind": "aula",
+              "durationMinutes": 5,
+              "durationSeconds": 272,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48648669,
+              "sectionNumber": 4,
+              "itemNumber": 37
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48648731",
+              "label": "Aula 38: Protocolos de Acesso Remoto: Introdução e Histórico — 5min43s",
+              "kind": "aula",
+              "durationMinutes": 6,
+              "durationSeconds": 343,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48648731,
+              "sectionNumber": 4,
+              "itemNumber": 38
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48648735",
+              "label": "Aula 39: Protocolos TELNET e SSH: Conceitos e Funcionamento — 6min53s",
+              "kind": "aula",
+              "durationMinutes": 7,
+              "durationSeconds": 413,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48648735,
+              "sectionNumber": 4,
+              "itemNumber": 39
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48648757",
+              "label": "Aula 40: Protocolos TELNET e SSH: Analisando o Tráfego no Wireshark — 4min32s",
+              "kind": "aula",
+              "durationMinutes": 5,
+              "durationSeconds": 272,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48648757,
+              "sectionNumber": 4,
+              "itemNumber": 40
+            },
+            {
+              "id": "cyber-udemy-6096359-quiz-6844791",
+              "label": "Quiz 5: DHCP (Dynamic Host Control Protocol) e Acesso Remoto (TELNET E SSH) — atividade prática / quiz",
+              "kind": "quiz",
+              "durationMinutes": 10,
+              "durationSeconds": 0,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 6844791,
+              "sectionNumber": 4,
+              "itemNumber": 5
+            },
             {
               "id": "cyber-udemy-6096359-lecture-48648763",
               "label": "Aula 41: Protocolo SMTP: Conceitos e Funcionamento — 9min33s",
@@ -1628,66 +1622,6 @@
               "udemyItemId": 48648879,
               "sectionNumber": 4,
               "itemNumber": 43
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48648913",
-              "label": "Aula 44: Protocolos POP3 e IMAP: Analisando o Tráfego no Wireshark — 5min18s",
-              "kind": "aula",
-              "durationMinutes": 6,
-              "durationSeconds": 318,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48648913,
-              "sectionNumber": 4,
-              "itemNumber": 44
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48648917",
-              "label": "Aula 45: Revisão e encerramento do módulo — 5min28s",
-              "kind": "aula",
-              "durationMinutes": 6,
-              "durationSeconds": 328,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48648917,
-              "sectionNumber": 4,
-              "itemNumber": 45
-            },
-            {
-              "id": "cyber-udemy-6096359-quiz-6844801",
-              "label": "Quiz 6: Protocolos de correio eletrônico — atividade prática / quiz",
-              "kind": "quiz",
-              "durationMinutes": 10,
-              "durationSeconds": 0,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 6844801,
-              "sectionNumber": 4,
-              "itemNumber": 6
-            }
-          ]
-        },
-        {
-          "title": "Redes de Computadores, TCP/IP e Wireshark · Seção 5: Camada 4: Transporte (Protocolos TCP e UDP)",
-          "tasks": [
-            {
-              "id": "cyber-udemy-6096359-lecture-49712707",
-              "label": "Aula 46: Antes de começar... Slides! — 0min24s",
-              "kind": "aula",
-              "durationMinutes": 1,
-              "durationSeconds": 24,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 49712707,
-              "sectionNumber": 5,
-              "itemNumber": 46
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48684327",
-              "label": "Aula 47: Introdução e Propósito da Camada de Transporte — 9min48s",
-              "kind": "aula",
-              "durationMinutes": 10,
-              "durationSeconds": 588,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48684327,
-              "sectionNumber": 5,
-              "itemNumber": 47
             }
           ]
         }
@@ -1699,6 +1633,61 @@
           "url": "https://www.udemy.com/course/tcpip-wireshark/",
           "lessons": [
             {
+              "id": "cyber-udemy-6096359-lecture-48648669",
+              "label": "Aula 37: DHCP: Simulando um ambiente no Packet Tracer — 4min32s",
+              "kind": "aula",
+              "durationMinutes": 5,
+              "durationSeconds": 272,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48648669,
+              "sectionNumber": 4,
+              "itemNumber": 37
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48648731",
+              "label": "Aula 38: Protocolos de Acesso Remoto: Introdução e Histórico — 5min43s",
+              "kind": "aula",
+              "durationMinutes": 6,
+              "durationSeconds": 343,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48648731,
+              "sectionNumber": 4,
+              "itemNumber": 38
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48648735",
+              "label": "Aula 39: Protocolos TELNET e SSH: Conceitos e Funcionamento — 6min53s",
+              "kind": "aula",
+              "durationMinutes": 7,
+              "durationSeconds": 413,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48648735,
+              "sectionNumber": 4,
+              "itemNumber": 39
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48648757",
+              "label": "Aula 40: Protocolos TELNET e SSH: Analisando o Tráfego no Wireshark — 4min32s",
+              "kind": "aula",
+              "durationMinutes": 5,
+              "durationSeconds": 272,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48648757,
+              "sectionNumber": 4,
+              "itemNumber": 40
+            },
+            {
+              "id": "cyber-udemy-6096359-quiz-6844791",
+              "label": "Quiz 5: DHCP (Dynamic Host Control Protocol) e Acesso Remoto (TELNET E SSH) — atividade prática / quiz",
+              "kind": "quiz",
+              "durationMinutes": 10,
+              "durationSeconds": 0,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 6844791,
+              "sectionNumber": 4,
+              "itemNumber": 5
+            },
+            {
               "id": "cyber-udemy-6096359-lecture-48648763",
               "label": "Aula 41: Protocolo SMTP: Conceitos e Funcionamento — 9min33s",
               "kind": "aula",
@@ -1730,61 +1719,6 @@
               "udemyItemId": 48648879,
               "sectionNumber": 4,
               "itemNumber": 43
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48648913",
-              "label": "Aula 44: Protocolos POP3 e IMAP: Analisando o Tráfego no Wireshark — 5min18s",
-              "kind": "aula",
-              "durationMinutes": 6,
-              "durationSeconds": 318,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48648913,
-              "sectionNumber": 4,
-              "itemNumber": 44
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48648917",
-              "label": "Aula 45: Revisão e encerramento do módulo — 5min28s",
-              "kind": "aula",
-              "durationMinutes": 6,
-              "durationSeconds": 328,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48648917,
-              "sectionNumber": 4,
-              "itemNumber": 45
-            },
-            {
-              "id": "cyber-udemy-6096359-quiz-6844801",
-              "label": "Quiz 6: Protocolos de correio eletrônico — atividade prática / quiz",
-              "kind": "quiz",
-              "durationMinutes": 10,
-              "durationSeconds": 0,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 6844801,
-              "sectionNumber": 4,
-              "itemNumber": 6
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-49712707",
-              "label": "Aula 46: Antes de começar... Slides! — 0min24s",
-              "kind": "aula",
-              "durationMinutes": 1,
-              "durationSeconds": 24,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 49712707,
-              "sectionNumber": 5,
-              "itemNumber": 46
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48684327",
-              "label": "Aula 47: Introdução e Propósito da Camada de Transporte — 9min48s",
-              "kind": "aula",
-              "durationMinutes": 10,
-              "durationSeconds": 588,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48684327,
-              "sectionNumber": 5,
-              "itemNumber": 47
             }
           ],
           "durationSource": "estimativa"
@@ -1800,11 +1734,71 @@
       "phaseId": "cyber-p1",
       "phaseTitle": "Redes, Linux, AWS Cloud Practitioner (CLF-C02) & Zero-Trust",
       "kind": "study",
-      "note": "Aulas filtradas cirurgicamente da grade oficial da Udemy (~46min de vídeo + margem de pausa e prática).",
+      "note": "Aulas filtradas cirurgicamente da grade oficial da Udemy (~49min de vídeo + margem de pausa e prática).",
       "sections": [
+        {
+          "title": "Redes de Computadores, TCP/IP e Wireshark · Seção 4: Camadas 5, 6 e 7 - Serviços de Rede",
+          "tasks": [
+            {
+              "id": "cyber-udemy-6096359-lecture-48648913",
+              "label": "Aula 44: Protocolos POP3 e IMAP: Analisando o Tráfego no Wireshark — 5min18s",
+              "kind": "aula",
+              "durationMinutes": 6,
+              "durationSeconds": 318,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48648913,
+              "sectionNumber": 4,
+              "itemNumber": 44
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48648917",
+              "label": "Aula 45: Revisão e encerramento do módulo — 5min28s",
+              "kind": "aula",
+              "durationMinutes": 6,
+              "durationSeconds": 328,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48648917,
+              "sectionNumber": 4,
+              "itemNumber": 45
+            },
+            {
+              "id": "cyber-udemy-6096359-quiz-6844801",
+              "label": "Quiz 6: Protocolos de correio eletrônico — atividade prática / quiz",
+              "kind": "quiz",
+              "durationMinutes": 10,
+              "durationSeconds": 0,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 6844801,
+              "sectionNumber": 4,
+              "itemNumber": 6
+            }
+          ]
+        },
         {
           "title": "Redes de Computadores, TCP/IP e Wireshark · Seção 5: Camada 4: Transporte (Protocolos TCP e UDP)",
           "tasks": [
+            {
+              "id": "cyber-udemy-6096359-lecture-49712707",
+              "label": "Aula 46: Antes de começar... Slides! — 0min24s",
+              "kind": "aula",
+              "durationMinutes": 1,
+              "durationSeconds": 24,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 49712707,
+              "sectionNumber": 5,
+              "itemNumber": 46
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48684327",
+              "label": "Aula 47: Introdução e Propósito da Camada de Transporte — 9min48s",
+              "kind": "aula",
+              "durationMinutes": 10,
+              "durationSeconds": 588,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48684327,
+              "sectionNumber": 5,
+              "itemNumber": 47
+            },
             {
               "id": "cyber-udemy-6096359-lecture-48684319",
               "label": "Aula 48: Necessidades de cada Aplicação + Streaming e Introdução ao CDN — 12min53s",
@@ -1826,39 +1820,6 @@
               "udemyItemId": 48684503,
               "sectionNumber": 5,
               "itemNumber": 49
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48684569",
-              "label": "Aula 50: Endereçamento de Porta & IANA — 7min00s",
-              "kind": "aula",
-              "durationMinutes": 7,
-              "durationSeconds": 420,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48684569,
-              "sectionNumber": 5,
-              "itemNumber": 50
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48684625",
-              "label": "Aula 51: Mais informações sobre o IANA e listagem de portas — 0min14s",
-              "kind": "aula",
-              "durationMinutes": 1,
-              "durationSeconds": 14,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48684625,
-              "sectionNumber": 5,
-              "itemNumber": 51
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48684631",
-              "label": "Aula 52: Comando NETSTAT — 15min28s",
-              "kind": "aula",
-              "durationMinutes": 16,
-              "durationSeconds": 928,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48684631,
-              "sectionNumber": 5,
-              "itemNumber": 52
             }
           ]
         }
@@ -1870,6 +1831,61 @@
           "url": "https://www.udemy.com/course/tcpip-wireshark/",
           "lessons": [
             {
+              "id": "cyber-udemy-6096359-lecture-48648913",
+              "label": "Aula 44: Protocolos POP3 e IMAP: Analisando o Tráfego no Wireshark — 5min18s",
+              "kind": "aula",
+              "durationMinutes": 6,
+              "durationSeconds": 318,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48648913,
+              "sectionNumber": 4,
+              "itemNumber": 44
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48648917",
+              "label": "Aula 45: Revisão e encerramento do módulo — 5min28s",
+              "kind": "aula",
+              "durationMinutes": 6,
+              "durationSeconds": 328,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48648917,
+              "sectionNumber": 4,
+              "itemNumber": 45
+            },
+            {
+              "id": "cyber-udemy-6096359-quiz-6844801",
+              "label": "Quiz 6: Protocolos de correio eletrônico — atividade prática / quiz",
+              "kind": "quiz",
+              "durationMinutes": 10,
+              "durationSeconds": 0,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 6844801,
+              "sectionNumber": 4,
+              "itemNumber": 6
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-49712707",
+              "label": "Aula 46: Antes de começar... Slides! — 0min24s",
+              "kind": "aula",
+              "durationMinutes": 1,
+              "durationSeconds": 24,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 49712707,
+              "sectionNumber": 5,
+              "itemNumber": 46
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48684327",
+              "label": "Aula 47: Introdução e Propósito da Camada de Transporte — 9min48s",
+              "kind": "aula",
+              "durationMinutes": 10,
+              "durationSeconds": 588,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48684327,
+              "sectionNumber": 5,
+              "itemNumber": 47
+            },
+            {
               "id": "cyber-udemy-6096359-lecture-48684319",
               "label": "Aula 48: Necessidades de cada Aplicação + Streaming e Introdução ao CDN — 12min53s",
               "kind": "aula",
@@ -1890,42 +1906,9 @@
               "udemyItemId": 48684503,
               "sectionNumber": 5,
               "itemNumber": 49
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48684569",
-              "label": "Aula 50: Endereçamento de Porta & IANA — 7min00s",
-              "kind": "aula",
-              "durationMinutes": 7,
-              "durationSeconds": 420,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48684569,
-              "sectionNumber": 5,
-              "itemNumber": 50
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48684625",
-              "label": "Aula 51: Mais informações sobre o IANA e listagem de portas — 0min14s",
-              "kind": "aula",
-              "durationMinutes": 1,
-              "durationSeconds": 14,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48684625,
-              "sectionNumber": 5,
-              "itemNumber": 51
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48684631",
-              "label": "Aula 52: Comando NETSTAT — 15min28s",
-              "kind": "aula",
-              "durationMinutes": 16,
-              "durationSeconds": 928,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48684631,
-              "sectionNumber": 5,
-              "itemNumber": 52
             }
           ],
-          "durationSource": "catalogo"
+          "durationSource": "estimativa"
         }
       ]
     },
@@ -1938,11 +1921,44 @@
       "phaseId": "cyber-p1",
       "phaseTitle": "Redes, Linux, AWS Cloud Practitioner (CLF-C02) & Zero-Trust",
       "kind": "study",
-      "note": "Aulas filtradas cirurgicamente da grade oficial da Udemy (~47min de vídeo + margem de pausa e prática).",
+      "note": "Aulas filtradas cirurgicamente da grade oficial da Udemy (~51min de vídeo + margem de pausa e prática).",
       "sections": [
         {
           "title": "Redes de Computadores, TCP/IP e Wireshark · Seção 5: Camada 4: Transporte (Protocolos TCP e UDP)",
           "tasks": [
+            {
+              "id": "cyber-udemy-6096359-lecture-48684569",
+              "label": "Aula 50: Endereçamento de Porta & IANA — 7min00s",
+              "kind": "aula",
+              "durationMinutes": 7,
+              "durationSeconds": 420,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48684569,
+              "sectionNumber": 5,
+              "itemNumber": 50
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48684625",
+              "label": "Aula 51: Mais informações sobre o IANA e listagem de portas — 0min14s",
+              "kind": "aula",
+              "durationMinutes": 1,
+              "durationSeconds": 14,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48684625,
+              "sectionNumber": 5,
+              "itemNumber": 51
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48684631",
+              "label": "Aula 52: Comando NETSTAT — 15min28s",
+              "kind": "aula",
+              "durationMinutes": 16,
+              "durationSeconds": 928,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48684631,
+              "sectionNumber": 5,
+              "itemNumber": 52
+            },
             {
               "id": "cyber-udemy-6096359-lecture-48684797",
               "label": "Aula 53: Segmentação e Reagrupamento — 3min41s",
@@ -1986,28 +2002,6 @@
               "udemyItemId": 48684861,
               "sectionNumber": 5,
               "itemNumber": 56
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48685297",
-              "label": "Aula 57: Janelamento: Controle de Fluxo e Confirmação de Entrega — 14min38s",
-              "kind": "aula",
-              "durationMinutes": 15,
-              "durationSeconds": 878,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48685297,
-              "sectionNumber": 5,
-              "itemNumber": 57
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48685329",
-              "label": "Aula 58: Protocolo UDP — 4min01s",
-              "kind": "aula",
-              "durationMinutes": 5,
-              "durationSeconds": 241,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48685329,
-              "sectionNumber": 5,
-              "itemNumber": 58
             }
           ]
         }
@@ -2019,6 +2013,39 @@
           "url": "https://www.udemy.com/course/tcpip-wireshark/",
           "lessons": [
             {
+              "id": "cyber-udemy-6096359-lecture-48684569",
+              "label": "Aula 50: Endereçamento de Porta & IANA — 7min00s",
+              "kind": "aula",
+              "durationMinutes": 7,
+              "durationSeconds": 420,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48684569,
+              "sectionNumber": 5,
+              "itemNumber": 50
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48684625",
+              "label": "Aula 51: Mais informações sobre o IANA e listagem de portas — 0min14s",
+              "kind": "aula",
+              "durationMinutes": 1,
+              "durationSeconds": 14,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48684625,
+              "sectionNumber": 5,
+              "itemNumber": 51
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48684631",
+              "label": "Aula 52: Comando NETSTAT — 15min28s",
+              "kind": "aula",
+              "durationMinutes": 16,
+              "durationSeconds": 928,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48684631,
+              "sectionNumber": 5,
+              "itemNumber": 52
+            },
+            {
               "id": "cyber-udemy-6096359-lecture-48684797",
               "label": "Aula 53: Segmentação e Reagrupamento — 3min41s",
               "kind": "aula",
@@ -2061,28 +2088,6 @@
               "udemyItemId": 48684861,
               "sectionNumber": 5,
               "itemNumber": 56
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48685297",
-              "label": "Aula 57: Janelamento: Controle de Fluxo e Confirmação de Entrega — 14min38s",
-              "kind": "aula",
-              "durationMinutes": 15,
-              "durationSeconds": 878,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48685297,
-              "sectionNumber": 5,
-              "itemNumber": 57
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48685329",
-              "label": "Aula 58: Protocolo UDP — 4min01s",
-              "kind": "aula",
-              "durationMinutes": 5,
-              "durationSeconds": 241,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48685329,
-              "sectionNumber": 5,
-              "itemNumber": 58
             }
           ],
           "durationSource": "catalogo"
@@ -2098,11 +2103,33 @@
       "phaseId": "cyber-p1",
       "phaseTitle": "Redes, Linux, AWS Cloud Practitioner (CLF-C02) & Zero-Trust",
       "kind": "study",
-      "note": "Aulas filtradas cirurgicamente da grade oficial da Udemy (~48min de vídeo + margem de pausa e prática).",
+      "note": "Aulas filtradas cirurgicamente da grade oficial da Udemy (~45min de vídeo + margem de pausa e prática).",
       "sections": [
         {
           "title": "Redes de Computadores, TCP/IP e Wireshark · Seção 5: Camada 4: Transporte (Protocolos TCP e UDP)",
           "tasks": [
+            {
+              "id": "cyber-udemy-6096359-lecture-48685297",
+              "label": "Aula 57: Janelamento: Controle de Fluxo e Confirmação de Entrega — 14min38s",
+              "kind": "aula",
+              "durationMinutes": 15,
+              "durationSeconds": 878,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48685297,
+              "sectionNumber": 5,
+              "itemNumber": 57
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48685329",
+              "label": "Aula 58: Protocolo UDP — 4min01s",
+              "kind": "aula",
+              "durationMinutes": 5,
+              "durationSeconds": 241,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48685329,
+              "sectionNumber": 5,
+              "itemNumber": 58
+            },
             {
               "id": "cyber-udemy-6096359-lecture-48685387",
               "label": "Aula 59: Comparativo: Protocolos TCP e UDP — 3min06s",
@@ -2173,39 +2200,6 @@
               "udemyItemId": 48686041,
               "sectionNumber": 6,
               "itemNumber": 63
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48686045",
-              "label": "Aula 64: Protocolo IP: Tipos de Mensagens (Unicast, Multicast e Broadcast) — 4min28s",
-              "kind": "aula",
-              "durationMinutes": 5,
-              "durationSeconds": 268,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48686045,
-              "sectionNumber": 6,
-              "itemNumber": 64
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48686061",
-              "label": "Aula 65: Endereçamento IPv4: Octetos, Net ID e Host ID — 5min54s",
-              "kind": "aula",
-              "durationMinutes": 6,
-              "durationSeconds": 354,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48686061,
-              "sectionNumber": 6,
-              "itemNumber": 65
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48686111",
-              "label": "Aula 66: Cabeçalho IPv4 — 11min10s",
-              "kind": "aula",
-              "durationMinutes": 12,
-              "durationSeconds": 670,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48686111,
-              "sectionNumber": 6,
-              "itemNumber": 66
             }
           ]
         }
@@ -2216,6 +2210,28 @@
           "title": "Redes de Computadores, TCP/IP e Wireshark",
           "url": "https://www.udemy.com/course/tcpip-wireshark/",
           "lessons": [
+            {
+              "id": "cyber-udemy-6096359-lecture-48685297",
+              "label": "Aula 57: Janelamento: Controle de Fluxo e Confirmação de Entrega — 14min38s",
+              "kind": "aula",
+              "durationMinutes": 15,
+              "durationSeconds": 878,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48685297,
+              "sectionNumber": 5,
+              "itemNumber": 57
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48685329",
+              "label": "Aula 58: Protocolo UDP — 4min01s",
+              "kind": "aula",
+              "durationMinutes": 5,
+              "durationSeconds": 241,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48685329,
+              "sectionNumber": 5,
+              "itemNumber": 58
+            },
             {
               "id": "cyber-udemy-6096359-lecture-48685387",
               "label": "Aula 59: Comparativo: Protocolos TCP e UDP — 3min06s",
@@ -2281,39 +2297,6 @@
               "udemyItemId": 48686041,
               "sectionNumber": 6,
               "itemNumber": 63
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48686045",
-              "label": "Aula 64: Protocolo IP: Tipos de Mensagens (Unicast, Multicast e Broadcast) — 4min28s",
-              "kind": "aula",
-              "durationMinutes": 5,
-              "durationSeconds": 268,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48686045,
-              "sectionNumber": 6,
-              "itemNumber": 64
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48686061",
-              "label": "Aula 65: Endereçamento IPv4: Octetos, Net ID e Host ID — 5min54s",
-              "kind": "aula",
-              "durationMinutes": 6,
-              "durationSeconds": 354,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48686061,
-              "sectionNumber": 6,
-              "itemNumber": 65
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48686111",
-              "label": "Aula 66: Cabeçalho IPv4 — 11min10s",
-              "kind": "aula",
-              "durationMinutes": 12,
-              "durationSeconds": 670,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48686111,
-              "sectionNumber": 6,
-              "itemNumber": 66
             }
           ],
           "durationSource": "estimativa"
@@ -2329,11 +2312,44 @@
       "phaseId": "cyber-p1",
       "phaseTitle": "Redes, Linux, AWS Cloud Practitioner (CLF-C02) & Zero-Trust",
       "kind": "study",
-      "note": "Aulas filtradas cirurgicamente da grade oficial da Udemy (~46min de vídeo + margem de pausa e prática).",
+      "note": "Aulas filtradas cirurgicamente da grade oficial da Udemy (~47min de vídeo + margem de pausa e prática).",
       "sections": [
         {
           "title": "Redes de Computadores, TCP/IP e Wireshark · Seção 6: Camada 3: Rede",
           "tasks": [
+            {
+              "id": "cyber-udemy-6096359-lecture-48686045",
+              "label": "Aula 64: Protocolo IP: Tipos de Mensagens (Unicast, Multicast e Broadcast) — 4min28s",
+              "kind": "aula",
+              "durationMinutes": 5,
+              "durationSeconds": 268,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48686045,
+              "sectionNumber": 6,
+              "itemNumber": 64
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48686061",
+              "label": "Aula 65: Endereçamento IPv4: Octetos, Net ID e Host ID — 5min54s",
+              "kind": "aula",
+              "durationMinutes": 6,
+              "durationSeconds": 354,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48686061,
+              "sectionNumber": 6,
+              "itemNumber": 65
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48686111",
+              "label": "Aula 66: Cabeçalho IPv4 — 11min10s",
+              "kind": "aula",
+              "durationMinutes": 12,
+              "durationSeconds": 670,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48686111,
+              "sectionNumber": 6,
+              "itemNumber": 66
+            },
             {
               "id": "cyber-udemy-6096359-lecture-48686177",
               "label": "Aula 67: Protocolo ICMP — 11min47s",
@@ -2355,28 +2371,6 @@
               "udemyItemId": 48686213,
               "sectionNumber": 6,
               "itemNumber": 68
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48686293",
-              "label": "Aula 69: Conversão de Base: Binário para Decimal — 6min42s",
-              "kind": "aula",
-              "durationMinutes": 7,
-              "durationSeconds": 402,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48686293,
-              "sectionNumber": 6,
-              "itemNumber": 69
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48686327",
-              "label": "Aula 70: Conversão de Base: Decimal para Binário (o caminho inverso) — 14min14s",
-              "kind": "aula",
-              "durationMinutes": 15,
-              "durationSeconds": 854,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48686327,
-              "sectionNumber": 6,
-              "itemNumber": 70
             }
           ]
         }
@@ -2388,6 +2382,39 @@
           "url": "https://www.udemy.com/course/tcpip-wireshark/",
           "lessons": [
             {
+              "id": "cyber-udemy-6096359-lecture-48686045",
+              "label": "Aula 64: Protocolo IP: Tipos de Mensagens (Unicast, Multicast e Broadcast) — 4min28s",
+              "kind": "aula",
+              "durationMinutes": 5,
+              "durationSeconds": 268,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48686045,
+              "sectionNumber": 6,
+              "itemNumber": 64
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48686061",
+              "label": "Aula 65: Endereçamento IPv4: Octetos, Net ID e Host ID — 5min54s",
+              "kind": "aula",
+              "durationMinutes": 6,
+              "durationSeconds": 354,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48686061,
+              "sectionNumber": 6,
+              "itemNumber": 65
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48686111",
+              "label": "Aula 66: Cabeçalho IPv4 — 11min10s",
+              "kind": "aula",
+              "durationMinutes": 12,
+              "durationSeconds": 670,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48686111,
+              "sectionNumber": 6,
+              "itemNumber": 66
+            },
+            {
               "id": "cyber-udemy-6096359-lecture-48686177",
               "label": "Aula 67: Protocolo ICMP — 11min47s",
               "kind": "aula",
@@ -2408,28 +2435,6 @@
               "udemyItemId": 48686213,
               "sectionNumber": 6,
               "itemNumber": 68
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48686293",
-              "label": "Aula 69: Conversão de Base: Binário para Decimal — 6min42s",
-              "kind": "aula",
-              "durationMinutes": 7,
-              "durationSeconds": 402,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48686293,
-              "sectionNumber": 6,
-              "itemNumber": 69
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48686327",
-              "label": "Aula 70: Conversão de Base: Decimal para Binário (o caminho inverso) — 14min14s",
-              "kind": "aula",
-              "durationMinutes": 15,
-              "durationSeconds": 854,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48686327,
-              "sectionNumber": 6,
-              "itemNumber": 70
             }
           ],
           "durationSource": "catalogo"
@@ -2441,15 +2446,37 @@
       "dayNumber": 10,
       "date": "2026-12-19",
       "weekday": "sáb ou dom (plantão fds)",
-      "plannedMinutes": 60,
+      "plannedMinutes": 53,
       "phaseId": "cyber-p1",
       "phaseTitle": "Redes, Linux, AWS Cloud Practitioner (CLF-C02) & Zero-Trust",
       "kind": "study",
-      "note": "Aulas filtradas cirurgicamente da grade oficial da Udemy (~49min de vídeo + margem de pausa e prática).",
+      "note": "Aulas filtradas cirurgicamente da grade oficial da Udemy (~40min de vídeo + margem de pausa e prática).",
       "sections": [
         {
           "title": "Redes de Computadores, TCP/IP e Wireshark · Seção 6: Camada 3: Rede",
           "tasks": [
+            {
+              "id": "cyber-udemy-6096359-lecture-48686293",
+              "label": "Aula 69: Conversão de Base: Binário para Decimal — 6min42s",
+              "kind": "aula",
+              "durationMinutes": 7,
+              "durationSeconds": 402,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48686293,
+              "sectionNumber": 6,
+              "itemNumber": 69
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48686327",
+              "label": "Aula 70: Conversão de Base: Decimal para Binário (o caminho inverso) — 14min14s",
+              "kind": "aula",
+              "durationMinutes": 15,
+              "durationSeconds": 854,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48686327,
+              "sectionNumber": 6,
+              "itemNumber": 70
+            },
             {
               "id": "cyber-udemy-6096359-lecture-48686473",
               "label": "Aula 71: Endereçamento IPv4: Classes — 11min37s",
@@ -2471,39 +2498,6 @@
               "udemyItemId": 48695661,
               "sectionNumber": 6,
               "itemNumber": 72
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48695835",
-              "label": "Aula 73: Endereçamento IPv4: RFC 1918 e Endereços Especiais — 14min25s",
-              "kind": "aula",
-              "durationMinutes": 15,
-              "durationSeconds": 865,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48695835,
-              "sectionNumber": 6,
-              "itemNumber": 73
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48695927",
-              "label": "Aula 74: Domínio de Broadcast — 10min56s",
-              "kind": "aula",
-              "durationMinutes": 11,
-              "durationSeconds": 656,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48695927,
-              "sectionNumber": 6,
-              "itemNumber": 74
-            },
-            {
-              "id": "cyber-udemy-6096359-quiz-6837231",
-              "label": "Quiz 8: Camada de Rede - Parte 1 — atividade prática / quiz",
-              "kind": "quiz",
-              "durationMinutes": 10,
-              "durationSeconds": 0,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 6837231,
-              "sectionNumber": 6,
-              "itemNumber": 8
             }
           ]
         }
@@ -2515,6 +2509,28 @@
           "url": "https://www.udemy.com/course/tcpip-wireshark/",
           "lessons": [
             {
+              "id": "cyber-udemy-6096359-lecture-48686293",
+              "label": "Aula 69: Conversão de Base: Binário para Decimal — 6min42s",
+              "kind": "aula",
+              "durationMinutes": 7,
+              "durationSeconds": 402,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48686293,
+              "sectionNumber": 6,
+              "itemNumber": 69
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48686327",
+              "label": "Aula 70: Conversão de Base: Decimal para Binário (o caminho inverso) — 14min14s",
+              "kind": "aula",
+              "durationMinutes": 15,
+              "durationSeconds": 854,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48686327,
+              "sectionNumber": 6,
+              "itemNumber": 70
+            },
+            {
               "id": "cyber-udemy-6096359-lecture-48686473",
               "label": "Aula 71: Endereçamento IPv4: Classes — 11min37s",
               "kind": "aula",
@@ -2535,42 +2551,9 @@
               "udemyItemId": 48695661,
               "sectionNumber": 6,
               "itemNumber": 72
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48695835",
-              "label": "Aula 73: Endereçamento IPv4: RFC 1918 e Endereços Especiais — 14min25s",
-              "kind": "aula",
-              "durationMinutes": 15,
-              "durationSeconds": 865,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48695835,
-              "sectionNumber": 6,
-              "itemNumber": 73
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48695927",
-              "label": "Aula 74: Domínio de Broadcast — 10min56s",
-              "kind": "aula",
-              "durationMinutes": 11,
-              "durationSeconds": 656,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48695927,
-              "sectionNumber": 6,
-              "itemNumber": 74
-            },
-            {
-              "id": "cyber-udemy-6096359-quiz-6837231",
-              "label": "Quiz 8: Camada de Rede - Parte 1 — atividade prática / quiz",
-              "kind": "quiz",
-              "durationMinutes": 10,
-              "durationSeconds": 0,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 6837231,
-              "sectionNumber": 6,
-              "itemNumber": 8
             }
           ],
-          "durationSource": "estimativa"
+          "durationSource": "catalogo"
         }
       ]
     },
@@ -2583,11 +2566,44 @@
       "phaseId": "cyber-p1",
       "phaseTitle": "Redes, Linux, AWS Cloud Practitioner (CLF-C02) & Zero-Trust",
       "kind": "study",
-      "note": "Aulas filtradas cirurgicamente da grade oficial da Udemy (~51min de vídeo + margem de pausa e prática).",
+      "note": "Aulas filtradas cirurgicamente da grade oficial da Udemy (~46min de vídeo + margem de pausa e prática).",
       "sections": [
         {
           "title": "Redes de Computadores, TCP/IP e Wireshark · Seção 6: Camada 3: Rede",
           "tasks": [
+            {
+              "id": "cyber-udemy-6096359-lecture-48695835",
+              "label": "Aula 73: Endereçamento IPv4: RFC 1918 e Endereços Especiais — 14min25s",
+              "kind": "aula",
+              "durationMinutes": 15,
+              "durationSeconds": 865,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48695835,
+              "sectionNumber": 6,
+              "itemNumber": 73
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48695927",
+              "label": "Aula 74: Domínio de Broadcast — 10min56s",
+              "kind": "aula",
+              "durationMinutes": 11,
+              "durationSeconds": 656,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48695927,
+              "sectionNumber": 6,
+              "itemNumber": 74
+            },
+            {
+              "id": "cyber-udemy-6096359-quiz-6837231",
+              "label": "Quiz 8: Camada de Rede - Parte 1 — atividade prática / quiz",
+              "kind": "quiz",
+              "durationMinutes": 10,
+              "durationSeconds": 0,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 6837231,
+              "sectionNumber": 6,
+              "itemNumber": 8
+            },
             {
               "id": "cyber-udemy-6096359-lecture-48695971",
               "label": "Aula 75: Subredes: Introdução — 7min51s",
@@ -2609,7 +2625,90 @@
               "udemyItemId": 48696097,
               "sectionNumber": 6,
               "itemNumber": 76
+            }
+          ]
+        }
+      ],
+      "courses": [
+        {
+          "id": "cyber-redes-de-computadores-tcp-ip-e-wireshark",
+          "title": "Redes de Computadores, TCP/IP e Wireshark",
+          "url": "https://www.udemy.com/course/tcpip-wireshark/",
+          "lessons": [
+            {
+              "id": "cyber-udemy-6096359-lecture-48695835",
+              "label": "Aula 73: Endereçamento IPv4: RFC 1918 e Endereços Especiais — 14min25s",
+              "kind": "aula",
+              "durationMinutes": 15,
+              "durationSeconds": 865,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48695835,
+              "sectionNumber": 6,
+              "itemNumber": 73
             },
+            {
+              "id": "cyber-udemy-6096359-lecture-48695927",
+              "label": "Aula 74: Domínio de Broadcast — 10min56s",
+              "kind": "aula",
+              "durationMinutes": 11,
+              "durationSeconds": 656,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48695927,
+              "sectionNumber": 6,
+              "itemNumber": 74
+            },
+            {
+              "id": "cyber-udemy-6096359-quiz-6837231",
+              "label": "Quiz 8: Camada de Rede - Parte 1 — atividade prática / quiz",
+              "kind": "quiz",
+              "durationMinutes": 10,
+              "durationSeconds": 0,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 6837231,
+              "sectionNumber": 6,
+              "itemNumber": 8
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48695971",
+              "label": "Aula 75: Subredes: Introdução — 7min51s",
+              "kind": "aula",
+              "durationMinutes": 8,
+              "durationSeconds": 471,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48695971,
+              "sectionNumber": 6,
+              "itemNumber": 75
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48696097",
+              "label": "Aula 76: Subredes: CIDR (Classless inter-domain Routing) e Cálculo de Subredes — 7min18s",
+              "kind": "aula",
+              "durationMinutes": 8,
+              "durationSeconds": 438,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48696097,
+              "sectionNumber": 6,
+              "itemNumber": 76
+            }
+          ],
+          "durationSource": "estimativa"
+        }
+      ]
+    },
+    {
+      "id": "cyber-dia-012",
+      "dayNumber": 12,
+      "date": "2026-12-22",
+      "weekday": "terça-feira (folga · máx 1h30)",
+      "plannedMinutes": 47,
+      "phaseId": "cyber-p1",
+      "phaseTitle": "Redes, Linux, AWS Cloud Practitioner (CLF-C02) & Zero-Trust",
+      "kind": "study",
+      "note": "Aulas filtradas cirurgicamente da grade oficial da Udemy (~35min de vídeo + margem de pausa e prática).",
+      "sections": [
+        {
+          "title": "Redes de Computadores, TCP/IP e Wireshark · Seção 6: Camada 3: Rede",
+          "tasks": [
             {
               "id": "cyber-udemy-6096359-lecture-48696173",
               "label": "Aula 77: CIDR: Exemplos e Cálculos — 5min37s",
@@ -2696,28 +2795,6 @@
           "title": "Redes de Computadores, TCP/IP e Wireshark",
           "url": "https://www.udemy.com/course/tcpip-wireshark/",
           "lessons": [
-            {
-              "id": "cyber-udemy-6096359-lecture-48695971",
-              "label": "Aula 75: Subredes: Introdução — 7min51s",
-              "kind": "aula",
-              "durationMinutes": 8,
-              "durationSeconds": 471,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48695971,
-              "sectionNumber": 6,
-              "itemNumber": 75
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48696097",
-              "label": "Aula 76: Subredes: CIDR (Classless inter-domain Routing) e Cálculo de Subredes — 7min18s",
-              "kind": "aula",
-              "durationMinutes": 8,
-              "durationSeconds": 438,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48696097,
-              "sectionNumber": 6,
-              "itemNumber": 76
-            },
             {
               "id": "cyber-udemy-6096359-lecture-48696173",
               "label": "Aula 77: CIDR: Exemplos e Cálculos — 5min37s",
@@ -2801,122 +2878,6 @@
       ]
     },
     {
-      "id": "cyber-dia-012",
-      "dayNumber": 12,
-      "date": "2026-12-22",
-      "weekday": "terça-feira (folga · máx 1h30)",
-      "plannedMinutes": 60,
-      "phaseId": "cyber-p1",
-      "phaseTitle": "Redes, Linux, AWS Cloud Practitioner (CLF-C02) & Zero-Trust",
-      "kind": "study",
-      "note": "Aulas filtradas cirurgicamente da grade oficial da Udemy (~46min de vídeo + margem de pausa e prática).",
-      "sections": [
-        {
-          "title": "Redes de Computadores, TCP/IP e Wireshark · Seção 6: Camada 3: Rede",
-          "tasks": [
-            {
-              "id": "cyber-udemy-6096359-lecture-48696607",
-              "label": "Aula 83: LAB: Roteamento Estático no Packet Tracer — 25min42s",
-              "kind": "aula",
-              "durationMinutes": 26,
-              "durationSeconds": 1542,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48696607,
-              "sectionNumber": 6,
-              "itemNumber": 83
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48696715",
-              "label": "Aula 84: Roteamento Dinâmico: Conceitos e Protocolos — 11min01s",
-              "kind": "aula",
-              "durationMinutes": 12,
-              "durationSeconds": 661,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48696715,
-              "sectionNumber": 6,
-              "itemNumber": 84
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48696777",
-              "label": "Aula 85: Classificação e Comparativo dos Protocolos de Roteamento Dinâmico — 5min26s",
-              "kind": "aula",
-              "durationMinutes": 6,
-              "durationSeconds": 326,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48696777,
-              "sectionNumber": 6,
-              "itemNumber": 85
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48696905",
-              "label": "Aula 86: Princípios de Roteamento: Conclusões importantes — 3min43s",
-              "kind": "aula",
-              "durationMinutes": 4,
-              "durationSeconds": 223,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48696905,
-              "sectionNumber": 6,
-              "itemNumber": 86
-            }
-          ]
-        }
-      ],
-      "courses": [
-        {
-          "id": "cyber-redes-de-computadores-tcp-ip-e-wireshark",
-          "title": "Redes de Computadores, TCP/IP e Wireshark",
-          "url": "https://www.udemy.com/course/tcpip-wireshark/",
-          "lessons": [
-            {
-              "id": "cyber-udemy-6096359-lecture-48696607",
-              "label": "Aula 83: LAB: Roteamento Estático no Packet Tracer — 25min42s",
-              "kind": "aula",
-              "durationMinutes": 26,
-              "durationSeconds": 1542,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48696607,
-              "sectionNumber": 6,
-              "itemNumber": 83
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48696715",
-              "label": "Aula 84: Roteamento Dinâmico: Conceitos e Protocolos — 11min01s",
-              "kind": "aula",
-              "durationMinutes": 12,
-              "durationSeconds": 661,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48696715,
-              "sectionNumber": 6,
-              "itemNumber": 84
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48696777",
-              "label": "Aula 85: Classificação e Comparativo dos Protocolos de Roteamento Dinâmico — 5min26s",
-              "kind": "aula",
-              "durationMinutes": 6,
-              "durationSeconds": 326,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48696777,
-              "sectionNumber": 6,
-              "itemNumber": 85
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48696905",
-              "label": "Aula 86: Princípios de Roteamento: Conclusões importantes — 3min43s",
-              "kind": "aula",
-              "durationMinutes": 4,
-              "durationSeconds": 223,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48696905,
-              "sectionNumber": 6,
-              "itemNumber": 86
-            }
-          ],
-          "durationSource": "catalogo"
-        }
-      ]
-    },
-    {
       "id": "cyber-dia-013",
       "dayNumber": 13,
       "date": "2026-12-23",
@@ -2925,11 +2886,55 @@
       "phaseId": "cyber-p1",
       "phaseTitle": "Redes, Linux, AWS Cloud Practitioner (CLF-C02) & Zero-Trust",
       "kind": "study",
-      "note": "Aulas filtradas cirurgicamente da grade oficial da Udemy (~68min de vídeo + margem de pausa e prática).",
+      "note": "Aulas filtradas cirurgicamente da grade oficial da Udemy (~70min de vídeo + margem de pausa e prática).",
       "sections": [
         {
           "title": "Redes de Computadores, TCP/IP e Wireshark · Seção 6: Camada 3: Rede",
           "tasks": [
+            {
+              "id": "cyber-udemy-6096359-lecture-48696607",
+              "label": "Aula 83: LAB: Roteamento Estático no Packet Tracer — 25min42s",
+              "kind": "aula",
+              "durationMinutes": 26,
+              "durationSeconds": 1542,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48696607,
+              "sectionNumber": 6,
+              "itemNumber": 83
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48696715",
+              "label": "Aula 84: Roteamento Dinâmico: Conceitos e Protocolos — 11min01s",
+              "kind": "aula",
+              "durationMinutes": 12,
+              "durationSeconds": 661,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48696715,
+              "sectionNumber": 6,
+              "itemNumber": 84
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48696777",
+              "label": "Aula 85: Classificação e Comparativo dos Protocolos de Roteamento Dinâmico — 5min26s",
+              "kind": "aula",
+              "durationMinutes": 6,
+              "durationSeconds": 326,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48696777,
+              "sectionNumber": 6,
+              "itemNumber": 85
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48696905",
+              "label": "Aula 86: Princípios de Roteamento: Conclusões importantes — 3min43s",
+              "kind": "aula",
+              "durationMinutes": 4,
+              "durationSeconds": 223,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48696905,
+              "sectionNumber": 6,
+              "itemNumber": 86
+            },
             {
               "id": "cyber-udemy-6096359-lecture-48696959",
               "label": "Aula 87: Protocolo ARP: Pacotes com destino na mesma Rede + Wireshark — 9min11s",
@@ -2962,7 +2967,112 @@
               "udemyItemId": 48697165,
               "sectionNumber": 6,
               "itemNumber": 89
+            }
+          ]
+        }
+      ],
+      "courses": [
+        {
+          "id": "cyber-redes-de-computadores-tcp-ip-e-wireshark",
+          "title": "Redes de Computadores, TCP/IP e Wireshark",
+          "url": "https://www.udemy.com/course/tcpip-wireshark/",
+          "lessons": [
+            {
+              "id": "cyber-udemy-6096359-lecture-48696607",
+              "label": "Aula 83: LAB: Roteamento Estático no Packet Tracer — 25min42s",
+              "kind": "aula",
+              "durationMinutes": 26,
+              "durationSeconds": 1542,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48696607,
+              "sectionNumber": 6,
+              "itemNumber": 83
             },
+            {
+              "id": "cyber-udemy-6096359-lecture-48696715",
+              "label": "Aula 84: Roteamento Dinâmico: Conceitos e Protocolos — 11min01s",
+              "kind": "aula",
+              "durationMinutes": 12,
+              "durationSeconds": 661,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48696715,
+              "sectionNumber": 6,
+              "itemNumber": 84
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48696777",
+              "label": "Aula 85: Classificação e Comparativo dos Protocolos de Roteamento Dinâmico — 5min26s",
+              "kind": "aula",
+              "durationMinutes": 6,
+              "durationSeconds": 326,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48696777,
+              "sectionNumber": 6,
+              "itemNumber": 85
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48696905",
+              "label": "Aula 86: Princípios de Roteamento: Conclusões importantes — 3min43s",
+              "kind": "aula",
+              "durationMinutes": 4,
+              "durationSeconds": 223,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48696905,
+              "sectionNumber": 6,
+              "itemNumber": 86
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48696959",
+              "label": "Aula 87: Protocolo ARP: Pacotes com destino na mesma Rede + Wireshark — 9min11s",
+              "kind": "aula",
+              "durationMinutes": 10,
+              "durationSeconds": 551,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48696959,
+              "sectionNumber": 6,
+              "itemNumber": 87
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48697085",
+              "label": "Aula 88: Protocolo ARP: Pacotes com destino a outras Redes + Wireshark — 6min56s",
+              "kind": "aula",
+              "durationMinutes": 7,
+              "durationSeconds": 416,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48697085,
+              "sectionNumber": 6,
+              "itemNumber": 88
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48697165",
+              "label": "Aula 89: IPv6: Introdução e estrutura do cabeçalho + Wireshark — 8min10s",
+              "kind": "aula",
+              "durationMinutes": 9,
+              "durationSeconds": 490,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48697165,
+              "sectionNumber": 6,
+              "itemNumber": 89
+            }
+          ],
+          "durationSource": "catalogo"
+        }
+      ]
+    },
+    {
+      "id": "cyber-dia-014",
+      "dayNumber": 14,
+      "date": "2026-12-26",
+      "weekday": "sáb ou dom (plantão fds)",
+      "plannedMinutes": 90,
+      "phaseId": "cyber-p1",
+      "phaseTitle": "Redes, Linux, AWS Cloud Practitioner (CLF-C02) & Zero-Trust",
+      "kind": "study",
+      "note": "Aulas filtradas cirurgicamente da grade oficial da Udemy (~68min de vídeo + margem de pausa e prática).",
+      "sections": [
+        {
+          "title": "Redes de Computadores, TCP/IP e Wireshark · Seção 6: Camada 3: Rede",
+          "tasks": [
             {
               "id": "cyber-udemy-6096359-lecture-48697237",
               "label": "Aula 90: Endereçamento IPv6 e Considerações Finais — 8min35s",
@@ -3055,6 +3165,39 @@
               "udemyItemId": 48697635,
               "sectionNumber": 7,
               "itemNumber": 96
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48697709",
+              "label": "Aula 97: Protocolo Ethernet: MAC Address - Endereçamento Físico — 7min44s",
+              "kind": "aula",
+              "durationMinutes": 8,
+              "durationSeconds": 464,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48697709,
+              "sectionNumber": 7,
+              "itemNumber": 97
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48697769",
+              "label": "Aula 98: CSMA/CD - Controle de Acesso ao Meio — 8min52s",
+              "kind": "aula",
+              "durationMinutes": 9,
+              "durationSeconds": 532,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48697769,
+              "sectionNumber": 7,
+              "itemNumber": 98
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48697851",
+              "label": "Aula 99: CSMA/CA - Prevenção de Colisões - Redes Wireless — 7min23s",
+              "kind": "aula",
+              "durationMinutes": 8,
+              "durationSeconds": 443,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48697851,
+              "sectionNumber": 7,
+              "itemNumber": 99
             }
           ]
         }
@@ -3065,39 +3208,6 @@
           "title": "Redes de Computadores, TCP/IP e Wireshark",
           "url": "https://www.udemy.com/course/tcpip-wireshark/",
           "lessons": [
-            {
-              "id": "cyber-udemy-6096359-lecture-48696959",
-              "label": "Aula 87: Protocolo ARP: Pacotes com destino na mesma Rede + Wireshark — 9min11s",
-              "kind": "aula",
-              "durationMinutes": 10,
-              "durationSeconds": 551,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48696959,
-              "sectionNumber": 6,
-              "itemNumber": 87
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48697085",
-              "label": "Aula 88: Protocolo ARP: Pacotes com destino a outras Redes + Wireshark — 6min56s",
-              "kind": "aula",
-              "durationMinutes": 7,
-              "durationSeconds": 416,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48697085,
-              "sectionNumber": 6,
-              "itemNumber": 88
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48697165",
-              "label": "Aula 89: IPv6: Introdução e estrutura do cabeçalho + Wireshark — 8min10s",
-              "kind": "aula",
-              "durationMinutes": 9,
-              "durationSeconds": 490,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48697165,
-              "sectionNumber": 6,
-              "itemNumber": 89
-            },
             {
               "id": "cyber-udemy-6096359-lecture-48697237",
               "label": "Aula 90: Endereçamento IPv6 e Considerações Finais — 8min35s",
@@ -3185,191 +3295,42 @@
               "udemyItemId": 48697635,
               "sectionNumber": 7,
               "itemNumber": 96
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48697709",
+              "label": "Aula 97: Protocolo Ethernet: MAC Address - Endereçamento Físico — 7min44s",
+              "kind": "aula",
+              "durationMinutes": 8,
+              "durationSeconds": 464,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48697709,
+              "sectionNumber": 7,
+              "itemNumber": 97
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48697769",
+              "label": "Aula 98: CSMA/CD - Controle de Acesso ao Meio — 8min52s",
+              "kind": "aula",
+              "durationMinutes": 9,
+              "durationSeconds": 532,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48697769,
+              "sectionNumber": 7,
+              "itemNumber": 98
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48697851",
+              "label": "Aula 99: CSMA/CA - Prevenção de Colisões - Redes Wireless — 7min23s",
+              "kind": "aula",
+              "durationMinutes": 8,
+              "durationSeconds": 443,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48697851,
+              "sectionNumber": 7,
+              "itemNumber": 99
             }
           ],
           "durationSource": "estimativa"
-        }
-      ]
-    },
-    {
-      "id": "cyber-dia-014",
-      "dayNumber": 14,
-      "date": "2026-12-26",
-      "weekday": "sáb ou dom (plantão fds)",
-      "plannedMinutes": 72,
-      "phaseId": "cyber-p1",
-      "phaseTitle": "Redes, Linux, AWS Cloud Practitioner (CLF-C02) & Zero-Trust",
-      "kind": "study",
-      "note": "Aulas filtradas cirurgicamente da grade oficial da Udemy (~54min de vídeo + margem de pausa e prática).",
-      "sections": [
-        {
-          "title": "Redes de Computadores, TCP/IP e Wireshark · Seção 7: Camada 2: Enlace de Dados",
-          "tasks": [
-            {
-              "id": "cyber-udemy-6096359-lecture-48697709",
-              "label": "Aula 97: Protocolo Ethernet: MAC Address - Endereçamento Físico — 7min44s",
-              "kind": "aula",
-              "durationMinutes": 8,
-              "durationSeconds": 464,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48697709,
-              "sectionNumber": 7,
-              "itemNumber": 97
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48697769",
-              "label": "Aula 98: CSMA/CD - Controle de Acesso ao Meio — 8min52s",
-              "kind": "aula",
-              "durationMinutes": 9,
-              "durationSeconds": 532,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48697769,
-              "sectionNumber": 7,
-              "itemNumber": 98
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48697851",
-              "label": "Aula 99: CSMA/CA - Prevenção de Colisões - Redes Wireless — 7min23s",
-              "kind": "aula",
-              "durationMinutes": 8,
-              "durationSeconds": 443,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48697851,
-              "sectionNumber": 7,
-              "itemNumber": 99
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48698003",
-              "label": "Aula 100: Testando a latência - Rede sem fio x Rede cabeada — 3min21s",
-              "kind": "aula",
-              "durationMinutes": 4,
-              "durationSeconds": 201,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48698003,
-              "sectionNumber": 7,
-              "itemNumber": 100
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48698055",
-              "label": "Aula 101: LAB Packet Tracer: Analisando o funcionamento do Switch x Hub — 5min48s",
-              "kind": "aula",
-              "durationMinutes": 6,
-              "durationSeconds": 348,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48698055,
-              "sectionNumber": 7,
-              "itemNumber": 101
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48698349",
-              "label": "Aula 102: Switching: Arquitetura de Redes LAN (Core, Distribuição e Acesso) — 12min15s",
-              "kind": "aula",
-              "durationMinutes": 13,
-              "durationSeconds": 735,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48698349,
-              "sectionNumber": 7,
-              "itemNumber": 102
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48698557",
-              "label": "Aula 103: VLAN: Conceitos — 8min54s",
-              "kind": "aula",
-              "durationMinutes": 9,
-              "durationSeconds": 534,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48698557,
-              "sectionNumber": 7,
-              "itemNumber": 103
-            }
-          ]
-        }
-      ],
-      "courses": [
-        {
-          "id": "cyber-redes-de-computadores-tcp-ip-e-wireshark",
-          "title": "Redes de Computadores, TCP/IP e Wireshark",
-          "url": "https://www.udemy.com/course/tcpip-wireshark/",
-          "lessons": [
-            {
-              "id": "cyber-udemy-6096359-lecture-48697709",
-              "label": "Aula 97: Protocolo Ethernet: MAC Address - Endereçamento Físico — 7min44s",
-              "kind": "aula",
-              "durationMinutes": 8,
-              "durationSeconds": 464,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48697709,
-              "sectionNumber": 7,
-              "itemNumber": 97
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48697769",
-              "label": "Aula 98: CSMA/CD - Controle de Acesso ao Meio — 8min52s",
-              "kind": "aula",
-              "durationMinutes": 9,
-              "durationSeconds": 532,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48697769,
-              "sectionNumber": 7,
-              "itemNumber": 98
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48697851",
-              "label": "Aula 99: CSMA/CA - Prevenção de Colisões - Redes Wireless — 7min23s",
-              "kind": "aula",
-              "durationMinutes": 8,
-              "durationSeconds": 443,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48697851,
-              "sectionNumber": 7,
-              "itemNumber": 99
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48698003",
-              "label": "Aula 100: Testando a latência - Rede sem fio x Rede cabeada — 3min21s",
-              "kind": "aula",
-              "durationMinutes": 4,
-              "durationSeconds": 201,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48698003,
-              "sectionNumber": 7,
-              "itemNumber": 100
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48698055",
-              "label": "Aula 101: LAB Packet Tracer: Analisando o funcionamento do Switch x Hub — 5min48s",
-              "kind": "aula",
-              "durationMinutes": 6,
-              "durationSeconds": 348,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48698055,
-              "sectionNumber": 7,
-              "itemNumber": 101
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48698349",
-              "label": "Aula 102: Switching: Arquitetura de Redes LAN (Core, Distribuição e Acesso) — 12min15s",
-              "kind": "aula",
-              "durationMinutes": 13,
-              "durationSeconds": 735,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48698349,
-              "sectionNumber": 7,
-              "itemNumber": 102
-            },
-            {
-              "id": "cyber-udemy-6096359-lecture-48698557",
-              "label": "Aula 103: VLAN: Conceitos — 8min54s",
-              "kind": "aula",
-              "durationMinutes": 9,
-              "durationSeconds": 534,
-              "udemyCourseId": 6096359,
-              "udemyItemId": 48698557,
-              "sectionNumber": 7,
-              "itemNumber": 103
-            }
-          ],
-          "durationSource": "catalogo"
         }
       ]
     },
@@ -3378,15 +3339,59 @@
       "dayNumber": 15,
       "date": "2026-12-28",
       "weekday": "segunda-feira (folga · máx 1h30)",
-      "plannedMinutes": 47,
+      "plannedMinutes": 87,
       "phaseId": "cyber-p1",
       "phaseTitle": "Redes, Linux, AWS Cloud Practitioner (CLF-C02) & Zero-Trust",
       "kind": "study",
-      "note": "Aulas filtradas cirurgicamente da grade oficial da Udemy (~35min de vídeo + margem de pausa e prática).",
+      "note": "Aulas filtradas cirurgicamente da grade oficial da Udemy (~65min de vídeo + margem de pausa e prática).",
       "sections": [
         {
           "title": "Redes de Computadores, TCP/IP e Wireshark · Seção 7: Camada 2: Enlace de Dados",
           "tasks": [
+            {
+              "id": "cyber-udemy-6096359-lecture-48698003",
+              "label": "Aula 100: Testando a latência - Rede sem fio x Rede cabeada — 3min21s",
+              "kind": "aula",
+              "durationMinutes": 4,
+              "durationSeconds": 201,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48698003,
+              "sectionNumber": 7,
+              "itemNumber": 100
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48698055",
+              "label": "Aula 101: LAB Packet Tracer: Analisando o funcionamento do Switch x Hub — 5min48s",
+              "kind": "aula",
+              "durationMinutes": 6,
+              "durationSeconds": 348,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48698055,
+              "sectionNumber": 7,
+              "itemNumber": 101
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48698349",
+              "label": "Aula 102: Switching: Arquitetura de Redes LAN (Core, Distribuição e Acesso) — 12min15s",
+              "kind": "aula",
+              "durationMinutes": 13,
+              "durationSeconds": 735,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48698349,
+              "sectionNumber": 7,
+              "itemNumber": 102
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48698557",
+              "label": "Aula 103: VLAN: Conceitos — 8min54s",
+              "kind": "aula",
+              "durationMinutes": 9,
+              "durationSeconds": 534,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48698557,
+              "sectionNumber": 7,
+              "itemNumber": 103
+            },
             {
               "id": "cyber-udemy-6096359-lecture-48698955",
               "label": "Aula 104: LAB: VLAN - Comandos e Implementação — 25min33s",
@@ -3429,6 +3434,50 @@
           "title": "Redes de Computadores, TCP/IP e Wireshark",
           "url": "https://www.udemy.com/course/tcpip-wireshark/",
           "lessons": [
+            {
+              "id": "cyber-udemy-6096359-lecture-48698003",
+              "label": "Aula 100: Testando a latência - Rede sem fio x Rede cabeada — 3min21s",
+              "kind": "aula",
+              "durationMinutes": 4,
+              "durationSeconds": 201,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48698003,
+              "sectionNumber": 7,
+              "itemNumber": 100
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48698055",
+              "label": "Aula 101: LAB Packet Tracer: Analisando o funcionamento do Switch x Hub — 5min48s",
+              "kind": "aula",
+              "durationMinutes": 6,
+              "durationSeconds": 348,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48698055,
+              "sectionNumber": 7,
+              "itemNumber": 101
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48698349",
+              "label": "Aula 102: Switching: Arquitetura de Redes LAN (Core, Distribuição e Acesso) — 12min15s",
+              "kind": "aula",
+              "durationMinutes": 13,
+              "durationSeconds": 735,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48698349,
+              "sectionNumber": 7,
+              "itemNumber": 102
+            },
+            {
+              "id": "cyber-udemy-6096359-lecture-48698557",
+              "label": "Aula 103: VLAN: Conceitos — 8min54s",
+              "kind": "aula",
+              "durationMinutes": 9,
+              "durationSeconds": 534,
+              "udemyCourseId": 6096359,
+              "udemyItemId": 48698557,
+              "sectionNumber": 7,
+              "itemNumber": 103
+            },
             {
               "id": "cyber-udemy-6096359-lecture-48698955",
               "label": "Aula 104: LAB: VLAN - Comandos e Implementação — 25min33s",

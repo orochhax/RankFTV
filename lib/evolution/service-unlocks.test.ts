@@ -189,7 +189,8 @@ test("trilha Cyber: escala de dezembro (início 09/12, seg/ter máx 1h30, 1 dia 
   const cyberSnapshot = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), "data/evolution/roadmap-cyber.json"), "utf8")) as RoadmapSnapshot;
   assert.equal(cyberSnapshot.period.start, "2026-12-09");
   assert.ok(cyberSnapshot.days[0].sections[0].title.includes("Revisão Expressa"));
-  assert.ok(cyberSnapshot.days[1].sections[0].tasks[0].label.startsWith("Aula 24:"));
+  assert.ok(cyberSnapshot.days[1].sections[0].tasks[0].label.startsWith("Aula 18:"));
+  assert.ok(cyberSnapshot.days[1].sections[1].tasks[0].label.startsWith("Aula 24:"));
   const decWeekendDays = cyberSnapshot.days.filter((d) => d.date.startsWith("2026-12-") && d.weekday.includes("sáb ou dom"));
   assert.equal(decWeekendDays.length, 3);
 
