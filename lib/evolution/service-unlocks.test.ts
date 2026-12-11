@@ -5,6 +5,7 @@ import test from "node:test";
 import { cyberFreelancePlatformSetups, cyberFreelanceProposalTemplates, cyberServiceUnlockStages } from "./cyber-freelance";
 import { cyberStudyProjects } from "./cyber-projects";
 import { freelancePlatformSetups, freelanceProposalTemplates } from "./freelance-profiles";
+import { resolveTodayDayIndex } from "./roadmap-focus";
 import { assessServiceUnlocks, serviceConfirmationId, serviceUnlockStages } from "./service-unlocks";
 import { studyProjects } from "./study-projects";
 import { parseEvolutionTrack, trackHref } from "./tracks";
@@ -202,4 +203,27 @@ test("trilha Cyber: escala de dezembro (início 09/12, seg/ter máx 1h30, 1 dia 
     if (isDecMonTue) assert.ok(day.plannedMinutes <= 90, `Seg/Ter dez acima de 90min em ${day.date}: ${day.plannedMinutes}`);
     if (y >= 2027) assert.notEqual(dow, 6, `Sábado após dez/2026 não deve aparecer (${day.date})`);
   }
+});
+
+test("resolveTodayDayIndex foca o dia exato, respeita plantão sáb/dom de dez e avança em folgas", () => {
+  const cyberSnapshot = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), "data/evolution/roadmap-cyber.json"), "utf8")) as RoadmapSnapshot;
+  const exact = resolveTodayDayIndex(cyberSnapshot.days, "2026-12-10");
+  assert.equal(exact.isExactToday, true);
+  assert.equal(cyberSnapshot.days[exact.index].date, "2026-12-10");
+
+  // Domingo 13/12 com sábado 12/12 ("sáb ou dom") pendente -> mantém foco no card do fim de semana
+  const sundayPending = resolveTodayDayIndex(cyberSnapshot.days, "2026-12-13", new Set<string>());
+  assert.equal(sundayPending.isExactToday, true);
+  assert.equal(cyberSnapshot.days[sundayPending.index].date, "2026-12-12");
+
+  // Domingo 13/12 com sábado 12/12 já concluído -> avança para segunda 14/12
+  const satTasks = new Set(cyberSnapshot.days[sundayPending.index].sections.flatMap((s) => s.tasks.map((t) => t.id)));
+  const sundayDone = resolveTodayDayIndex(cyberSnapshot.days, "2026-12-13", satTasks);
+  assert.equal(sundayDone.isExactToday, false);
+  assert.equal(cyberSnapshot.days[sundayDone.index].date, "2026-12-14");
+
+  // Recesso de Natal 25/12 -> aponta para o próximo dia ativo (26/12)
+  const holiday = resolveTodayDayIndex(cyberSnapshot.days, "2026-12-25");
+  assert.equal(holiday.isExactToday, false);
+  assert.equal(cyberSnapshot.days[holiday.index].date, "2026-12-26");
 });

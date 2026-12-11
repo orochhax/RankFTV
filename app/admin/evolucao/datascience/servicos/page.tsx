@@ -1,4 +1,5 @@
 import { BriefcaseBusiness, ShieldCheck } from "lucide-react";
+import { EvolutionThemeToggle } from "@/components/evolution/EvolutionThemeToggle";
 import { ServiceUnlocksBoard } from "@/components/evolution/ServiceUnlocksBoard";
 import { TrackSwitcher } from "@/components/evolution/TrackSwitcher";
 import {
@@ -54,7 +55,10 @@ export default async function DataScienceServicesPage({
   const config = getServicesConfig(track, roadmap);
 
   return <main className={`evo-page${isCyber ? " is-cyber-track" : ""}`}>
-    <TrackSwitcher activeTrack={track} basePath="/admin/evolucao/datascience/servicos" />
+    <div className="evo-top-bar">
+      <TrackSwitcher activeTrack={track} basePath="/admin/evolucao/datascience/servicos" />
+      <EvolutionThemeToggle />
+    </div>
     <header className="evo-page-header">
       <div>
         <p className="evo-eyebrow">{config.eyebrow}</p>

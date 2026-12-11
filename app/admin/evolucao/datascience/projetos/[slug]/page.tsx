@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, CheckCircle2, Download, ExternalLink, Eye, Sparkles, Wrench } from "lucide-react";
+import { EvolutionThemeToggle } from "@/components/evolution/EvolutionThemeToggle";
 import { cyberStudyProjects, getCyberStudyProject } from "@/lib/evolution/cyber-projects";
 import { getStudyProject, studyProjects } from "@/lib/evolution/study-projects";
 import { trackHref } from "@/lib/evolution/tracks";
@@ -17,7 +18,10 @@ export default async function StudyProjectPage({ params }: { params: Promise<{ s
   const isCyber = Boolean(cyberProject);
 
   return <main className={`evo-page evo-study-project-page${isCyber ? " is-cyber-track" : ""}`}>
-    <Link className="evo-back-link" href={trackHref("/admin/evolucao/datascience", isCyber ? "cyber" : "ai")}><ArrowLeft size={15} /> Voltar ao plano</Link>
+    <div className="evo-top-bar">
+      <Link className="evo-back-link" href={trackHref("/admin/evolucao/datascience", isCyber ? "cyber" : "ai")}><ArrowLeft size={15} /> Voltar ao plano</Link>
+      <EvolutionThemeToggle />
+    </div>
     <header className="evo-project-hero">
       <div><p className="evo-eyebrow">PROJETO DE PORTFÓLIO · {project.date}</p><h1>{project.title}</h1><p>{project.summary}</p></div>
       <span>Dados 100% fictícios</span>
