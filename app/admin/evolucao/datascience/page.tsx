@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, BookOpen, CalendarDays, Clock3, Layers3, ShieldCheck, Target } from "lucide-react";
 import { CareerProgressPanel } from "@/components/evolution/CareerProgressPanel";
+import { EvolutionThemeToggle } from "@/components/evolution/EvolutionThemeToggle";
 import { RoadmapBoard } from "@/components/evolution/RoadmapBoard";
 import { TrackSwitcher } from "@/components/evolution/TrackSwitcher";
 import { cyberStudyProjects } from "@/lib/evolution/cyber-projects";
@@ -83,7 +84,10 @@ export default async function DataSciencePage({
   const orderedProjects = sortProjectsByRoadmap(roadmap, meta.projectsSource);
 
   return <main className={`evo-page evo-ds-v2${isCyber ? " is-cyber-track" : ""}`}>
-    <TrackSwitcher activeTrack={track} basePath="/admin/evolucao/datascience" />
+    <div className="evo-top-bar">
+      <TrackSwitcher activeTrack={track} basePath="/admin/evolucao/datascience" />
+      <EvolutionThemeToggle />
+    </div>
     <header className="evo-page-header"><div><p className="evo-eyebrow">{meta.eyebrow}</p><h1>{meta.title}</h1><p>{meta.description}</p></div>{isCyber ? <ShieldCheck size={28} /> : <BookOpen size={28} />}</header>
     <section className="evo-ds-overview">
       <article><CalendarDays /><div><span>Duração calculada</span><strong>{roadmap.totalBusinessDays} dias úteis</strong><small>{roadmap.period.start} a {roadmap.period.end}</small></div></article>

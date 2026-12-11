@@ -1,12 +1,11 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
-import Link from "next/link";
-import { BookOpen, BriefcaseBusiness, Check, Clock3, ExternalLink } from "lucide-react";
+import { useEffect, useRef, useState, useTransition } from "react";
+import { Clock3 } from "lucide-react";
+import { getSaoPauloTodayIso, resolveTodayDayIndex } from "@/lib/evolution/roadmap-focus";
 import type { RoadmapDay, RoadmapJobMilestone, RoadmapSnapshot } from "@/lib/evolution/types";
-import { trackHref, type EvolutionTrackId } from "@/lib/evolution/tracks";
-import { FridayJobsBlock, JobMilestoneDayBlock, LinkedInDayBlock } from "./RoadmapCareerBlocks";
-import { BootcampChallengeBlock, FreelanceDayBlock } from "./RoadmapFreelanceBlock";
+import type { EvolutionTrackId } from "@/lib/evolution/tracks";
+import { DayBodyContent, DaySummaryBadges, RoadmapFeaturedDay, type DayCareerContext } from "./RoadmapFeaturedDay";
 
 function getActiveJobStage(roadmap: RoadmapSnapshot, dayNumber: number): RoadmapJobMilestone | null {
   const stages = roadmap.jobMilestones ?? [];
@@ -34,7 +33,7 @@ function collectCareerTaskIds(input: {
   return [...bioIds, ...skillIds, ...postIds, ...cvIds, ...flIds, ...bcIds, ...fridayIds];
 }
 
-function getDayCareerContext(roadmap: RoadmapSnapshot, day: RoadmapDay, taskPrefix: string) {
+function getDayCareerContext(roadmap: RoadmapSnapshot, day: RoadmapDay, taskPrefix: string): DayCareerContext {
   const bioUpdates = (roadmap.careerMilestones ?? []).filter(
     (m) => m.afterDay === day.dayNumber || (day.dayNumber === 1 && m.afterDay === 0),
   );
@@ -88,71 +87,11 @@ function countRoadmapTasks(roadmap: RoadmapSnapshot, completed: Set<string>, tas
   return { total, done };
 }
 
-function DaySummaryBadges({ day, ctx }: { day: RoadmapDay; ctx: ReturnType<typeof getDayCareerContext> }) {
-  const skillLabel = ctx.skills.length === 1 ? "Competência" : "Competências";
-  const badges: Array<{ cls: string; label: string }> = [];
-  if (day.kind === "project") badges.push({ cls: "is-project", label: "Projeto" });
-  if (ctx.bioUpdates.length > 0) badges.push({ cls: "is-bio", label: "Bio/Sobre" });
-  if (ctx.skills.length > 0) badges.push({ cls: "is-skill", label: `+${ctx.skills.length} ${skillLabel}` });
-  if (ctx.posts.length > 0) badges.push({ cls: "is-post", label: "Post LinkedIn" });
-  if (ctx.jobMilestone) badges.push({ cls: "is-jobs", label: "Vagas & CV" });
-  if (ctx.freelanceMilestone) badges.push({ cls: "is-freelance", label: "Freelance" });
-  if (ctx.bootcampChallenge) badges.push({ cls: "is-bootcamp", label: "Desafio Bootcamp" });
-  if (ctx.isFridayRoutine) badges.push({ cls: "is-friday", label: "Sexta de Vagas" });
-  return <div className="evo-day-badges">{badges.map((b) => <span key={b.label} className={`evo-badge ${b.cls}`}>{b.label}</span>)}</div>;
-}
-
-function DayCareerBlocks({
-  day,
-  ctx,
-  completed,
-  copiedId,
-  onToggle,
-  onCopy,
-  track,
-  taskPrefix,
-}: {
-  day: RoadmapDay;
-  ctx: ReturnType<typeof getDayCareerContext>;
-  completed: Set<string>;
-  copiedId: string | null;
-  onToggle: (id: string, checked: boolean) => void;
-  onCopy: (id: string, value: string) => void;
-  track: EvolutionTrackId;
-  taskPrefix: string;
-}) {
-  return (
-    <>
-      <LinkedInDayBlock
-        bioUpdates={ctx.bioUpdates}
-        skills={ctx.skills}
-        posts={ctx.posts}
-        completed={completed}
-        copiedId={copiedId}
-        onToggle={onToggle}
-        onCopy={onCopy}
-      />
-      {ctx.jobMilestone ? (
-        <JobMilestoneDayBlock dayNumber={day.dayNumber} job={ctx.jobMilestone} completed={completed} copiedId={copiedId} onToggle={onToggle} onCopy={onCopy} />
-      ) : null}
-      {ctx.bootcampChallenge ? (
-        <BootcampChallengeBlock challenge={ctx.bootcampChallenge} completed={completed} onToggle={onToggle} />
-      ) : null}
-      {ctx.freelanceMilestone ? (
-        <FreelanceDayBlock milestone={ctx.freelanceMilestone} completed={completed} copiedId={copiedId} onToggle={onToggle} onCopy={onCopy} servicesHref={trackHref("/admin/evolucao/datascience/servicos", track)} />
-      ) : null}
-      {ctx.isFridayRoutine && ctx.activeJobStage ? (
-        <FridayJobsBlock dayNumber={day.dayNumber} date={day.date} stage={ctx.activeJobStage} completed={completed} copiedId={copiedId} onToggle={onToggle} onCopy={onCopy} taskPrefix={taskPrefix} />
-      ) : null}
-    </>
-  );
-}
-
 function DayCard({
   day,
   roadmap,
-  today,
   isCurrent,
+  isJumped,
   completed,
   copiedId,
   onToggle,
@@ -162,8 +101,8 @@ function DayCard({
 }: {
   day: RoadmapDay;
   roadmap: RoadmapSnapshot;
-  today: string;
   isCurrent: boolean;
+  isJumped: boolean;
   completed: Set<string>;
   copiedId: string | null;
   onToggle: (id: string, checked: boolean) => void;
@@ -179,8 +118,8 @@ function DayCard({
 
   return (
     <details
-      open={isCurrent || day.date === today}
-      className={`${isCurrent ? "is-current" : ""}${day.kind === "project" ? " is-project" : ""}`}
+      id={`roadmap-day-${day.id}`}
+      className={`${isCurrent ? "is-current" : ""}${day.kind === "project" ? " is-project" : ""}${isJumped ? " is-jumped" : ""}`}
     >
       <summary>
         <span className="evo-day-number">{String(day.dayNumber).padStart(2, "0")}</span>
@@ -194,58 +133,35 @@ function DayCard({
         <span className="evo-day-done">{doneDayTasks}/{totalDayTasks}</span>
       </summary>
 
-      <div className="evo-day-content">
-        <div className="evo-day-block">
-          <div className="evo-day-block-head">
-            <BookOpen size={15} />
-            <span>{day.kind === "project" ? "PROJETO DE HOJE" : "AULAS DE HOJE"}</span>
-          </div>
-
-          {day.kind === "project" && day.projectSlug ? (
-            <div className="evo-roadmap-project-callout">
-              <BriefcaseBusiness size={18} />
-              <div>
-                <strong>{day.note}</strong>
-                <small>Baixe os arquivos sintéticos e siga o roteiro de execução na página do projeto.</small>
-              </div>
-              <Link href={trackHref(`/admin/evolucao/datascience/projetos/${day.projectSlug}`, track)}>Abrir projeto →</Link>
-            </div>
-          ) : null}
-
-          {day.courses?.length ? (
-            <div className="evo-day-courses">
-              {day.courses.map((course) => (
-                <article key={course.id} className="evo-course-bar">
-                  <div>
-                    <span className="evo-course-kicker">{day.phaseTitle}</span>
-                    <h3>{course.title}</h3>
-                  </div>
-                  <a href={course.url} target="_blank" rel="noreferrer">
-                    Abrir curso <ExternalLink size={12} />
-                  </a>
-                </article>
-              ))}
-            </div>
-          ) : null}
-
-          {day.sections.map((section) => (
-            <section key={section.title}>
-              <h3>{section.title}</h3>
-              {section.tasks.map((task) => (
-                <label key={task.id} className={completed.has(task.id) ? "is-done" : ""}>
-                  <input type="checkbox" checked={completed.has(task.id)} onChange={(e) => onToggle(task.id, e.target.checked)} />
-                  <span className="evo-check"><Check size={13} /></span>
-                  <span>{task.label}</span>
-                </label>
-              ))}
-            </section>
-          ))}
-        </div>
-
-        <DayCareerBlocks day={day} ctx={ctx} completed={completed} copiedId={copiedId} onToggle={onToggle} onCopy={onCopy} track={track} taskPrefix={taskPrefix} />
-      </div>
+      <DayBodyContent
+        day={day}
+        ctx={ctx}
+        completed={completed}
+        copiedId={copiedId}
+        onToggle={onToggle}
+        onCopy={onCopy}
+        track={track}
+        taskPrefix={taskPrefix}
+      />
     </details>
   );
+}
+
+function useLiveToday(initialToday: string) {
+  const [liveToday, setLiveToday] = useState(initialToday);
+  useEffect(() => {
+    const checkDateRollover = () => {
+      const nextToday = getSaoPauloTodayIso();
+      setLiveToday((current) => (current === nextToday ? current : nextToday));
+    };
+    const frame = window.requestAnimationFrame(checkDateRollover);
+    const timer = window.setInterval(checkDateRollover, 60_000);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.clearInterval(timer);
+    };
+  }, []);
+  return liveToday;
 }
 
 export function RoadmapBoard({
@@ -266,10 +182,31 @@ export function RoadmapBoard({
   taskPrefix?: string;
 }) {
   const [completed, setCompleted] = useState(() => new Set(initialCompleted));
+  const liveToday = useLiveToday(today);
+  const initialFocus = resolveTodayDayIndex(roadmap.days, today, completed);
+  const [selectedIndex, setSelectedIndex] = useState(initialFocus.index);
+  const [jumpedDayId, setJumpedDayId] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
+  const prevTodayRef = useRef({ iso: today, index: initialFocus.index });
+
+  const { index: todayIndex, isExactToday } = resolveTodayDayIndex(roadmap.days, liveToday, completed);
   const { total: taskCount, done: doneCount } = countRoadmapTasks(roadmap, completed, taskPrefix);
   const currentDay = findCurrentDay(roadmap, completed);
+  const safeSelectedIndex = Math.min(Math.max(selectedIndex, 0), Math.max(0, roadmap.days.length - 1));
+  const featuredDay = roadmap.days[safeSelectedIndex];
+
+  useEffect(() => {
+    if (prevTodayRef.current.iso !== liveToday) {
+      const previousIndex = prevTodayRef.current.index;
+      prevTodayRef.current = { iso: liveToday, index: todayIndex };
+      const frame = window.requestAnimationFrame(() => {
+        setSelectedIndex((current) => (current === previousIndex ? todayIndex : current));
+      });
+      return () => window.cancelAnimationFrame(frame);
+    }
+    return undefined;
+  }, [liveToday, todayIndex]);
 
   useEffect(() => {
     if (!localStorageKey) return;
@@ -318,6 +255,15 @@ export function RoadmapBoard({
     });
   };
 
+  const jumpToDay = (dayId: string) => {
+    const target = document.getElementById(`roadmap-day-${dayId}`) as HTMLDetailsElement | null;
+    if (!target) return;
+    target.open = true;
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    setJumpedDayId(dayId);
+    window.setTimeout(() => setJumpedDayId((prev) => (prev === dayId ? null : prev)), 2200);
+  };
+
   return (
     <div className={`evo-roadmap${pending ? " is-saving" : ""}`}>
       <div className="evo-roadmap-summary">
@@ -326,14 +272,40 @@ export function RoadmapBoard({
         <small>Dia atual do plano: {currentDay ? `Dia ${String(currentDay.dayNumber).padStart(2, "0")} · ${currentDay.date}` : "concluído"}</small>
       </div>
 
+      {featuredDay ? (
+        <RoadmapFeaturedDay
+          day={featuredDay}
+          ctx={getDayCareerContext(roadmap, featuredDay, taskPrefix)}
+          selectedIndex={safeSelectedIndex}
+          todayIndex={todayIndex}
+          totalDays={roadmap.days.length}
+          isExactToday={isExactToday}
+          completed={completed}
+          copiedId={copiedId}
+          onPrev={() => setSelectedIndex((idx) => Math.max(0, idx - 1))}
+          onNext={() => setSelectedIndex((idx) => Math.min(roadmap.days.length - 1, idx + 1))}
+          onToday={() => setSelectedIndex(todayIndex)}
+          onJumpToDay={() => jumpToDay(featuredDay.id)}
+          onToggle={toggle}
+          onCopy={copyText}
+          track={track}
+          taskPrefix={taskPrefix}
+        />
+      ) : null}
+
+      <div className="evo-roadmap-list-head">
+        <span>TODOS OS DIAS DO CALENDÁRIO ({roadmap.days.length})</span>
+        <small>Clique em qualquer dia para abrir ou use &ldquo;Ir para esse dia&rdquo; acima.</small>
+      </div>
+
       <div className="evo-roadmap-days">
         {roadmap.days.map((day) => (
           <DayCard
             key={day.id}
             day={day}
             roadmap={roadmap}
-            today={today}
             isCurrent={currentDay?.id === day.id}
+            isJumped={jumpedDayId === day.id}
             completed={completed}
             copiedId={copiedId}
             onToggle={toggle}

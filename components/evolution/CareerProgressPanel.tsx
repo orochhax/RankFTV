@@ -36,7 +36,7 @@ export function CareerProgressPanel({ milestones, skills, storageKey }: { milest
 
   return <>
     <section className="evo-section">
-      <details className="evo-collapsible-section" open>
+      <details className="evo-collapsible-section">
         <summary className="evo-collapsible-summary">
           <span className="evo-collapsible-title"><span className="evo-eyebrow">LINKEDIN SEM EXAGERO</span><strong>Evolução honesta do título e do Sobre (Bio)</strong></span>
           <span className="evo-collapsible-action">{milestones.length} etapas <ChevronDown size={18} /></span>
@@ -46,7 +46,7 @@ export function CareerProgressPanel({ milestones, skills, storageKey }: { milest
           <header><span>{milestone.afterDay === 0 ? "Aplicar hoje (Marco 0)" : `Após o dia ${milestone.afterDay}`}</span><button type="button" onClick={() => titles.toggle(milestone.id)}><Check size={14} />{titles.confirmed.includes(milestone.id) ? "Confirmado" : "Confirmar"}</button></header>
           <h3>{milestone.title}</h3><p>{milestone.rationale}</p>
           <div><strong>Título: {milestone.linkedinTitle}</strong><button type="button" onClick={() => copy(milestone.id, milestone.linkedinTitle)}><Copy size={14} />{copied === milestone.id ? "Copiado" : "Copiar título"}</button></div>
-          {milestone.linkedinAbout ? <div style={{ marginTop: "0.5rem" }}><strong>Sobre: {milestone.linkedinAbout}</strong><button type="button" onClick={() => copy(`${milestone.id}-about`, milestone.linkedinAbout!)}><Copy size={14} />{copied === `${milestone.id}-about` ? "Copiado" : "Copiar Sobre"}</button></div> : null}
+          {milestone.linkedinAbout ? <div style={{ marginTop: "0.5rem" }}><strong>Sobre: {milestone.linkedinAbout}</strong><button type="button" onClick={() => copy(`${milestone.id}-about`, milestone.linkedinAbout ?? "")}><Copy size={14} />{copied === `${milestone.id}-about` ? "Copiado" : "Copiar Sobre"}</button></div> : null}
         </article>)}</div>
       </details>
     </section>

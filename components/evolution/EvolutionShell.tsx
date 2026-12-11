@@ -1,8 +1,10 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Activity, BarChart3, BrainCircuit, BriefcaseBusiness, Clapperboard, Database, Dumbbell, House, LayoutGrid, Library, ListChecks, Menu, Radar, Settings, Sparkles, Trophy, UserRound, UsersRound } from "lucide-react";
+import { EVO_THEME_EVENT, readStoredEvolutionTheme, type EvolutionTheme } from "./EvolutionThemeToggle";
 
 const base = "/admin/evolucao";
 const navigation = [
@@ -40,9 +42,26 @@ export function EvolutionShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const trackSuffix = searchParams.get("track") === "cyber" ? "?track=cyber" : "";
+  const [theme, setTheme] = useState<EvolutionTheme>("light");
+
+  useEffect(() => {
+    const sync = () => setTheme(readStoredEvolutionTheme());
+    const frame = window.requestAnimationFrame(sync);
+    const onThemeChange = (event: Event) => {
+      const next = (event as CustomEvent<EvolutionTheme>).detail;
+      if (next === "dark" || next === "light") setTheme(next);
+    };
+    window.addEventListener(EVO_THEME_EVENT, onThemeChange);
+    window.addEventListener("storage", sync);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener(EVO_THEME_EVENT, onThemeChange);
+      window.removeEventListener("storage", sync);
+    };
+  }, []);
 
   return (
-    <div className="evo-shell">
+    <div className="evo-shell" data-evo-theme={theme}>
       <aside className="evo-sidebar">
         <Link className="evo-brand" href={base}>
           <span><Activity size={20} /></span>
