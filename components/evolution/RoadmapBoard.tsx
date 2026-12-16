@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState, useTransition } from "react";
 import { Clock3 } from "lucide-react";
-import { getSaoPauloTodayIso, resolveTodayDayIndex } from "@/lib/evolution/roadmap-focus";
+import { findOverdueDays, getSaoPauloTodayIso, resolveInitialFocusIndex, resolveTodayDayIndex } from "@/lib/evolution/roadmap-focus";
 import type { RoadmapDay, RoadmapJobMilestone, RoadmapSnapshot } from "@/lib/evolution/types";
 import type { EvolutionTrackId } from "@/lib/evolution/tracks";
-import { DayBodyContent, DaySummaryBadges, RoadmapFeaturedDay, type DayCareerContext } from "./RoadmapFeaturedDay";
+import { DayBodyContent, DaySummaryBadges, OverdueDaysBanner, RoadmapFeaturedDay, type DayCareerContext } from "./RoadmapFeaturedDay";
 
 function getActiveJobStage(roadmap: RoadmapSnapshot, dayNumber: number): RoadmapJobMilestone | null {
   const stages = roadmap.jobMilestones ?? [];
@@ -92,6 +92,7 @@ function DayCard({
   roadmap,
   isCurrent,
   isJumped,
+  overdueRemaining,
   completed,
   copiedId,
   onToggle,
@@ -103,6 +104,7 @@ function DayCard({
   roadmap: RoadmapSnapshot;
   isCurrent: boolean;
   isJumped: boolean;
+  overdueRemaining: number;
   completed: Set<string>;
   copiedId: string | null;
   onToggle: (id: string, checked: boolean) => void;
@@ -115,18 +117,19 @@ function DayCard({
   const totalDayTasks = studyTasks.length + ctx.careerTaskIds.length;
   const doneDayTasks = studyTasks.filter((t) => completed.has(t.id)).length
     + ctx.careerTaskIds.filter((id) => completed.has(id)).length;
+  const isCompleted = totalDayTasks > 0 && doneDayTasks === totalDayTasks;
 
   return (
     <details
       id={`roadmap-day-${day.id}`}
-      className={`${isCurrent ? "is-current" : ""}${day.kind === "project" ? " is-project" : ""}${isJumped ? " is-jumped" : ""}`}
+      className={`${isCurrent ? "is-current" : ""}${day.kind === "project" ? " is-project" : ""}${overdueRemaining > 0 ? " is-overdue" : ""}${isCompleted ? " is-completed-day" : ""}${isJumped ? " is-jumped" : ""}`}
     >
       <summary>
         <span className="evo-day-number">{String(day.dayNumber).padStart(2, "0")}</span>
         <div className="evo-day-summary-main">
           <div className="evo-day-title-row">
             <strong>{day.date} · {day.weekday}</strong>
-            <DaySummaryBadges day={day} ctx={ctx} />
+            <DaySummaryBadges day={day} ctx={ctx} overdueRemaining={overdueRemaining} isCompleted={isCompleted} />
           </div>
           <small><Clock3 size={13} /> {Math.floor(day.plannedMinutes / 60)}h{String(day.plannedMinutes % 60).padStart(2, "0")} planejadas · {day.phaseTitle}</small>
         </div>
@@ -164,49 +167,13 @@ function useLiveToday(initialToday: string) {
   return liveToday;
 }
 
-export function RoadmapBoard({
-  roadmap,
-  initialCompleted,
-  today,
-  onToggle,
-  localStorageKey,
-  track = "ai",
-  taskPrefix = "",
-}: {
-  roadmap: RoadmapSnapshot;
-  initialCompleted: string[];
-  today: string;
-  onToggle?: (taskId: string, completed: boolean) => Promise<void>;
-  localStorageKey?: string;
-  track?: EvolutionTrackId;
-  taskPrefix?: string;
-}) {
+function useCompletedTasks(
+  initialCompleted: string[],
+  onToggle?: (taskId: string, completed: boolean) => Promise<void>,
+  localStorageKey?: string,
+) {
   const [completed, setCompleted] = useState(() => new Set(initialCompleted));
-  const liveToday = useLiveToday(today);
-  const initialFocus = resolveTodayDayIndex(roadmap.days, today, completed);
-  const [selectedIndex, setSelectedIndex] = useState(initialFocus.index);
-  const [jumpedDayId, setJumpedDayId] = useState<string | null>(null);
-  const [copiedId, setCopiedId] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
-  const prevTodayRef = useRef({ iso: today, index: initialFocus.index });
-
-  const { index: todayIndex, isExactToday } = resolveTodayDayIndex(roadmap.days, liveToday, completed);
-  const { total: taskCount, done: doneCount } = countRoadmapTasks(roadmap, completed, taskPrefix);
-  const currentDay = findCurrentDay(roadmap, completed);
-  const safeSelectedIndex = Math.min(Math.max(selectedIndex, 0), Math.max(0, roadmap.days.length - 1));
-  const featuredDay = roadmap.days[safeSelectedIndex];
-
-  useEffect(() => {
-    if (prevTodayRef.current.iso !== liveToday) {
-      const previousIndex = prevTodayRef.current.index;
-      prevTodayRef.current = { iso: liveToday, index: todayIndex };
-      const frame = window.requestAnimationFrame(() => {
-        setSelectedIndex((current) => (current === previousIndex ? todayIndex : current));
-      });
-      return () => window.cancelAnimationFrame(frame);
-    }
-    return undefined;
-  }, [liveToday, todayIndex]);
 
   useEffect(() => {
     if (!localStorageKey) return;
@@ -223,16 +190,6 @@ export function RoadmapBoard({
     }
     return () => window.cancelAnimationFrame(frame);
   }, [localStorageKey]);
-
-  const copyText = async (id: string, value: string) => {
-    try {
-      await navigator.clipboard.writeText(value);
-      setCopiedId(id);
-      window.setTimeout(() => setCopiedId((prev) => (prev === id ? null : prev)), 1600);
-    } catch {
-      // Ignora erro de permissão de clipboard.
-    }
-  };
 
   const toggle = (taskId: string, checked: boolean) => {
     setCompleted((previous) => {
@@ -255,6 +212,69 @@ export function RoadmapBoard({
     });
   };
 
+  return { completed, pending, toggle };
+}
+
+export function RoadmapBoard({
+  roadmap,
+  initialCompleted,
+  today,
+  onToggle,
+  localStorageKey,
+  track = "ai",
+  taskPrefix = "",
+}: {
+  roadmap: RoadmapSnapshot;
+  initialCompleted: string[];
+  today: string;
+  onToggle?: (taskId: string, completed: boolean) => Promise<void>;
+  localStorageKey?: string;
+  track?: EvolutionTrackId;
+  taskPrefix?: string;
+}) {
+  const { completed, pending, toggle } = useCompletedTasks(initialCompleted, onToggle, localStorageKey);
+  const liveToday = useLiveToday(today);
+  const extraIds = (day: RoadmapDay) => getDayCareerContext(roadmap, day, taskPrefix).careerTaskIds;
+  const overdueDays = findOverdueDays(roadmap.days, liveToday, completed, extraIds);
+  const overdueByDayId = new Map(overdueDays.map((item) => [item.day.id, item.remainingTasks]));
+  const { index: todayIndex, isExactToday } = resolveTodayDayIndex(roadmap.days, liveToday, completed);
+
+  const [selectedIndex, setSelectedIndex] = useState(() => {
+    const initialSet = new Set(initialCompleted);
+    const initialOverdue = findOverdueDays(roadmap.days, today, initialSet, extraIds);
+    return resolveInitialFocusIndex(roadmap.days, today, initialSet, initialOverdue);
+  });
+  const [jumpedDayId, setJumpedDayId] = useState<string | null>(null);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const prevTodayRef = useRef({ iso: today, index: todayIndex });
+
+  const { total: taskCount, done: doneCount } = countRoadmapTasks(roadmap, completed, taskPrefix);
+  const currentDay = findCurrentDay(roadmap, completed);
+  const safeSelectedIndex = Math.min(Math.max(selectedIndex, 0), Math.max(0, roadmap.days.length - 1));
+  const featuredDay = roadmap.days[safeSelectedIndex];
+
+  useEffect(() => {
+    if (prevTodayRef.current.iso !== liveToday) {
+      const previousIndex = prevTodayRef.current.index;
+      prevTodayRef.current = { iso: liveToday, index: todayIndex };
+      const frame = window.requestAnimationFrame(() => {
+        setSelectedIndex((current) => (current === previousIndex ? todayIndex : current));
+      });
+      return () => window.cancelAnimationFrame(frame);
+    }
+    return undefined;
+  }, [liveToday, todayIndex]);
+
+  const copyText = async (id: string, value: string) => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopiedId(id);
+      window.setTimeout(() => setCopiedId((prev) => (prev === id ? null : prev)), 1600);
+    } catch {
+      // Ignora erro de permissão de clipboard.
+    }
+  };
+
   const jumpToDay = (dayId: string) => {
     const target = document.getElementById(`roadmap-day-${dayId}`) as HTMLDetailsElement | null;
     if (!target) return;
@@ -272,6 +292,13 @@ export function RoadmapBoard({
         <small>Dia atual do plano: {currentDay ? `Dia ${String(currentDay.dayNumber).padStart(2, "0")} · ${currentDay.date}` : "concluído"}</small>
       </div>
 
+      <OverdueDaysBanner
+        overdueDays={overdueDays}
+        selectedIndex={safeSelectedIndex}
+        onSelectDay={setSelectedIndex}
+        onGoToday={() => setSelectedIndex(todayIndex)}
+      />
+
       {featuredDay ? (
         <RoadmapFeaturedDay
           day={featuredDay}
@@ -280,6 +307,7 @@ export function RoadmapBoard({
           todayIndex={todayIndex}
           totalDays={roadmap.days.length}
           isExactToday={isExactToday}
+          overdueRemaining={overdueByDayId.get(featuredDay.id) ?? 0}
           completed={completed}
           copiedId={copiedId}
           onPrev={() => setSelectedIndex((idx) => Math.max(0, idx - 1))}
@@ -306,6 +334,7 @@ export function RoadmapBoard({
             roadmap={roadmap}
             isCurrent={currentDay?.id === day.id}
             isJumped={jumpedDayId === day.id}
+            overdueRemaining={overdueByDayId.get(day.id) ?? 0}
             completed={completed}
             copiedId={copiedId}
             onToggle={toggle}

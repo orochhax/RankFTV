@@ -2052,3 +2052,201 @@
 }
 .evo-shell[data-evo-theme="dark"] .evo-freelance-checklist label { color: #dbe6f5; }
 .evo-shell[data-evo-theme="dark"] .evo-freelance-ladder summary em { color: #fdba74; }
+
+/* ==========================================================================
+   ALERTA DE DIAS ATRASADOS & PENDÊNCIAS (Opção B: Pagar Dívida Primeiro)
+   ========================================================================== */
+.evo-overdue-banner {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 1px solid #f5b8a8;
+  border-left: 4px solid #dc4a38;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fff6f4 0%, #fffaf2 100%);
+  display: grid;
+  gap: 12px;
+  box-shadow: 0 10px 26px rgba(185, 28, 28, 0.08);
+}
+.evo-overdue-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.evo-overdue-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: #991b1b;
+}
+.evo-overdue-title svg { flex: 0 0 auto; margin-top: 2px; color: #dc2626; }
+.evo-overdue-title div { display: grid; gap: 3px; }
+.evo-overdue-title strong { font-size: 13px; color: #7f1d1d; }
+.evo-overdue-title small { font-size: 11px; color: #9a3412; }
+.evo-overdue-cta {
+  padding: 8px 13px;
+  border: 1px solid #dc2626;
+  border-radius: 9px;
+  background: #dc2626;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color .15s ease;
+}
+.evo-overdue-cta:hover { background: #b91c1c; }
+.evo-overdue-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.evo-overdue-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid #f0b5a4;
+  border-radius: 9px;
+  background: #fff;
+  color: #7f1d1d;
+  font-size: 11px;
+  cursor: pointer;
+  transition: border-color .14s ease, background-color .14s ease, transform .14s ease;
+}
+.evo-overdue-chip:hover { border-color: #dc2626; background: #fff1ee; transform: translateY(-1px); }
+.evo-overdue-chip strong { font-weight: 800; }
+.evo-overdue-chip span { color: #9a3412; font-weight: 600; }
+.evo-overdue-chip em {
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #fee2e2;
+  color: #991b1b;
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 800;
+}
+.evo-overdue-chip.is-active {
+  border-color: #dc2626;
+  background: #fee2e2;
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.16);
+}
+
+.evo-featured-day.is-overdue,
+.evo-page.is-cyber-track .evo-featured-day.is-overdue {
+  border-color: #ef6c57;
+  background: linear-gradient(160deg, #ffffff 0%, #fff6f4 100%);
+  box-shadow: 0 14px 36px rgba(220, 38, 38, 0.13);
+}
+.evo-featured-pill.is-overdue,
+.evo-page.is-cyber-track .evo-featured-pill.is-overdue {
+  color: #fff;
+  background: #dc2626;
+  border-color: #dc2626;
+}
+.evo-featured-pill.is-done,
+.evo-page.is-cyber-track .evo-featured-pill.is-done {
+  color: #fff;
+  background: #147a55;
+  border-color: #147a55;
+}
+.evo-badge.is-overdue {
+  color: #991b1b;
+  background: #fee2e2;
+  border: 1px solid #fca5a5;
+}
+.evo-badge.is-done {
+  color: #147451;
+  background: #e6f7ef;
+  border: 1px solid #9ddbc5;
+}
+.evo-roadmap-days details.is-overdue {
+  border-color: #f3b5a7;
+  border-left: 4px solid #dc4a38;
+  background: #fffaf9;
+}
+.evo-roadmap-days details.is-overdue .evo-day-number {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+.evo-roadmap-days details.is-completed-day .evo-day-number {
+  color: #147451;
+  background: #e6f7ef;
+}
+
+/* Modo Noturno — Alerta de Atrasos e Selos */
+.evo-shell[data-evo-theme="dark"] .evo-overdue-banner {
+  background: linear-gradient(135deg, #2d181c 0%, #2a1f16 100%);
+  border-color: #7f2d36;
+  border-left-color: #f87171;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+}
+.evo-shell[data-evo-theme="dark"] .evo-overdue-title svg { color: #f87171; }
+.evo-shell[data-evo-theme="dark"] .evo-overdue-title strong { color: #fecaca; }
+.evo-shell[data-evo-theme="dark"] .evo-overdue-title small { color: #fdba74; }
+.evo-shell[data-evo-theme="dark"] .evo-overdue-cta {
+  background: #dc2626;
+  border-color: #f87171;
+  color: #fff;
+}
+.evo-shell[data-evo-theme="dark"] .evo-overdue-cta:hover { background: #ef4444; }
+.evo-shell[data-evo-theme="dark"] .evo-overdue-chip {
+  background: #1e151a;
+  border-color: #7c303a;
+  color: #fecaca;
+}
+.evo-shell[data-evo-theme="dark"] .evo-overdue-chip span { color: #fdba74; }
+.evo-shell[data-evo-theme="dark"] .evo-overdue-chip em {
+  background: #471c23;
+  color: #fca5a5;
+}
+.evo-shell[data-evo-theme="dark"] .evo-overdue-chip:hover {
+  background: #2f1a20;
+  border-color: #f87171;
+}
+.evo-shell[data-evo-theme="dark"] .evo-overdue-chip.is-active {
+  background: #3d1c22;
+  border-color: #f87171;
+  box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.25);
+}
+.evo-shell[data-evo-theme="dark"] .evo-featured-day.is-overdue,
+.evo-shell[data-evo-theme="dark"] .evo-page.is-cyber-track .evo-featured-day.is-overdue {
+  border-color: #e05252;
+  background: linear-gradient(155deg, #2d1a20 0%, #1d1a26 100%);
+}
+.evo-shell[data-evo-theme="dark"] .evo-featured-pill.is-overdue,
+.evo-shell[data-evo-theme="dark"] .evo-page.is-cyber-track .evo-featured-pill.is-overdue {
+  background: #dc2626;
+  border-color: #f87171;
+  color: #fff;
+}
+.evo-shell[data-evo-theme="dark"] .evo-featured-pill.is-done,
+.evo-shell[data-evo-theme="dark"] .evo-page.is-cyber-track .evo-featured-pill.is-done {
+  background: #10b981;
+  border-color: #34d399;
+  color: #052218;
+}
+.evo-shell[data-evo-theme="dark"] .evo-badge.is-overdue {
+  color: #fca5a5;
+  background: #3a1920;
+  border-color: #993543;
+}
+.evo-shell[data-evo-theme="dark"] .evo-badge.is-done {
+  color: #6ee7b7;
+  background: #133126;
+  border-color: #217053;
+}
+.evo-shell[data-evo-theme="dark"] .evo-roadmap-days details.is-overdue {
+  background: #251920;
+  border-color: #702d38;
+  border-left-color: #f87171;
+}
+.evo-shell[data-evo-theme="dark"] .evo-roadmap-days details.is-overdue .evo-day-number {
+  background: #421c24;
+  color: #fca5a5;
+}
+.evo-shell[data-evo-theme="dark"] .evo-roadmap-days details.is-completed-day .evo-day-number {
+  background: #133126;
+  color: #6ee7b7;
+}
