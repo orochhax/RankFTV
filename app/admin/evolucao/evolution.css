@@ -2250,3 +2250,216 @@
   background: #133126;
   color: #6ee7b7;
 }
+
+/* Guia PDF Principal vs. Apoio Opcional na Udemy */
+.evo-badge.is-pdf {
+  color: #065f46;
+  background: #d1fae5;
+  border: 1px solid #6ee7b7;
+}
+.evo-badge.is-pdf-lab {
+  color: #92400e;
+  background: #fef3c7;
+  border: 1px solid #fcd34d;
+}
+.evo-study-guide-wrap {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.evo-study-guide-primary {
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border: 1px solid #86d8be;
+  border-left: 4px solid #0f766e;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ecfdf5 0%, #f0f9ff 100%);
+}
+.evo-study-guide-main {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.evo-study-guide-kicker-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.evo-study-guide-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #0f766e;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: .06em;
+}
+.evo-study-guide-pill.is-lab {
+  background: #b45309;
+  color: #fff;
+}
+.evo-study-guide-primary h3 {
+  margin: 2px 0 0;
+  color: #0b2421;
+  font-size: 13.5px;
+  letter-spacing: -.01em;
+  text-transform: none;
+}
+.evo-study-guide-primary p {
+  margin: 0;
+  color: #165e53;
+  font-size: 11px;
+  font-weight: 650;
+}
+.evo-study-guide-primary small {
+  color: #4f6b66;
+  font-size: 10px;
+}
+.evo-study-guide-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+.evo-study-guide-btn {
+  padding: 8px 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 9px;
+  background: #0f766e;
+  border: 1px solid #0f766e;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.evo-study-guide-btn:hover { background: #0d5e57; }
+.evo-study-guide-dl {
+  padding: 5px 10px;
+  text-align: center;
+  border-radius: 8px;
+  border: 1px solid #9ad3c3;
+  background: #fff;
+  color: #0f6259;
+  font-size: 10px;
+  font-weight: 750;
+  text-decoration: none;
+}
+.evo-study-guide-dl:hover { background: #e6f7f1; }
+.evo-study-guide-secondary {
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 9px;
+  background: #f8fafc;
+  font-size: 11px;
+  color: #475569;
+}
+.evo-study-guide-secondary-info {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.evo-study-guide-secondary-info svg {
+  flex: 0 0 auto;
+  color: #64748b;
+}
+.evo-study-guide-secondary-info strong { color: #334155; }
+.evo-study-guide-secondary a {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: #fff;
+  color: #334155;
+  font-size: 10px;
+  font-weight: 750;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.evo-study-guide-secondary a:hover {
+  border-color: #0f766e;
+  color: #0f766e;
+}
+@media (max-width: 720px) {
+  .evo-study-guide-primary, .evo-study-guide-secondary {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .evo-study-guide-actions {
+    width: 100%;
+    flex-direction: row;
+  }
+}
+
+/* Modo Noturno — Guia PDF Principal & Apoio Udemy */
+.evo-shell[data-evo-theme="dark"] .evo-badge.is-pdf {
+  color: #6ee7b7;
+  background: #103328;
+  border-color: #1f7a5c;
+}
+.evo-shell[data-evo-theme="dark"] .evo-badge.is-pdf-lab {
+  color: #fde68a;
+  background: #3b2610;
+  border-color: #b45309;
+}
+.evo-shell[data-evo-theme="dark"] .evo-study-guide-primary {
+  background: linear-gradient(135deg, #102a27 0%, #152438 100%);
+  border-color: #1f6f61;
+  border-left-color: #34d399;
+}
+.evo-shell[data-evo-theme="dark"] .evo-study-guide-pill {
+  background: #10b981;
+  color: #04221a;
+}
+.evo-shell[data-evo-theme="dark"] .evo-study-guide-pill.is-lab {
+  background: #f59e0b;
+  color: #291502;
+}
+.evo-shell[data-evo-theme="dark"] .evo-study-guide-primary h3 { color: #ecfdf5; }
+.evo-shell[data-evo-theme="dark"] .evo-study-guide-primary p { color: #6ee7b7; }
+.evo-shell[data-evo-theme="dark"] .evo-study-guide-primary small { color: #94a3b8; }
+.evo-shell[data-evo-theme="dark"] .evo-study-guide-btn {
+  background: #10b981;
+  border-color: #34d399;
+  color: #04221a;
+}
+.evo-shell[data-evo-theme="dark"] .evo-study-guide-btn:hover { background: #34d399; }
+.evo-shell[data-evo-theme="dark"] .evo-study-guide-dl {
+  background: #13222b;
+  border-color: #2c665d;
+  color: #a7f3d0;
+}
+.evo-shell[data-evo-theme="dark"] .evo-study-guide-dl:hover { background: #19313a; }
+.evo-shell[data-evo-theme="dark"] .evo-study-guide-secondary {
+  background: #18202f;
+  border-color: #334155;
+  color: #94a3b8;
+}
+.evo-shell[data-evo-theme="dark"] .evo-study-guide-secondary-info strong { color: #cbd5e1; }
+.evo-shell[data-evo-theme="dark"] .evo-study-guide-secondary a {
+  background: #1e293b;
+  border-color: #475569;
+  color: #cbd5e1;
+}
+.evo-shell[data-evo-theme="dark"] .evo-study-guide-secondary a:hover {
+  border-color: #34d399;
+  color: #6ee7b7;
+}

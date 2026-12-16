@@ -254,3 +254,18 @@ test("findOverdueDays e resolveInitialFocusIndex (Opção B) detectam atrasos e 
   const sundayOverdue = findOverdueDays(cyberSnapshot.days, "2026-12-13", doneFirst3);
   assert.equal(sundayOverdue.length, 0);
 });
+
+test("trilha Cyber: todos os guias PDF (studyGuide) existem em public/ com link direto da 1ª aula", () => {
+  const cyberSnapshot = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), "data/evolution/roadmap-cyber.json"), "utf8")) as RoadmapSnapshot;
+  const guidedDays = cyberSnapshot.days.filter((d) => Boolean(d.studyGuide));
+  assert.ok(guidedDays.length >= 4, "esperava ao menos 4 dias com guia PDF (Dias 05–08)");
+  for (const day of guidedDays) {
+    const guide = day.studyGuide;
+    assert.ok(guide, `studyGuide ausente no Dia ${day.dayNumber}`);
+    assert.ok(guide.pdfHref.startsWith("/evolution/cyber-guides/"), `href inválido no Dia ${day.dayNumber}`);
+    const diskPath = path.resolve(process.cwd(), "public", guide.pdfHref.replace(/^\/+/, ""));
+    assert.ok(fs.existsSync(diskPath), `PDF ausente em public/: ${guide.pdfHref}`);
+    assert.ok(fs.statSync(diskPath).size > 20_000, `PDF vazio ou corrompido: ${guide.pdfHref}`);
+    assert.match(guide.udemyFirstLectureUrl, /^https:\/\/www\.udemy\.com\/course\/.+\/learn\/lecture\/\d+$/);
+  }
+});

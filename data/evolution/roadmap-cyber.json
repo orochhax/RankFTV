@@ -1723,7 +1723,18 @@
           ],
           "durationSource": "estimativa"
         }
-      ]
+      ],
+      "studyGuide": {
+        "mode": "pdf",
+        "title": "Protocolos de E-mail (SMTP, POP3 e IMAP) & Defesa Contra Spoofing (Parte 2 · Aulas 41–43)",
+        "pdfHref": "/evolution/cyber-guides/Dia-05_2026-12-14_Email-SMTP-POP3-IMAP.pdf",
+        "localFileName": "Dia-05_2026-12-14_Email-SMTP-POP3-IMAP.pdf",
+        "readingMinutes": 18,
+        "questionCount": 6,
+        "hasLab": false,
+        "udemySummary": "Aulas 41, 42 e 43 (SMTP + Wireshark + POP3/IMAP) — Redes TCP/IP",
+        "udemyFirstLectureUrl": "https://www.udemy.com/course/tcpip-wireshark/learn/lecture/48648763"
+      }
     },
     {
       "id": "cyber-dia-006",
@@ -1910,7 +1921,18 @@
           ],
           "durationSource": "estimativa"
         }
-      ]
+      ],
+      "studyGuide": {
+        "mode": "pdf",
+        "title": "Introdução à Camada 4 (Transporte): TCP vs. UDP, CDN e Amplificação DDoS",
+        "pdfHref": "/evolution/cyber-guides/Dia-06_2026-12-15_Camada4-TCP-vs-UDP-e-DDoS.pdf",
+        "localFileName": "Dia-06_2026-12-15_Camada4-TCP-vs-UDP-e-DDoS.pdf",
+        "readingMinutes": 18,
+        "questionCount": 6,
+        "hasLab": false,
+        "udemySummary": "Aulas 44 a 49 (POP3/IMAP Wireshark + Intro Camada 4 TCP/UDP) — Redes TCP/IP",
+        "udemyFirstLectureUrl": "https://www.udemy.com/course/tcpip-wireshark/learn/lecture/48648913"
+      }
     },
     {
       "id": "cyber-dia-007",
@@ -2092,7 +2114,18 @@
           ],
           "durationSource": "catalogo"
         }
-      ]
+      ],
+      "studyGuide": {
+        "mode": "pdf",
+        "title": "Camada 4: Portas IANA, Comando NETSTAT, Cabeçalho TCP, Flags & Three-Way Handshake",
+        "pdfHref": "/evolution/cyber-guides/Dia-07_2026-12-16_Camada4-TCP-Portas-Netstat.pdf",
+        "localFileName": "Dia-07_2026-12-16_Camada4-TCP-Portas-Netstat.pdf",
+        "readingMinutes": 20,
+        "questionCount": 6,
+        "hasLab": false,
+        "udemySummary": "Aulas 50 a 56 (Portas IANA, NETSTAT, TCP Flags & Handshake) — Redes TCP/IP",
+        "udemyFirstLectureUrl": "https://www.udemy.com/course/tcpip-wireshark/learn/lecture/48684569"
+      }
     },
     {
       "id": "cyber-dia-008",
@@ -2301,7 +2334,18 @@
           ],
           "durationSource": "estimativa"
         }
-      ]
+      ],
+      "studyGuide": {
+        "mode": "pdf",
+        "title": "Fechamento Camada 4 (Windowing + UDP) + Laboratório Prático #1 (Wireshark/NETSTAT) + Início IPv4",
+        "pdfHref": "/evolution/cyber-guides/Dia-08_2026-12-17_Camada4-Lab1-Wireshark-e-Intro-IPv4.pdf",
+        "localFileName": "Dia-08_2026-12-17_Camada4-Lab1-Wireshark-e-Intro-IPv4.pdf",
+        "readingMinutes": 20,
+        "questionCount": 5,
+        "hasLab": true,
+        "udemySummary": "Aulas 57 a 63 + Quiz 7 (Janelamento TCP, UDP, Comparativo e Intro IPv4) — Redes TCP/IP",
+        "udemyFirstLectureUrl": "https://www.udemy.com/course/tcpip-wireshark/learn/lecture/48685297"
+      }
     },
     {
       "id": "cyber-dia-009",
