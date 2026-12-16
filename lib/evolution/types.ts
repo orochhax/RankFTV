@@ -64,6 +64,18 @@ export type RoadmapCourse = {
   durationSource?: "catalogo" | "estimativa";
 };
 
+export type RoadmapStudyGuide = {
+  mode: "pdf" | "video";
+  title: string;
+  pdfHref: string;
+  localFileName: string;
+  readingMinutes?: number;
+  questionCount?: number;
+  hasLab?: boolean;
+  udemySummary: string;
+  udemyFirstLectureUrl: string;
+};
+
 export type RoadmapDay = {
   id: string;
   dayNumber: number;
@@ -72,6 +84,7 @@ export type RoadmapDay = {
   plannedMinutes: number;
   sections: Array<{ title: string; tasks: RoadmapTask[] }>;
   courses: RoadmapCourse[];
+  studyGuide?: RoadmapStudyGuide;
   phaseId?: string;
   phaseTitle?: string;
   kind?: "study" | "project" | "linkedin" | "holiday";

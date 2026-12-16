@@ -7,6 +7,7 @@ import type { RoadmapBootcampChallenge, RoadmapCareerPost, RoadmapDay, RoadmapFr
 import { trackHref, type EvolutionTrackId } from "@/lib/evolution/tracks";
 import { FridayJobsBlock, JobMilestoneDayBlock, LinkedInDayBlock } from "./RoadmapCareerBlocks";
 import { BootcampChallengeBlock, FreelanceDayBlock } from "./RoadmapFreelanceBlock";
+import { RoadmapStudyGuideCard } from "./RoadmapStudyGuideCard";
 
 export type DayCareerContext = {
   bioUpdates: Array<{ id: string; afterDay: number; title: string; rationale: string; linkedinTitle: string; linkedinAbout?: string }>;
@@ -62,22 +63,13 @@ export function OverdueDaysBanner({
             <small>Clique em um dia abaixo para abrir direto no card principal e quitar sem rolar a página.</small>
           </div>
         </div>
-        <button
-          type="button"
-          className="evo-overdue-cta"
-          onClick={() => (viewingOldest ? onGoToday() : onSelectDay(oldest.index))}
-        >
+        <button type="button" className="evo-overdue-cta" onClick={() => (viewingOldest ? onGoToday() : onSelectDay(oldest.index))}>
           {viewingOldest ? "Pular para Hoje" : "Quitar mais antigo"}
         </button>
       </div>
       <div className="evo-overdue-chips">
         {overdueDays.map((item) => (
-          <button
-            key={item.day.id}
-            type="button"
-            className={`evo-overdue-chip${selectedIndex === item.index ? " is-active" : ""}`}
-            onClick={() => onSelectDay(item.index)}
-          >
+          <button key={item.day.id} type="button" className={`evo-overdue-chip${selectedIndex === item.index ? " is-active" : ""}`} onClick={() => onSelectDay(item.index)}>
             <strong>Dia {String(item.day.dayNumber).padStart(2, "0")}</strong>
             <span>{formatShortDate(item.day.date)}</span>
             <em>{item.doneTasks}/{item.totalTasks}</em>
@@ -106,6 +98,8 @@ export function DaySummaryBadges({
       ? { cls: "is-done", label: "Concluído" }
       : null;
   const entries: Array<[boolean, string, string]> = [
+    [Boolean(day.studyGuide?.hasLab), "is-pdf-lab", "PDF + Lab"],
+    [day.studyGuide?.mode === "pdf" && !day.studyGuide?.hasLab, "is-pdf", "Guia PDF"],
     [day.kind === "project", "is-project", "Projeto"],
     [ctx.bioUpdates.length > 0, "is-bio", "Bio/Sobre"],
     [ctx.skills.length > 0, "is-skill", `+${ctx.skills.length} ${skillLabel}`],
@@ -161,7 +155,9 @@ export function DayBodyContent({
           </div>
         ) : null}
 
-        {day.courses?.length ? (
+        {day.studyGuide ? (
+          <RoadmapStudyGuideCard guide={day.studyGuide} phaseTitle={day.phaseTitle} />
+        ) : day.courses?.length ? (
           <div className="evo-day-courses">
             {day.courses.map((course) => (
               <article key={course.id} className="evo-course-bar">
