@@ -847,9 +847,9 @@
         }
       ],
       "criteria": [
-        "Listar todas as portas expostas indevidamente e justificar por que cada uma é risco (ex.: banco MySQL 3306 aberto ao mundo).",
-        "Extrair dos logs os IPs de ataque de força bruta e propor as regras exatas de bloqueio + novo sshd_config endurecido.",
-        "Escrever resumo executivo de 6 linhas em linguagem simples explicando o incidente para o gestor leigo."
+        "Listar todas as portas expostas com classificação de risco (CVSS) e tática MITRE ATT&CK (ex.: brute-force T1110 e MySQL 3306 aberto ao mundo).",
+        "Extrair dos logs os IPs atacantes e propor regras UFW + sshd_config endurecido dentro de um mini-plano NIST SP 800-61 (Detecção -> Contenção -> Erradicação).",
+        "Escrever resumo executivo visual de 6 linhas em linguagem simples explicando o perigo e o ganho para o dono da clínica leigo."
       ]
     },
     {
@@ -904,9 +904,9 @@
         }
       ],
       "criteria": [
-        "Corrigir os 4 erros críticos do Terraform (RDS privado/criptografado, S3 privado, SG restrito e uso de variáveis/Secrets).",
+        "Corrigir os 4 erros críticos do Terraform (RDS privado/KMS, S3 privado, SG restrito e zero segredos fixos) + checar riscos OWASP Top 10.",
         "Refatorar o Dockerfile para multi-stage com usuário non-root e sem segredos embutidos na imagem.",
-        "Adicionar jobs de bloqueio no workflow GitHub Actions rodando Checkov e Trivy antes do deploy."
+        "Montar workflow GitHub Actions hardened (permissions: read, SHA pinning, OIDC keyless) rodando Gitleaks, Checkov e Trivy como gate obrigatório."
       ]
     },
     {
@@ -930,9 +930,9 @@
         }
       ],
       "criteria": [
-        "Script Python limpo usando json, datetime e funções modulares que identifica 100% dos riscos nos 2 arquivos sem quebrar.",
-        "Saída clara agrupada por severidade (CRÍTICO / ALTO / MÉDIO) + exportação de relatório resumido em JSON ou Markdown.",
-        "Saber explicar em voz alta por que cada achado (ex.: DeleteTrail ou Action:'*') representa risco real de invasão."
+        "Script Python modular usando json, datetime e funções limpas que detecta 100% dos riscos IAM/CloudTrail (e suporta alertas estilo GuardDuty/SIEM).",
+        "Mapear cada achado para CIS Benchmark, NIST CSF 2.0, ISO 27001 e LGPD + gerar saída visual legível por gestores leigos.",
+        "Saber explicar em voz alta por que cada achado (ex.: DeleteTrail ou Action:*) representa risco real de invasão e impacto no negócio."
       ]
     },
     {
@@ -956,9 +956,9 @@
         }
       ],
       "criteria": [
-        "Aplicar STRIDE simplificado listando pelo menos 5 ameaças concretas (incluindo vazamento de PII/Prompt Injection).",
-        "Emitir veredito estruturado ('Aprovado com Condições Bloqueantes') listando o que precisa ser corrigido antes do Go-Live.",
-        "Desenhar o fluxo seguro na AWS (WAF + ALB + subnets privadas + Secrets Manager + mascaramento de PII + CloudWatch)."
+        "Aplicar STRIDE + OWASP Top 10 for LLM (2025: LLM01 Prompt Injection, LLM02 PII, LLM05 Saída Insegura, LLM06 Excesso de Agência) listando controles concretos.",
+        "Emitir veredito ARB (Aprovado com Condições Bloqueantes) + 1 tabela enxuta de equivalência Multi-Cloud (AWS <-> Azure/GCP).",
+        "Desenhar o fluxo seguro AWS (CloudFront + WAF + ALB + subnets privadas + Secrets Manager + Bedrock Guardrails) explicável em 90s para um CEO leigo."
       ]
     }
   ],

@@ -1,0 +1,9 @@
+# Dependências intencionalmente desatualizadas para treino de SCA (Trivy FS / Dependabot) no Projeto C2
+# Missão: rodar 'trivy fs .' na esteira para detectar CVEs conhecidas e atualizar para versões seguras pinadas
+Flask==2.0.1
+Werkzeug==2.0.1
+Jinja2==3.0.1
+PyYAML==5.3.1
+requests==2.25.1
+cryptography==3.3.2
+urllib3==1.26.4
