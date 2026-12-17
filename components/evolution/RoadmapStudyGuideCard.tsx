@@ -28,9 +28,11 @@ export function RoadmapStudyGuideCard({
             <span className="evo-course-kicker">VIDEOAULA PRINCIPAL · {phaseTitle ?? "UDEMY"}</span>
             <h3>{guide.udemySummary}</h3>
           </div>
-          <a href={guide.udemyFirstLectureUrl} target="_blank" rel="noreferrer">
-            <PlayCircle size={13} /> Abrir 1ª aula <ExternalLink size={12} />
-          </a>
+          {guide.udemyFirstLectureUrl ? (
+            <a href={guide.udemyFirstLectureUrl} target="_blank" rel="noreferrer">
+              <PlayCircle size={13} /> Abrir 1ª aula <ExternalLink size={12} />
+            </a>
+          ) : null}
         </article>
 
         <div className="evo-study-guide-secondary">
@@ -78,17 +80,19 @@ export function RoadmapStudyGuideCard({
         </div>
       </article>
 
-      <div className="evo-study-guide-secondary">
-        <div className="evo-study-guide-secondary-info">
-          <PlayCircle size={14} />
-          <span>
-            <strong>Apoio opcional na Udemy:</strong> {guide.udemySummary}
-          </span>
+      {guide.udemyFirstLectureUrl ? (
+        <div className="evo-study-guide-secondary">
+          <div className="evo-study-guide-secondary-info">
+            <PlayCircle size={14} />
+            <span>
+              <strong>Apoio opcional na Udemy:</strong> {guide.udemySummary}
+            </span>
+          </div>
+          <a href={guide.udemyFirstLectureUrl} target="_blank" rel="noreferrer">
+            Abrir 1ª aula <ExternalLink size={11} />
+          </a>
         </div>
-        <a href={guide.udemyFirstLectureUrl} target="_blank" rel="noreferrer">
-          Abrir 1ª aula <ExternalLink size={11} />
-        </a>
-      </div>
+      ) : null}
     </div>
   );
 }

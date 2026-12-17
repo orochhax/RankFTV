@@ -73,7 +73,7 @@ export type RoadmapStudyGuide = {
   questionCount?: number;
   hasLab?: boolean;
   udemySummary: string;
-  udemyFirstLectureUrl: string;
+  udemyFirstLectureUrl?: string;
 };
 
 export type RoadmapDay = {
