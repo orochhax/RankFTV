@@ -186,9 +186,10 @@ test("trilha Cyber: 4 projetos Dupla Camada, 5 desafios, arquivos físicos e fre
   assert.equal(afterM1[0].status, "desbloqueado");
 });
 
-test("trilha Cyber: escala de dezembro (início 09/12, seg/ter máx 1h30, 1 dia fds) e jan+ seg-sex", () => {
+test("trilha Cyber: escala de dezembro (início 09/12, Dia 05 em 17/12, seg/ter livres, 1 dia fds) e jan+ seg-sex", () => {
   const cyberSnapshot = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), "data/evolution/roadmap-cyber.json"), "utf8")) as RoadmapSnapshot;
   assert.equal(cyberSnapshot.period.start, "2026-12-09");
+  assert.equal(cyberSnapshot.days[4].date, "2026-12-17");
   assert.ok(cyberSnapshot.days[0].sections[0].title.includes("Revisão Expressa"));
   assert.ok(cyberSnapshot.days[1].sections[0].tasks[0].label.startsWith("Aula 18:"));
   assert.ok(cyberSnapshot.days[1].sections[1].tasks[0].label.startsWith("Aula 24:"));
@@ -199,8 +200,10 @@ test("trilha Cyber: escala de dezembro (início 09/12, seg/ter máx 1h30, 1 dia 
     const [y, m, dNum] = day.date.split("-").map(Number);
     const dow = new Date(y, m - 1, dNum, 12).getDay();
     assert.notEqual(dow, 0, `Domingo não deve aparecer no calendário (${day.date})`);
-    const isDecMonTue = y === 2026 && m === 12 && (dow === 1 || dow === 2);
-    if (isDecMonTue) assert.ok(day.plannedMinutes <= 90, `Seg/Ter dez acima de 90min em ${day.date}: ${day.plannedMinutes}`);
+    if (y === 2026 && m === 12) {
+      assert.notEqual(dow, 1, `Segunda de dez/2026 deve ser folga (${day.date})`);
+      assert.notEqual(dow, 2, `Terça de dez/2026 deve ser folga (${day.date})`);
+    }
     if (y >= 2027) assert.notEqual(dow, 6, `Sábado após dez/2026 não deve aparecer (${day.date})`);
   }
 });
@@ -216,11 +219,11 @@ test("resolveTodayDayIndex foca o dia exato, respeita plantão sáb/dom de dez e
   assert.equal(sundayPending.isExactToday, true);
   assert.equal(cyberSnapshot.days[sundayPending.index].date, "2026-12-12");
 
-  // Domingo 13/12 com sábado 12/12 já concluído -> avança para segunda 14/12
+  // Domingo 13/12 com sábado 12/12 já concluído -> avança para o próximo dia ativo (17/12)
   const satTasks = new Set(cyberSnapshot.days[sundayPending.index].sections.flatMap((s) => s.tasks.map((t) => t.id)));
   const sundayDone = resolveTodayDayIndex(cyberSnapshot.days, "2026-12-13", satTasks);
   assert.equal(sundayDone.isExactToday, false);
-  assert.equal(cyberSnapshot.days[sundayDone.index].date, "2026-12-14");
+  assert.equal(cyberSnapshot.days[sundayDone.index].date, "2026-12-17");
 
   // Recesso de Natal 25/12 -> aponta para o próximo dia ativo (26/12)
   const holiday = resolveTodayDayIndex(cyberSnapshot.days, "2026-12-25");
@@ -230,22 +233,22 @@ test("resolveTodayDayIndex foca o dia exato, respeita plantão sáb/dom de dez e
 
 test("findOverdueDays e resolveInitialFocusIndex (Opção B) detectam atrasos e abrem no mais antigo", () => {
   const cyberSnapshot = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), "data/evolution/roadmap-cyber.json"), "utf8")) as RoadmapSnapshot;
-  // Dias 01 a 04 concluídos; Dias 05 (14/12) e 06 (15/12) pendentes; hoje = 16/12 (Dia 07)
+  // Dias 01 a 04 concluídos; Dias 05 (17/12) e 06 (18/12) pendentes; hoje = 19/12 (Dia 07)
   const doneFirst4 = new Set(
     cyberSnapshot.days.slice(0, 4).flatMap((d) => d.sections.flatMap((s) => s.tasks.map((t) => t.id))),
   );
-  const overdue = findOverdueDays(cyberSnapshot.days, "2026-12-16", doneFirst4);
-  assert.deepEqual(overdue.map((item) => item.day.date), ["2026-12-14", "2026-12-15"]);
-  assert.equal(resolveInitialFocusIndex(cyberSnapshot.days, "2026-12-16", doneFirst4, overdue), overdue[0].index);
+  const overdue = findOverdueDays(cyberSnapshot.days, "2026-12-19", doneFirst4);
+  assert.deepEqual(overdue.map((item) => item.day.date), ["2026-12-17", "2026-12-18"]);
+  assert.equal(resolveInitialFocusIndex(cyberSnapshot.days, "2026-12-19", doneFirst4, overdue), overdue[0].index);
 
-  // Sem atrasos -> foca automaticamente no dia de hoje (16/12)
+  // Sem atrasos -> foca automaticamente no dia de hoje (19/12)
   const doneFirst6 = new Set(
     cyberSnapshot.days.slice(0, 6).flatMap((d) => d.sections.flatMap((s) => s.tasks.map((t) => t.id))),
   );
-  const noneOverdue = findOverdueDays(cyberSnapshot.days, "2026-12-16", doneFirst6);
+  const noneOverdue = findOverdueDays(cyberSnapshot.days, "2026-12-19", doneFirst6);
   assert.equal(noneOverdue.length, 0);
-  const focusIdx = resolveInitialFocusIndex(cyberSnapshot.days, "2026-12-16", doneFirst6, noneOverdue);
-  assert.equal(cyberSnapshot.days[focusIdx].date, "2026-12-16");
+  const focusIdx = resolveInitialFocusIndex(cyberSnapshot.days, "2026-12-19", doneFirst6, noneOverdue);
+  assert.equal(cyberSnapshot.days[focusIdx].date, "2026-12-19");
 
   // No domingo 13/12, o sábado 12/12 ("sáb ou dom") ainda está ativo e NÃO conta como atrasado
   const doneFirst3 = new Set(
