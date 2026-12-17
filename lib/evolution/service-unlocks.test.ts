@@ -255,10 +255,10 @@ test("findOverdueDays e resolveInitialFocusIndex (Opção B) detectam atrasos e 
   assert.equal(sundayOverdue.length, 0);
 });
 
-test("trilha Cyber: todos os guias PDF (studyGuide) existem em public/ com link direto da 1ª aula", () => {
+test("trilha Cyber: todos os 65 guias PDF (studyGuide) existem em public/ e preservam progresso dos Dias 01–05", () => {
   const cyberSnapshot = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), "data/evolution/roadmap-cyber.json"), "utf8")) as RoadmapSnapshot;
   const guidedDays = cyberSnapshot.days.filter((d) => Boolean(d.studyGuide));
-  assert.ok(guidedDays.length >= 4, "esperava ao menos 4 dias com guia PDF (Dias 05–08)");
+  assert.equal(guidedDays.length, 65, "esperava todos os 65 dias de estudo (Dias 05–91) com guia PDF");
   for (const day of guidedDays) {
     const guide = day.studyGuide;
     assert.ok(guide, `studyGuide ausente no Dia ${day.dayNumber}`);
@@ -266,6 +266,11 @@ test("trilha Cyber: todos os guias PDF (studyGuide) existem em public/ com link 
     const diskPath = path.resolve(process.cwd(), "public", guide.pdfHref.replace(/^\/+/, ""));
     assert.ok(fs.existsSync(diskPath), `PDF ausente em public/: ${guide.pdfHref}`);
     assert.ok(fs.statSync(diskPath).size > 20_000, `PDF vazio ou corrompido: ${guide.pdfHref}`);
-    assert.match(guide.udemyFirstLectureUrl, /^https:\/\/www\.udemy\.com\/course\/.+\/learn\/lecture\/\d+$/);
+    if (guide.udemyFirstLectureUrl) {
+      assert.match(guide.udemyFirstLectureUrl, /^https:\/\/www\.udemy\.com\/course\/.+\/learn\/lecture\/\d+$/);
+    }
   }
+  const day5 = cyberSnapshot.days.find((d) => d.dayNumber === 5);
+  assert.ok(day5);
+  assert.equal(day5.sections[0].tasks.length, 5, "Dia 05 deve preservar as 5 primeiras tarefas já concluídas");
 });
