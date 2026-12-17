@@ -1,0 +1,24 @@
+# Nmap 7.95 scan sintético autorizado — Perímetro Externo NovaPay (ambiente fictício de estudo)
+# Comando: nmap -sS -sV -p 22,23,80,443,445,3389,5432,6379 203.0.113.42
+Starting Nmap 7.95 at 2026-12-17 10:15 -03
+Nmap scan report for app-mvp.novapay.example (203.0.113.42)
+Host is up (0.018s latency).
+
+PORT     STATE    SERVICE    VERSION
+22/tcp   open     ssh        OpenSSH 7.6p1 Ubuntu (login root + senha habilitados)
+23/tcp   open     telnet     Linux telnetd (CRÍTICO: credenciais em texto puro)
+80/tcp   open     http       nginx 1.18.0 (sem redirecionamento HSTS para 443)
+443/tcp  open     ssl/http   nginx 1.18.0 (TLS 1.0/1.1 ainda aceitos)
+445/tcp  open     microsoft-ds Samba smbd 4.7 (SMB exposto — risco lateral / ransomware)
+3389/tcp filtered ms-wbt-server (DROP no firewall)
+5432/tcp open     postgresql PostgreSQL DB 12.x (BANCO EXPOSTO PARA 0.0.0.0/0!)
+6379/tcp open     redis      Redis key-value store 5.0.7 (SEM AUTENTICAÇÃO!)
+
+# Referência de Priorização CVSS v3.1 & Mapeamento MITRE ATT&CK (para o seu Relatório)
+# - Porta 6379/Redis sem senha: CVSS 9.8 (CRÍTICO) · MITRE T1190 (Exploit Public-Facing Application)
+# - Porta 5432/PostgreSQL pública: CVSS 9.1 (CRÍTICO) · MITRE T1190 / Exfiltração LGPD
+# - Porta 445/SMB exposta: CVSS 9.8 (CRÍTICO) · MITRE T1210 (Exploitation of Remote Services)
+# - Porta 23/Telnet texto puro: CVSS 8.6 (ALTO) · MITRE T1040 (Network Sniffing)
+# - Porta 22/SSH root+senha: CVSS 8.1 (ALTO) · MITRE T1110 (Brute Force)
+# Estruture seu plano de ação nas 4 fases do NIST SP 800-61:
+# 1. Preparação | 2. Detecção e Análise | 3. Contenção, Erradicação e Recuperação | 4. Pós-Incidente

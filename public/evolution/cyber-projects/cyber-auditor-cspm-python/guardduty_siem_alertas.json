@@ -1,0 +1,56 @@
+{
+  "account": "novapay-prod-123456789012",
+  "region": "sa-east-1",
+  "source": "AWS GuardDuty + SIEM Synthetic Feed",
+  "complianceFrameworks": ["CIS AWS Benchmark", "NIST CSF 2.0", "ISO/IEC 27001:2022", "LGPD"],
+  "findings": [
+    {
+      "id": "gd-001",
+      "type": "UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS",
+      "severity": "CRITICAL",
+      "cvssEquiv": 9.6,
+      "resource": "arn:aws:iam::123456789012:role/novapay-ec2-mvp-role",
+      "detail": "Credenciais temporárias da Role EC2 foram usadas a partir de IP externo fora da AWS (forte indício de SSRF + IMDSv1).",
+      "mitreAttack": "T1552.005 (Cloud Instance Metadata API)",
+      "mappings": {
+        "cis": "CIS 1.16 / EC2 IMDSv2",
+        "nistCsf2": "DE.CM-01 / PR.AA-01",
+        "iso27001": "A.8.5 (Autenticação segura)",
+        "lgpd": "Art. 46 (Medidas técnicas de proteção)"
+      },
+      "businessImpactPlainPt": "Um invasor conseguiu copiar a 'chave digital' do servidor da empresa e usá-la de fora para tentar ler dados internos."
+    },
+    {
+      "id": "gd-002",
+      "type": "Policy:S3/AccountBlockPublicAccessDisabled",
+      "severity": "HIGH",
+      "cvssEquiv": 8.2,
+      "resource": "arn:aws:s3:::novapay-faturas-clientes-prod",
+      "detail": "Bloqueio de acesso público do S3 foi desativado em bucket contendo faturas com CPF.",
+      "mitreAttack": "T1530 (Data from Cloud Storage)",
+      "mappings": {
+        "cis": "CIS 2.1.4 (S3 Block Public Access)",
+        "nistCsf2": "PR.DS-01 (Proteção de dados em repouso)",
+        "iso27001": "A.5.15 (Controle de acesso)",
+        "lgpd": "Art. 46 e Art. 48 (Incidente de vazamento à ANPD)"
+      },
+      "businessImpactPlainPt": "A pasta de faturas dos clientes ficou sem a trava de privacidade, abrindo risco direto de vazamento público e multa LGPD."
+    },
+    {
+      "id": "gd-003",
+      "type": "Recon:EC2/PortProbeUnprotectedPort",
+      "severity": "MEDIUM",
+      "cvssEquiv": 6.5,
+      "resource": "i-0987654321novapay",
+      "detail": "Varreduras contínuas na porta TCP 22 (SSH) aberta em 0.0.0.0/0 vindas de 14 IPs distintos.",
+      "mitreAttack": "T1595.001 (Active Scanning)",
+      "mappings": {
+        "cis": "CIS 5.2 (Zero 0.0.0.0/0 em porta 22)",
+        "nistCsf2": "PR.IR-01 (Proteção de rede)",
+        "iso27001": "A.8.20 (Segurança de redes)",
+        "lgpd": "Art. 46 (Prevenção de acesso não autorizado)"
+      },
+      "businessImpactPlainPt": "Robôs na internet estão testando a porta administrativa do servidor sem parar porque ela ficou exposta sem VPN/SSM."
+    }
+  ]
+}
