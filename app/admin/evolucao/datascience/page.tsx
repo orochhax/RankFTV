@@ -31,7 +31,7 @@ function getTrackMeta(track: EvolutionTrackId, roadmap: RoadmapSnapshot, localPr
       projectsTitle: "Quatro provas de capacidade (Dupla Camada)",
       projectsCopy: "Cada projeto resolve uma dor real das 46 vagas e entrega camada técnica no GitHub + vitrine visual/vídeo de 60s para recrutadores e gestores leigos entenderem seu nível em segundos.",
       cardPrefix: "Projeto",
-      calendarCopy: "Início em 09/12/2026. Em dezembro/2026: seg/ter de folga com teto de 1h30 e 1 dia no fim de semana (sáb ou dom de plantão). A partir de janeiro/2027: seg–sex normal com sáb/dom livres, mantendo recessos, viagem (08–10/03) e feriados no seu plantão.",
+      calendarCopy: "Início em 09/12/2026 (retomada Dia 05 em 17/12). Em dezembro/2026: seg/ter livres (sem estudo) e 1 dia no fim de semana (sáb ou dom de plantão). A partir de janeiro/2027: seg–sex normal com sáb/dom livres, mantendo recessos, viagem (08–10/03) e feriados no seu plantão.",
       careerStorageKey: localPreview ? "rankftv-cyber-career-milestones-preview" : "rankftv-cyber-career-milestones",
       roadmapStorageKey: localPreview ? "rankftv-cyber-roadmap-preview" : undefined,
       taskPrefix: "cyber-",
