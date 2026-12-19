@@ -186,28 +186,28 @@ test("trilha Cyber: 4 projetos Dupla Camada, 5 desafios, arquivos físicos e fre
   assert.equal(afterM1[0].status, "desbloqueado");
 });
 
-test("trilha Cyber: escala atualizada (início 09/12, Dia 07 em 21/12, sem fds após 18/12 e Natal 25/12 ativo)", () => {
+test("trilha Cyber: escala atualizada (início 09/12, fds 19-20/12 livre, Dia 07 em 21/12, Natal 25/12 e plantão 26/27 ativos)", () => {
   const cyberSnapshot = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), "data/evolution/roadmap-cyber.json"), "utf8")) as RoadmapSnapshot;
   assert.equal(cyberSnapshot.period.start, "2026-12-09");
   assert.equal(cyberSnapshot.days[4].date, "2026-12-17");
   assert.equal(cyberSnapshot.days[5].date, "2026-12-18");
   assert.equal(cyberSnapshot.days[6].date, "2026-12-21");
   assert.ok(cyberSnapshot.days.some((d) => d.date === "2026-12-25"), "Natal 25/12 deve ser dia ativo de estudo");
+  assert.equal(cyberSnapshot.days.some((d) => d.date === "2026-12-19"), false, "Fds 19-20/12 deve ficar livre");
   assert.ok(cyberSnapshot.days[0].sections[0].title.includes("Revisão Expressa"));
   assert.ok(cyberSnapshot.days[1].sections[0].tasks[0].label.startsWith("Aula 18:"));
   assert.ok(cyberSnapshot.days[1].sections[1].tasks[0].label.startsWith("Aula 24:"));
 
-  // Apenas o plantão histórico de 12/12 mantém sábado; a partir de 19/12 nenhum sáb/dom aparece
+  // Plantões de fim de semana em dezembro: 12/12 (histórico) e 26/12 (26 ou 27/12)
   const decWeekendDays = cyberSnapshot.days.filter((d) => d.weekday.includes("sáb ou dom"));
-  assert.equal(decWeekendDays.length, 1);
-  assert.equal(decWeekendDays[0].date, "2026-12-12");
+  assert.deepEqual(decWeekendDays.map((d) => d.date), ["2026-12-12", "2026-12-26"]);
 
   for (const day of cyberSnapshot.days) {
     const [y, m, dNum] = day.date.split("-").map(Number);
     const dow = new Date(y, m - 1, dNum, 12).getDay();
     assert.notEqual(dow, 0, `Domingo não deve aparecer no calendário (${day.date})`);
-    if (day.date > "2026-12-18") {
-      assert.notEqual(dow, 6, `Sábado após 18/12/2026 não deve aparecer (${day.date})`);
+    if (y >= 2027) {
+      assert.notEqual(dow, 6, `Sábado após dez/2026 não deve aparecer (${day.date})`);
     }
   }
 });
