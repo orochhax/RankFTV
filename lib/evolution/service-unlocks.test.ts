@@ -186,23 +186,22 @@ test("trilha Cyber: 4 projetos Dupla Camada, 5 desafios, arquivos físicos e fre
   assert.equal(afterM1[0].status, "desbloqueado");
 });
 
-test("trilha Cyber: retomada em 28/12 (Dia 07/08 com 2h, 31/12 ativo, 01/01 livre) e jan+ seg-sex", () => {
+test("trilha Cyber: retomada em 30/12 (Dia 07 em 30/12, 31/12 ativo, 01/01 livre) e jan+ seg-sex", () => {
   const cyberSnapshot = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), "data/evolution/roadmap-cyber.json"), "utf8")) as RoadmapSnapshot;
   assert.equal(cyberSnapshot.period.start, "2026-12-09");
-  assert.equal(cyberSnapshot.period.end, "2027-04-30");
+  assert.equal(cyberSnapshot.period.end, "2027-05-04");
   assert.equal(cyberSnapshot.days[4].date, "2026-12-17");
   assert.equal(cyberSnapshot.days[5].date, "2026-12-18");
-  assert.equal(cyberSnapshot.days[6].date, "2026-12-28");
-  assert.equal(cyberSnapshot.days[6].plannedMinutes, 120);
-  assert.equal(cyberSnapshot.days[7].date, "2026-12-29");
-  assert.equal(cyberSnapshot.days[7].plannedMinutes, 120);
+  assert.equal(cyberSnapshot.days[6].date, "2026-12-30");
+  assert.equal(cyberSnapshot.days[7].date, "2026-12-31");
+  assert.equal(cyberSnapshot.days[8].date, "2027-01-04");
   assert.ok(cyberSnapshot.days.some((d) => d.date === "2026-12-31"), "31/12 deve ser dia ativo de estudo");
   assert.equal(cyberSnapshot.days.some((d) => d.date === "2027-01-01"), false, "01/01 deve ficar livre");
   assert.ok(cyberSnapshot.days[0].sections[0].title.includes("Revisão Expressa"));
   assert.ok(cyberSnapshot.days[1].sections[0].tasks[0].label.startsWith("Aula 18:"));
   assert.ok(cyberSnapshot.days[1].sections[1].tasks[0].label.startsWith("Aula 24:"));
 
-  // Apenas o plantão histórico de 12/12 mantém sábado; a partir de 28/12 somente seg-sex
+  // Apenas o plantão histórico de 12/12 mantém sábado; a partir de 30/12 somente seg-sex
   const decWeekendDays = cyberSnapshot.days.filter((d) => d.weekday.includes("sáb ou dom"));
   assert.deepEqual(decWeekendDays.map((d) => d.date), ["2026-12-12"]);
 
@@ -246,22 +245,22 @@ test("resolveTodayDayIndex foca o dia exato, respeita plantão histórico de 12/
 
 test("findOverdueDays e resolveInitialFocusIndex (Opção B) detectam atrasos e abrem no mais antigo", () => {
   const cyberSnapshot = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), "data/evolution/roadmap-cyber.json"), "utf8")) as RoadmapSnapshot;
-  // Dias 01 a 04 concluídos; Dias 05 (17/12) e 06 (18/12) pendentes; hoje = 28/12 (Dia 07)
+  // Dias 01 a 04 concluídos; Dias 05 (17/12) e 06 (18/12) pendentes; hoje = 30/12 (Dia 07)
   const doneFirst4 = new Set(
     cyberSnapshot.days.slice(0, 4).flatMap((d) => d.sections.flatMap((s) => s.tasks.map((t) => t.id))),
   );
-  const overdue = findOverdueDays(cyberSnapshot.days, "2026-12-28", doneFirst4);
+  const overdue = findOverdueDays(cyberSnapshot.days, "2026-12-30", doneFirst4);
   assert.deepEqual(overdue.map((item) => item.day.date), ["2026-12-17", "2026-12-18"]);
-  assert.equal(resolveInitialFocusIndex(cyberSnapshot.days, "2026-12-28", doneFirst4, overdue), overdue[0].index);
+  assert.equal(resolveInitialFocusIndex(cyberSnapshot.days, "2026-12-30", doneFirst4, overdue), overdue[0].index);
 
-  // Sem atrasos (Dias 01-06 concluídos) -> foca automaticamente em hoje (28/12 · Dia 07)
+  // Sem atrasos (Dias 01-06 concluídos) -> foca automaticamente em hoje (30/12 · Dia 07)
   const doneFirst6 = new Set(
     cyberSnapshot.days.slice(0, 6).flatMap((d) => d.sections.flatMap((s) => s.tasks.map((t) => t.id))),
   );
-  const noneOverdue = findOverdueDays(cyberSnapshot.days, "2026-12-28", doneFirst6);
+  const noneOverdue = findOverdueDays(cyberSnapshot.days, "2026-12-30", doneFirst6);
   assert.equal(noneOverdue.length, 0);
-  const focusIdx = resolveInitialFocusIndex(cyberSnapshot.days, "2026-12-28", doneFirst6, noneOverdue);
-  assert.equal(cyberSnapshot.days[focusIdx].date, "2026-12-28");
+  const focusIdx = resolveInitialFocusIndex(cyberSnapshot.days, "2026-12-30", doneFirst6, noneOverdue);
+  assert.equal(cyberSnapshot.days[focusIdx].date, "2026-12-30");
 
   // No domingo 13/12, o sábado 12/12 ("sáb ou dom") ainda está ativo e NÃO conta como atrasado
   const doneFirst3 = new Set(
