@@ -1,24 +1,33 @@
 {
-  "updatedAt": "2026-12-30",
+  "updatedAt": "2026-12-31",
   "currentRole": "Operador NOC 24/7",
   "targetRole": "Security Architect",
   "stageBadge": "Cloud Security em Formação · Fase 1/5",
+  "alertBanner": null,
   "metrics": {
     "technicalNoNotesPct": 86,
-    "technicalDetail": "6/7 s/ consulta (Dia 06)",
+    "technicalDetail": "6/7 s/ consulta (Dia 06) · média móvel real",
+    "technicalTrend": "flat",
+    "technicalDelta": "Base real",
     "executiveCommsScore": 6.5,
-    "executiveCommsDetail": "Meta: 8.5/10 até Fase 2",
+    "executiveCommsDetail": "Abaixo da meta (8.5) · lapidar formalidade",
+    "executiveCommsTrend": "flat",
+    "executiveCommsDelta": "Base real",
     "englishLevel": "A2",
     "englishDetail": "Fase 1/3 · Meta B2 em Dez/27",
+    "englishTrend": "flat",
+    "englishDelta": "6 termos pendentes",
     "labsFirstTryLabel": "Próx: Lab #1",
-    "labsFirstTryDetail": "Dia 08 (31/12) · Wireshark"
+    "labsFirstTryDetail": "Dia 08 (04/01) · Wireshark",
+    "labsFirstTryTrend": "flat",
+    "labsFirstTryDelta": "Aguardando 1ª entrega"
   },
   "careerNodes": [
     { "id": "noc", "label": "NOC 24/7", "sub": "Base atual", "day": 1 },
-    { "id": "clf", "label": "CLF-C02", "sub": "12/02/27", "day": 38 },
-    { "id": "saa", "label": "SAA-C03", "sub": "22/04/27", "day": 83 },
-    { "id": "scs", "label": "SCS-C02", "sub": "16/11/27", "day": 226 },
-    { "id": "arch", "label": "Security Architect", "sub": "17/12/27", "day": 249 }
+    { "id": "clf", "label": "CLF-C02", "sub": "15/02/27", "day": 38 },
+    { "id": "saa", "label": "SAA-C03", "sub": "23/04/27", "day": 83 },
+    { "id": "scs", "label": "SCS-C02", "sub": "17/11/27", "day": 226 },
+    { "id": "arch", "label": "Security Architect", "sub": "20/12/27", "day": 249 }
   ],
   "spiralTopics": [
     { "id": "apipa-dhcp", "label": "APIPA & DHCP DORA", "status": "revisar", "level": 1 },

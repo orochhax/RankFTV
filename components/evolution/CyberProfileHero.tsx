@@ -1,15 +1,46 @@
 "use client";
 
-import { CheckCircle2, Flame, Radar, ShieldCheck } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Flame, Radar, ShieldCheck, TrendingDown, TrendingUp } from "lucide-react";
 import { computeCareerProgress } from "@/lib/evolution/career-progress";
-import type { RoadmapDay, StudentProfileSnapshot } from "@/lib/evolution/types";
+import type { RoadmapDay, StudentMetricTrend, StudentProfileSnapshot } from "@/lib/evolution/types";
 
 const statusLabelMap = {
-  revisar: "Revisar",
+  regrediu: "Regrediu · Revisar urgente",
+  revisar: "Em revisão",
   consolidando: "Consolidando",
   dominado: "Dominado",
   proximo: "Em breve",
 };
+
+function MetricTile({
+  label,
+  value,
+  detail,
+  trend = "flat",
+  delta,
+}: {
+  label: string;
+  value: string;
+  detail: string;
+  trend?: StudentMetricTrend;
+  delta?: string;
+}) {
+  return (
+    <div className={`evo-metric-tile is-${trend}`}>
+      <div className="evo-metric-top">
+        <span>{label}</span>
+        {delta ? (
+          <em className={`evo-metric-delta is-${trend}`}>
+            {trend === "up" ? <TrendingUp size={11} /> : trend === "down" ? <TrendingDown size={11} /> : null}
+            {delta}
+          </em>
+        ) : null}
+      </div>
+      <strong>{value}</strong>
+      <small>{detail}</small>
+    </div>
+  );
+}
 
 export function CyberProfileHero({
   profile,
@@ -22,19 +53,33 @@ export function CyberProfileHero({
 }) {
   const summary = computeCareerProgress(days, completed, profile.careerNodes);
   const { metrics } = profile;
+  const hasRegression =
+    Boolean(profile.alertBanner)
+    || metrics.technicalTrend === "down"
+    || metrics.executiveCommsTrend === "down"
+    || metrics.englishTrend === "down"
+    || metrics.labsFirstTryTrend === "down"
+    || profile.spiralTopics.some((topic) => topic.status === "regrediu");
 
   return (
     <section className="evo-carbon-profile" aria-label="Perfil e evolução real">
-      <article className="evo-carbon-card evo-carbon-career">
+      <article className={`evo-carbon-card evo-carbon-career${hasRegression ? " has-regression" : ""}`}>
         <div className="evo-carbon-card-head">
           <span className="evo-carbon-pill">
             <ShieldCheck size={13} />
             Cloud Security em Formação · Fase {summary.currentPhaseIndex}/5
           </span>
           <small className="evo-carbon-days-count">
-            {summary.completedDays}/{summary.totalDays} dias concluídos
+            {summary.completedDays}/{summary.totalDays} dias · notas reais (sobem e descem)
           </small>
         </div>
+
+        {profile.alertBanner ? (
+          <div className="evo-regression-alert" role="alert">
+            <AlertTriangle size={15} />
+            <span>{profile.alertBanner}</span>
+          </div>
+        ) : null}
 
         <div className="evo-career-track" aria-label="Linha de evolução de carreira até Security Architect">
           <div className="evo-career-track-rail">
@@ -55,26 +100,34 @@ export function CyberProfileHero({
         </div>
 
         <div className="evo-carbon-metrics">
-          <div>
-            <span>Técnico</span>
-            <strong>{metrics.technicalNoNotesPct}%</strong>
-            <small>{metrics.technicalDetail}</small>
-          </div>
-          <div>
-            <span>Comunicação</span>
-            <strong>{metrics.executiveCommsScore}/10</strong>
-            <small>{metrics.executiveCommsDetail}</small>
-          </div>
-          <div>
-            <span>Inglês</span>
-            <strong>{metrics.englishLevel}</strong>
-            <small>{metrics.englishDetail}</small>
-          </div>
-          <div>
-            <span>Labs de 1ª</span>
-            <strong>{metrics.labsFirstTryLabel}</strong>
-            <small>{metrics.labsFirstTryDetail}</small>
-          </div>
+          <MetricTile
+            label="Técnico"
+            value={`${metrics.technicalNoNotesPct}%`}
+            detail={metrics.technicalDetail}
+            trend={metrics.technicalTrend}
+            delta={metrics.technicalDelta}
+          />
+          <MetricTile
+            label="Comunicação"
+            value={`${metrics.executiveCommsScore}/10`}
+            detail={metrics.executiveCommsDetail}
+            trend={metrics.executiveCommsTrend}
+            delta={metrics.executiveCommsDelta}
+          />
+          <MetricTile
+            label="Inglês"
+            value={metrics.englishLevel}
+            detail={metrics.englishDetail}
+            trend={metrics.englishTrend}
+            delta={metrics.englishDelta}
+          />
+          <MetricTile
+            label="Labs de 1ª"
+            value={metrics.labsFirstTryLabel}
+            detail={metrics.labsFirstTryDetail}
+            trend={metrics.labsFirstTryTrend}
+            delta={metrics.labsFirstTryDelta}
+          />
         </div>
       </article>
 
@@ -82,7 +135,7 @@ export function CyberProfileHero({
         <div className="evo-carbon-card-head">
           <div>
             <h2>Radar de Revisão Espiral</h2>
-            <small>Tópicos que voltam na prática para zero esquecimento</small>
+            <small>Assuntos que precisam de prática (regridem se errar)</small>
           </div>
           <Radar size={18} />
         </div>
@@ -90,7 +143,13 @@ export function CyberProfileHero({
         <div className="evo-spiral-pills">
           {profile.spiralTopics.map((topic) => (
             <span key={topic.id} className={`evo-spiral-pill is-${topic.status}`} title={`${topic.label} · ${statusLabelMap[topic.status]}`}>
-              {topic.status === "consolidando" || topic.status === "dominado" ? <CheckCircle2 size={12} /> : <span className="evo-spiral-dot" />}
+              {topic.status === "regrediu" ? (
+                <TrendingDown size={12} />
+              ) : topic.status === "consolidando" || topic.status === "dominado" ? (
+                <CheckCircle2 size={12} />
+              ) : (
+                <span className="evo-spiral-dot" />
+              )}
               {topic.label}
             </span>
           ))}
