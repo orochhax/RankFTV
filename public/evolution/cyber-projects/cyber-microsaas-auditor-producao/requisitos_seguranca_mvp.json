@@ -1,0 +1,14 @@
+{
+  "productName": "CloudGuard Checkup (MVP Producao)",
+  "securityBoundaries": [
+    "Anti-SSRF obrigatorio: bloquear IPs privados RFC 1918, loopback 127.0.0.0/8, link-local 169.254.0.0/16 (AWS IMDS) e faixas IPv6 privadas (fc00::/7, fe80::/10, ::1).",
+    "Rate limiting por IP (ex.: 10 analises/hora) + timeout curto para evitar abuso como proxy ou Denial-of-Wallet na API de LLM.",
+    "Zero retencao de segredos: redaction deterministica de chaves AWS (AKIA...), JWTs e CPFs ANTES de enviar qualquer resumo para LLM.",
+    "Headers de seguranca nota A+ no proprio app (CSP restrita, HSTS, X-Content-Type-Options, Referrer-Policy)."
+  ],
+  "aiAuditChecklist": [
+    "Verificar se a IA criou permissao IAM com curinga '*' ou Security Group aberto em 0.0.0.0/0 ou ::/0.",
+    "Verificar se a IA deixou falha de SSRF ou Command Injection ao consultar DNS/TLS.",
+    "Verificar todas as dependencias instaladas contra slopsquatting e CVEs via Trivy SCA + SBOM."
+  ]
+}

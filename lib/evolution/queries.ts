@@ -1,12 +1,12 @@
 import "server-only";
 
-import roadmapJson from "@/data/evolution/roadmap.json";
 import cyberRoadmapJson from "@/data/evolution/roadmap-cyber.json";
+import studentProfileJson from "@/data/evolution/student-profile.json";
 import rankJson from "@/data/evolution/rankftv.json";
 import { requireEvolutionOwner } from "./access";
 import { todayInSaoPaulo } from "./date";
 import { computeEvolutionScore, computeStudyWeek, weekRange } from "./metrics";
-import type { RankSnapshot, RoadmapSnapshot, StudySession } from "./types";
+import type { RankSnapshot, RoadmapSnapshot, StudentProfileSnapshot, StudySession } from "./types";
 import { isEvolutionLocalPreview } from "./local-preview";
 
 function getLocalPreviewData() {
@@ -14,22 +14,22 @@ function getLocalPreviewData() {
   const today = todayInSaoPaulo();
   const range = weekRange(today);
   const settings = {
-    daily_study_target_minutes: 240,
-    weekly_study_target_minutes: 1_200,
+    daily_study_target_minutes: 120,
+    weekly_study_target_minutes: 600,
     follower_target: 500,
     current_weight_kg: null,
     goal_weight_kg: null,
   };
   const sessions: StudySession[] = [];
-  const roadmap = roadmapJson as RoadmapSnapshot;
   const cyberRoadmap = cyberRoadmapJson as RoadmapSnapshot;
+  const studentProfile = studentProfileJson as StudentProfileSnapshot;
   const rank = rankJson as RankSnapshot;
   const study = computeStudyWeek(
     sessions,
     today,
     settings.daily_study_target_minutes,
     settings.weekly_study_target_minutes,
-    roadmap.period.start,
+    cyberRoadmap.period.start,
   );
   const score = computeEvolutionScore({
     study,
@@ -57,8 +57,9 @@ function getLocalPreviewData() {
     latestReview: null,
     ideas: [],
     score,
-    roadmap,
+    roadmap: cyberRoadmap,
     cyberRoadmap,
+    studentProfile,
     rank,
   };
 }
@@ -116,15 +117,15 @@ export async function getEvolutionData() {
     endedAt: session.ended_at ? String(session.ended_at) : null,
   }));
   const sourceSnapshots = sourceSnapshotsResult.data ?? [];
-  const roadmap = (sourceSnapshots.find((snapshot) => snapshot.source_kind === "roadmap")?.payload ?? roadmapJson) as RoadmapSnapshot;
   const cyberRoadmap = cyberRoadmapJson as RoadmapSnapshot;
+  const studentProfile = studentProfileJson as StudentProfileSnapshot;
   const rank = (sourceSnapshots.find((snapshot) => snapshot.source_kind === "rankftv")?.payload ?? rankJson) as RankSnapshot;
   const study = computeStudyWeek(
     sessions,
     today,
     Number(settings.daily_study_target_minutes),
     Number(settings.weekly_study_target_minutes),
-    roadmap.period.start,
+    cyberRoadmap.period.start,
   );
   const training = trainingResult.data ?? [];
   const weights = weightsResult.data ?? [];
@@ -156,8 +157,9 @@ export async function getEvolutionData() {
     latestReview: reviewResult.data,
     ideas: ideasResult.data ?? [],
     score,
-    roadmap,
+    roadmap: cyberRoadmap,
     cyberRoadmap,
+    studentProfile,
     rank,
   };
 }

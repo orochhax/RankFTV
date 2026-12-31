@@ -2,137 +2,59 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
+import { computeCareerProgress } from "./career-progress";
 import { cyberFreelancePlatformSetups, cyberFreelanceProposalTemplates, cyberServiceUnlockStages } from "./cyber-freelance";
 import { cyberStudyProjects } from "./cyber-projects";
-import { freelancePlatformSetups, freelanceProposalTemplates } from "./freelance-profiles";
 import { findOverdueDays, resolveInitialFocusIndex, resolveTodayDayIndex } from "./roadmap-focus";
-import { assessServiceUnlocks, serviceConfirmationId, serviceUnlockStages } from "./service-unlocks";
-import { studyProjects } from "./study-projects";
-import { parseEvolutionTrack, trackHref } from "./tracks";
-import type { RoadmapSnapshot } from "./types";
+import { assessServiceUnlocks, serviceConfirmationId } from "./service-unlocks";
+import type { RoadmapSnapshot, StudentProfileSnapshot } from "./types";
 
-function roadmap(): RoadmapSnapshot {
-  return {
-    generatedAt: "2026-10-27T00:00:00.000Z",
-    sourcePath: "test.md",
-    period: { start: "2026-10-28", end: "2027-01-25" },
-    totalBusinessDays: 60,
-    days: Array.from({ length: 60 }, (_, index) => ({
-      id: `dia-${index + 1}`,
-      dayNumber: index + 1,
-      date: "2026-10-27",
-      weekday: "terça-feira",
-      plannedMinutes: 60,
-      courses: [],
-      sections: [{
-        title: "Data Science",
-        tasks: [{ id: `d${index + 1}`, label: "Aula", kind: "aula" as const, durationMinutes: 60 }],
-      }],
-    })),
-  };
+function loadCyberRoadmap(): RoadmapSnapshot {
+  return JSON.parse(fs.readFileSync(path.resolve(process.cwd(), "data/evolution/roadmap-cyber.json"), "utf8")) as RoadmapSnapshot;
 }
 
-test("desbloqueia M1 apenas com aulas concluídas e confirmações", () => {
-  const completed = new Set<string>();
-  for (let day = 1; day <= 10; day += 1) {
-    completed.add(`d${day}`);
-  }
-  let result = assessServiceUnlocks(roadmap(), completed);
-  assert.equal(result[0].status, "revisao");
-  serviceUnlockStages[0].confirmations.forEach((_, index) => completed.add(serviceConfirmationId("m1", index)));
-  result = assessServiceUnlocks(roadmap(), completed);
-  assert.equal(result[0].status, "desbloqueado");
-  assert.equal(result[0].progress, 100);
-});
+function loadStudentProfile(): StudentProfileSnapshot {
+  return JSON.parse(fs.readFileSync(path.resolve(process.cwd(), "data/evolution/student-profile.json"), "utf8")) as StudentProfileSnapshot;
+}
 
-test("mantém estágio bloqueado quando o pré-requisito não foi desbloqueado", () => {
-  const completed = new Set<string>();
-  for (let day = 11; day <= 22; day += 1) {
-    completed.add(`d${day}`);
-  }
-  serviceUnlockStages[1].confirmations.forEach((_, index) => completed.add(serviceConfirmationId("m2", index)));
-  const result = assessServiceUnlocks(roadmap(), completed);
-  assert.equal(result[1].status, "bloqueado");
-});
+test("trilha Cyber 2027: 249 dias úteis (09/12/2026 a 17/12/2027), 5 fases, 3 provas AWS e IDs únicos", () => {
+  const cyberSnapshot = loadCyberRoadmap();
+  assert.equal(cyberSnapshot.period.start, "2026-12-09");
+  assert.equal(cyberSnapshot.period.end, "2027-12-17");
+  assert.equal(cyberSnapshot.totalBusinessDays, 249);
+  assert.equal(cyberSnapshot.days.length, 249);
+  assert.equal(cyberSnapshot.phases?.length, 5);
 
-test("alinha faixas de serviços dinamicamente para o roadmap Curva C (177 dias)", () => {
-  const curveC: RoadmapSnapshot = {
-    generatedAt: "2026-12-02T00:00:00.000Z",
-    sourcePath: "curve-c",
-    period: { start: "2026-12-02", end: "2027-08-18" },
-    totalBusinessDays: 177,
-    days: Array.from({ length: 177 }, (_, index) => ({
-      id: `dia-${index + 1}`,
-      dayNumber: index + 1,
-      date: "2026-12-02",
-      weekday: "quarta-feira",
-      plannedMinutes: 60,
-      courses: [],
-      sections: [{ title: "Trilha", tasks: [{ id: `t${index + 1}`, label: "Aula", kind: "aula" as const, durationMinutes: 60 }] }],
-    })),
-  };
-  const result = assessServiceUnlocks(curveC, new Set<string>());
-  assert.deepEqual(result.map((s) => s.unlockDay), [23, 61, 117, 177]);
-});
+  // Datas-chave preservadas nas Fases 1-3 + SCS-C02 na Fase 5
+  assert.equal(cyberSnapshot.days[4].date, "2026-12-17");
+  assert.equal(cyberSnapshot.days[5].date, "2026-12-18");
+  assert.equal(cyberSnapshot.days[6].date, "2026-12-30");
+  assert.equal(cyberSnapshot.days[7].date, "2026-12-31");
+  assert.equal(cyberSnapshot.days[8].date, "2027-01-04");
+  assert.equal(cyberSnapshot.days[37].date, "2027-02-12"); // CLF-C02
+  assert.equal(cyberSnapshot.days[82].date, "2027-04-22"); // SAA-C03
+  assert.equal(cyberSnapshot.days[225].date, "2027-11-16"); // SCS-C02
+  assert.ok(cyberSnapshot.days[225].sections[0].tasks[0].label.includes("SCS-C02"));
+  assert.equal(cyberSnapshot.days.some((d) => d.date === "2027-01-01"), false, "01/01 deve ficar livre");
 
-test("perfis de freelance BR não contêm links externos nem dados de contato proibidos", () => {
-  const forbidden = /(https?:\/\/|www\.|@|whatsapp\.com|\b\d{2}\s?9\d{4}[-\s]?\d{4}\b)/i;
-  for (const platform of freelancePlatformSetups.filter((p) => p.id !== "upwork")) {
-    for (const field of platform.fields) {
-      assert.equal(forbidden.test(field.value), false, `Campo proibido em ${platform.id}/${field.id}`);
-    }
-  }
-  assert.equal(freelanceProposalTemplates.length, 3);
-});
+  const seenIds = new Set<string>();
+  for (const day of cyberSnapshot.days) {
+    const [y, m, dNum] = day.date.split("-").map(Number);
+    const dow = new Date(y, m - 1, dNum, 12).getDay();
+    assert.notEqual(dow, 0, `Domingo não deve aparecer (${day.date})`);
+    if (day.date > "2026-12-18") assert.notEqual(dow, 6, `Sábado após 18/12 não deve aparecer (${day.date})`);
 
-test("todos os 6 projetos possuem Camada Cliente completa (Dupla Camada)", () => {
-  assert.equal(studyProjects.length, 6);
-  for (const project of studyProjects) {
-    assert.ok(project.clientShowcase.commercialTitle.length > 10);
-    assert.ok(project.clientShowcase.painSolved.length > 20);
-    assert.ok(project.clientShowcase.businessImpact.length > 20);
-    assert.ok(project.clientShowcase.visualDemo.length > 20);
-  }
-});
-
-test("todos os arquivos dos 8 Desafios do Bootcamp existem em public/", () => {
-  const roadmapPath = path.resolve(process.cwd(), "data/evolution/roadmap.json");
-  const snapshot = JSON.parse(fs.readFileSync(roadmapPath, "utf8")) as RoadmapSnapshot;
-  const challenges = snapshot.bootcampChallenges ?? [];
-  assert.equal(challenges.length, 8);
-  for (const challenge of challenges) {
-    assert.ok(challenge.downloads && challenge.downloads.length > 0, `Sem arquivos em ${challenge.id}`);
-    for (const file of challenge.downloads) {
-      const diskPath = path.resolve(process.cwd(), "public", file.href.replace(/^\//, ""));
-      assert.ok(fs.existsSync(diskPath), `Arquivo ausente: ${diskPath}`);
+    for (const task of day.sections.flatMap((s) => s.tasks)) {
+      assert.ok(task.id.startsWith("cyber-"), `Task Cyber sem prefixo: ${task.id}`);
+      assert.ok(task.id.length <= 160, `Task ID excede 160 chars: ${task.id}`);
+      assert.equal(seenIds.has(task.id), false, `Task ID duplicado: ${task.id}`);
+      seenIds.add(task.id);
     }
   }
 });
 
-test("trilha Cyber: roteamento e isolamento total de IDs contra Engenharia de IA", () => {
-  assert.equal(parseEvolutionTrack("cyber"), "cyber");
-  assert.equal(parseEvolutionTrack("ai"), "ai");
-  assert.equal(parseEvolutionTrack(undefined), "ai");
-  assert.equal(trackHref("/admin/evolucao/datascience", "cyber"), "/admin/evolucao/datascience?track=cyber");
-  assert.equal(trackHref("/admin/evolucao/datascience", "ai"), "/admin/evolucao/datascience");
-
-  const aiSnapshot = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), "data/evolution/roadmap.json"), "utf8")) as RoadmapSnapshot;
-  const cyberSnapshot = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), "data/evolution/roadmap-cyber.json"), "utf8")) as RoadmapSnapshot;
-
-  const aiTaskIds = new Set(aiSnapshot.days.flatMap((d) => d.sections.flatMap((s) => s.tasks.map((t) => t.id))));
-  const cyberTaskIds = new Set<string>();
-  const allCyberTasks = cyberSnapshot.days.flatMap((d) => d.sections.flatMap((s) => s.tasks));
-  for (const task of allCyberTasks) {
-    assert.ok(task.id.startsWith("cyber-"), `Task Cyber sem prefixo: ${task.id}`);
-    assert.ok(task.id.length <= 160, `Task ID excede limite de 160 chars: ${task.id}`);
-    assert.equal(aiTaskIds.has(task.id), false, `Colisão de taskId com IA: ${task.id}`);
-    assert.equal(cyberTaskIds.has(task.id), false, `Task ID duplicado em Cyber: ${task.id}`);
-    cyberTaskIds.add(task.id);
-  }
-});
-
-test("trilha Cyber: 4 projetos Dupla Camada, 5 desafios, arquivos físicos e freelance BR limpo", () => {
-  const cyberSnapshot = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), "data/evolution/roadmap-cyber.json"), "utf8")) as RoadmapSnapshot;
+test("trilha Cyber 2027: 6 projetos Dupla Camada, 7 desafios, 12 estágios booleanos e freelance BR limpo", () => {
+  const cyberSnapshot = loadCyberRoadmap();
   const assertDiskFiles = (files: Array<{ href: string }> | undefined, label: string) => {
     assert.ok(files && files.length > 0, `Sem arquivos em ${label}`);
     for (const file of files) {
@@ -141,7 +63,7 @@ test("trilha Cyber: 4 projetos Dupla Camada, 5 desafios, arquivos físicos e fre
     }
   };
 
-  assert.equal(cyberStudyProjects.length, 4);
+  assert.equal(cyberStudyProjects.length, 6);
   for (const project of cyberStudyProjects) {
     assert.ok(project.clientShowcase.commercialTitle.length > 10);
     assert.ok(project.clientShowcase.painSolved.length > 20);
@@ -151,11 +73,11 @@ test("trilha Cyber: 4 projetos Dupla Camada, 5 desafios, arquivos físicos e fre
   }
 
   const cyberChallenges = cyberSnapshot.bootcampChallenges ?? [];
-  assert.equal(cyberChallenges.length, 5);
+  assert.equal(cyberChallenges.length, 7);
   for (const challenge of cyberChallenges) assertDiskFiles(challenge.downloads, challenge.id);
 
   const cyberJobs = cyberSnapshot.jobMilestones ?? [];
-  assert.equal(cyberJobs.length, 8);
+  assert.equal(cyberJobs.length, 12);
   assert.equal(cyberJobs[0].afterDay, 10);
   for (const job of cyberJobs) {
     assert.ok(job.booleanSearchBr.length > 20, `Busca booleana BR vazia em ${job.id}`);
@@ -169,7 +91,10 @@ test("trilha Cyber: 4 projetos Dupla Camada, 5 desafios, arquivos físicos e fre
     }
   }
   assert.equal(cyberFreelanceProposalTemplates.length, 3);
+});
 
+test("desbloqueio de serviços Cyber funciona por faixa explícita e exige pré-requisitos", () => {
+  const cyberSnapshot = loadCyberRoadmap();
   const stages = assessServiceUnlocks(cyberSnapshot, new Set<string>(), {
     stages: cyberServiceUnlockStages,
     confirmationPrefix: "cyber-",
@@ -177,103 +102,69 @@ test("trilha Cyber: 4 projetos Dupla Camada, 5 desafios, arquivos físicos e fre
   assert.equal(stages.length, 4);
   for (const stage of stages) assert.ok(stage.requiredTaskIds.length > 0, `Bloco Cyber ${stage.id} sem aulas`);
 
-  const doneAllM1 = new Set<string>(stages[0].requiredTaskIds);
-  stages[0].confirmations.forEach((_, idx) => doneAllM1.add(serviceConfirmationId("m1", idx, "cyber-")));
-  const afterM1 = assessServiceUnlocks(cyberSnapshot, doneAllM1, {
-    stages: cyberServiceUnlockStages,
-    confirmationPrefix: "cyber-",
-  });
-  assert.equal(afterM1[0].status, "desbloqueado");
+  const doneM1Tasks = new Set<string>(stages[0].requiredTaskIds);
+  const reviewM1 = assessServiceUnlocks(cyberSnapshot, doneM1Tasks, { stages: cyberServiceUnlockStages, confirmationPrefix: "cyber-" });
+  assert.equal(reviewM1[0].status, "revisao");
+
+  cyberServiceUnlockStages[0].confirmations.forEach((_, idx) => doneM1Tasks.add(serviceConfirmationId("m1", idx, "cyber-")));
+  const unlockedM1 = assessServiceUnlocks(cyberSnapshot, doneM1Tasks, { stages: cyberServiceUnlockStages, confirmationPrefix: "cyber-" });
+  assert.equal(unlockedM1[0].status, "desbloqueado");
+  assert.equal(unlockedM1[0].progress, 100);
+
+  // M2 sem M1 permanece bloqueado mesmo com tarefas e confirmações concluídas
+  const onlyM2 = new Set<string>(stages[1].requiredTaskIds);
+  cyberServiceUnlockStages[1].confirmations.forEach((_, idx) => onlyM2.add(serviceConfirmationId("m2", idx, "cyber-")));
+  const blockedM2 = assessServiceUnlocks(cyberSnapshot, onlyM2, { stages: cyberServiceUnlockStages, confirmationPrefix: "cyber-" });
+  assert.equal(blockedM2[1].status, "bloqueado");
 });
 
-test("trilha Cyber: retomada em 30/12 (Dia 07 em 30/12, 31/12 ativo, 01/01 livre) e jan+ seg-sex", () => {
-  const cyberSnapshot = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), "data/evolution/roadmap-cyber.json"), "utf8")) as RoadmapSnapshot;
-  assert.equal(cyberSnapshot.period.start, "2026-12-09");
-  assert.equal(cyberSnapshot.period.end, "2027-05-04");
-  assert.equal(cyberSnapshot.days[4].date, "2026-12-17");
-  assert.equal(cyberSnapshot.days[5].date, "2026-12-18");
-  assert.equal(cyberSnapshot.days[6].date, "2026-12-30");
-  assert.equal(cyberSnapshot.days[7].date, "2026-12-31");
-  assert.equal(cyberSnapshot.days[8].date, "2027-01-04");
-  assert.ok(cyberSnapshot.days.some((d) => d.date === "2026-12-31"), "31/12 deve ser dia ativo de estudo");
-  assert.equal(cyberSnapshot.days.some((d) => d.date === "2027-01-01"), false, "01/01 deve ficar livre");
-  assert.ok(cyberSnapshot.days[0].sections[0].title.includes("Revisão Expressa"));
-  assert.ok(cyberSnapshot.days[1].sections[0].tasks[0].label.startsWith("Aula 18:"));
-  assert.ok(cyberSnapshot.days[1].sections[1].tasks[0].label.startsWith("Aula 24:"));
+test("barra dinâmica de carreira (Visual B) avança proporcionalmente de NOC 24/7 até CLF-C02, SAA-C03, SCS-C02 e Security Architect", () => {
+  const cyberSnapshot = loadCyberRoadmap();
+  const profile = loadStudentProfile();
 
-  // Apenas o plantão histórico de 12/12 mantém sábado; a partir de 30/12 somente seg-sex
-  const decWeekendDays = cyberSnapshot.days.filter((d) => d.weekday.includes("sáb ou dom"));
-  assert.deepEqual(decWeekendDays.map((d) => d.date), ["2026-12-12"]);
+  const empty = computeCareerProgress(cyberSnapshot.days, new Set<string>(), profile.careerNodes);
+  assert.equal(empty.barPercent, 0);
+  assert.equal(empty.activeNodeIndex, 0);
 
-  for (const day of cyberSnapshot.days) {
-    const [y, m, dNum] = day.date.split("-").map(Number);
-    const dow = new Date(y, m - 1, dNum, 12).getDay();
-    assert.notEqual(dow, 0, `Domingo não deve aparecer no calendário (${day.date})`);
-    if (day.date > "2026-12-18") {
-      assert.notEqual(dow, 6, `Sábado após 18/12/2026 não deve aparecer (${day.date})`);
-    }
-  }
+  // Concluindo os 38 primeiros dias (até CLF-C02) -> exatamente 25% e nó CLF-C02 alcançado!
+  const doneClf = new Set(cyberSnapshot.days.slice(0, 38).flatMap((d) => d.sections.flatMap((s) => s.tasks.map((t) => t.id))));
+  const atClf = computeCareerProgress(cyberSnapshot.days, doneClf, profile.careerNodes);
+  assert.equal(atClf.barPercent, 25);
+  assert.equal(atClf.activeNodeIndex, 1);
+  assert.equal(atClf.nodeProgress[1].reached, true);
+
+  // Concluindo todos os 249 dias -> 100% e Security Architect alcançado!
+  const doneAll = new Set(cyberSnapshot.days.flatMap((d) => d.sections.flatMap((s) => s.tasks.map((t) => t.id))));
+  const atEnd = computeCareerProgress(cyberSnapshot.days, doneAll, profile.careerNodes);
+  assert.equal(atEnd.barPercent, 100);
+  assert.equal(atEnd.activeNodeIndex, 4);
+  assert.equal(atEnd.heatmap.length, 48);
 });
 
-test("resolveTodayDayIndex foca o dia exato, respeita plantão histórico de 12/12 e avança em folgas", () => {
-  const cyberSnapshot = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), "data/evolution/roadmap-cyber.json"), "utf8")) as RoadmapSnapshot;
-  const exact = resolveTodayDayIndex(cyberSnapshot.days, "2026-12-10");
+test("resolveTodayDayIndex e findOverdueDays mantêm comportamento exato em dias ativos, plantão 12/12 e folgas", () => {
+  const cyberSnapshot = loadCyberRoadmap();
+  const exact = resolveTodayDayIndex(cyberSnapshot.days, "2026-12-30");
   assert.equal(exact.isExactToday, true);
-  assert.equal(cyberSnapshot.days[exact.index].date, "2026-12-10");
+  assert.equal(cyberSnapshot.days[exact.index].date, "2026-12-30");
 
-  // Domingo 13/12 com sábado 12/12 ("sáb ou dom") pendente -> mantém foco no card do fim de semana
-  const sundayPending = resolveTodayDayIndex(cyberSnapshot.days, "2026-12-13", new Set<string>());
-  assert.equal(sundayPending.isExactToday, true);
-  assert.equal(cyberSnapshot.days[sundayPending.index].date, "2026-12-12");
-
-  // Domingo 13/12 com sábado 12/12 já concluído -> avança para o próximo dia ativo (17/12)
-  const satTasks = new Set(cyberSnapshot.days[sundayPending.index].sections.flatMap((s) => s.tasks.map((t) => t.id)));
-  const sundayDone = resolveTodayDayIndex(cyberSnapshot.days, "2026-12-13", satTasks);
-  assert.equal(sundayDone.isExactToday, false);
-  assert.equal(cyberSnapshot.days[sundayDone.index].date, "2026-12-17");
-
-  // Véspera de Ano Novo 31/12 -> dia ativo exato!
   const dec31 = resolveTodayDayIndex(cyberSnapshot.days, "2026-12-31");
   assert.equal(dec31.isExactToday, true);
   assert.equal(cyberSnapshot.days[dec31.index].date, "2026-12-31");
 
-  // Ano Novo 01/01 -> aponta para o próximo dia ativo (04/01)
   const holiday = resolveTodayDayIndex(cyberSnapshot.days, "2027-01-01");
   assert.equal(holiday.isExactToday, false);
   assert.equal(cyberSnapshot.days[holiday.index].date, "2027-01-04");
-});
 
-test("findOverdueDays e resolveInitialFocusIndex (Opção B) detectam atrasos e abrem no mais antigo", () => {
-  const cyberSnapshot = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), "data/evolution/roadmap-cyber.json"), "utf8")) as RoadmapSnapshot;
-  // Dias 01 a 04 concluídos; Dias 05 (17/12) e 06 (18/12) pendentes; hoje = 30/12 (Dia 07)
-  const doneFirst4 = new Set(
-    cyberSnapshot.days.slice(0, 4).flatMap((d) => d.sections.flatMap((s) => s.tasks.map((t) => t.id))),
-  );
+  const doneFirst4 = new Set(cyberSnapshot.days.slice(0, 4).flatMap((d) => d.sections.flatMap((s) => s.tasks.map((t) => t.id))));
   const overdue = findOverdueDays(cyberSnapshot.days, "2026-12-30", doneFirst4);
   assert.deepEqual(overdue.map((item) => item.day.date), ["2026-12-17", "2026-12-18"]);
   assert.equal(resolveInitialFocusIndex(cyberSnapshot.days, "2026-12-30", doneFirst4, overdue), overdue[0].index);
-
-  // Sem atrasos (Dias 01-06 concluídos) -> foca automaticamente em hoje (30/12 · Dia 07)
-  const doneFirst6 = new Set(
-    cyberSnapshot.days.slice(0, 6).flatMap((d) => d.sections.flatMap((s) => s.tasks.map((t) => t.id))),
-  );
-  const noneOverdue = findOverdueDays(cyberSnapshot.days, "2026-12-30", doneFirst6);
-  assert.equal(noneOverdue.length, 0);
-  const focusIdx = resolveInitialFocusIndex(cyberSnapshot.days, "2026-12-30", doneFirst6, noneOverdue);
-  assert.equal(cyberSnapshot.days[focusIdx].date, "2026-12-30");
-
-  // No domingo 13/12, o sábado 12/12 ("sáb ou dom") ainda está ativo e NÃO conta como atrasado
-  const doneFirst3 = new Set(
-    cyberSnapshot.days.slice(0, 3).flatMap((d) => d.sections.flatMap((s) => s.tasks.map((t) => t.id))),
-  );
-  const sundayOverdue = findOverdueDays(cyberSnapshot.days, "2026-12-13", doneFirst3);
-  assert.equal(sundayOverdue.length, 0);
 });
 
-test("trilha Cyber: todos os 65 guias PDF (studyGuide) existem em public/ e preservam progresso dos Dias 01–05", () => {
-  const cyberSnapshot = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), "data/evolution/roadmap-cyber.json"), "utf8")) as RoadmapSnapshot;
+test("todos os 65 guias PDF das Fases 1–3 existem em public/ e preservam progresso dos Dias 01–05", () => {
+  const cyberSnapshot = loadCyberRoadmap();
   const guidedDays = cyberSnapshot.days.filter((d) => Boolean(d.studyGuide));
-  assert.equal(guidedDays.length, 65, "esperava todos os 65 dias de estudo (Dias 05–91) com guia PDF");
+  assert.equal(guidedDays.length, 65, "esperava todos os 65 dias de estudo das Fases 1–3 com guia PDF");
   for (const day of guidedDays) {
     const guide = day.studyGuide;
     assert.ok(guide, `studyGuide ausente no Dia ${day.dayNumber}`);

@@ -1,0 +1,16 @@
+{
+  "organization": "GlobalPay Enterprise AWS",
+  "accounts": [
+    { "name": "management", "ou": "Root", "role": "Organizations + Billing + SCPs (zero workloads)" },
+    { "name": "security-audit", "ou": "Security", "role": "Delegated Admin: GuardDuty, Security Hub, Inspector, IAM Access Analyzer" },
+    { "name": "log-archive", "ou": "Security", "role": "Immutable S3 Object Lock (CloudTrail + VPC Flow Logs IPv4/IPv6)" },
+    { "name": "network-hub", "ou": "Infrastructure", "role": "Transit Gateway + Egress Inspection + Route53 Resolver" },
+    { "name": "workloads-prod", "ou": "Workloads", "role": "Production EKS/ECS + RDS Multi-AZ + Bedrock PrivateLink" }
+  ],
+  "mandatoryScps": [
+    "SCP-01: DenyLeaveOrganization & DenyRootAccountUsage",
+    "SCP-02: DenyDisableSecurityControls (CloudTrail, GuardDuty, SecurityHub, Config)",
+    "SCP-03: RequireIMDSv2AndEncryptedStorage",
+    "SCP-04: RestrictApprovedRegions (us-east-1, eu-west-1, sa-east-1)"
+  ]
+}

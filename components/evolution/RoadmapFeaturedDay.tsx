@@ -1,25 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { AlertTriangle, ArrowDown, BookOpen, BriefcaseBusiness, CalendarCheck2, Check, CheckCircle2, ChevronLeft, ChevronRight, Clock3, ExternalLink } from "lucide-react";
+import { AlertTriangle, ArrowDown, BookOpen, BriefcaseBusiness, CalendarCheck2, Check, CheckCircle2, ChevronLeft, ChevronRight, Clock3, ExternalLink, RefreshCw } from "lucide-react";
+import type { DayCareerContext } from "@/lib/evolution/roadmap-day-helpers";
 import type { OverdueDaySummary } from "@/lib/evolution/roadmap-focus";
-import type { RoadmapBootcampChallenge, RoadmapCareerPost, RoadmapDay, RoadmapFreelanceMilestone, RoadmapJobMilestone } from "@/lib/evolution/types";
-import { trackHref, type EvolutionTrackId } from "@/lib/evolution/tracks";
+import type { RoadmapDay } from "@/lib/evolution/types";
 import { FridayJobsBlock, JobMilestoneDayBlock, LinkedInDayBlock } from "./RoadmapCareerBlocks";
 import { BootcampChallengeBlock, FreelanceDayBlock } from "./RoadmapFreelanceBlock";
 import { RoadmapStudyGuideCard } from "./RoadmapStudyGuideCard";
-
-export type DayCareerContext = {
-  bioUpdates: Array<{ id: string; afterDay: number; title: string; rationale: string; linkedinTitle: string; linkedinAbout?: string }>;
-  skills: Array<{ id: string; afterDay: number; skill: string; evidence: string }>;
-  posts: RoadmapCareerPost[];
-  jobMilestone: RoadmapJobMilestone | null;
-  freelanceMilestone: RoadmapFreelanceMilestone | null;
-  bootcampChallenge: RoadmapBootcampChallenge | null;
-  activeJobStage: RoadmapJobMilestone | null;
-  isFridayRoutine: boolean;
-  careerTaskIds: string[];
-};
 
 function formatShortDate(iso: string) {
   const [, month, day] = iso.split("-");
@@ -93,21 +81,22 @@ export function DaySummaryBadges({
 }) {
   const skillLabel = ctx.skills.length === 1 ? "Competência" : "Competências";
   const statusBadge = overdueRemaining > 0
-    ? { cls: "is-overdue", label: `Atrasado · faltam ${overdueRemaining}` }
+    ? { cls: "is-overdue", label: `Atrasado · ${overdueRemaining}` }
     : isCompleted
       ? { cls: "is-done", label: "Concluído" }
       : null;
   const entries: Array<[boolean, string, string]> = [
     [Boolean(day.studyGuide?.hasLab), "is-pdf-lab", "PDF + Lab"],
     [day.studyGuide?.mode === "pdf" && !day.studyGuide?.hasLab, "is-pdf", "Guia PDF"],
+    [Boolean(day.spiralReview), "is-spiral", "Espiral"],
     [day.kind === "project", "is-project", "Projeto"],
-    [ctx.bioUpdates.length > 0, "is-bio", "Bio/Sobre"],
+    [ctx.bioUpdates.length > 0, "is-bio", "LinkedIn"],
     [ctx.skills.length > 0, "is-skill", `+${ctx.skills.length} ${skillLabel}`],
-    [ctx.posts.length > 0, "is-post", "Post LinkedIn"],
+    [ctx.posts.length > 0, "is-post", "Post"],
     [Boolean(ctx.jobMilestone), "is-jobs", "Vagas & CV"],
     [Boolean(ctx.freelanceMilestone), "is-freelance", "Freelance"],
-    [Boolean(ctx.bootcampChallenge), "is-bootcamp", "Desafio Bootcamp"],
-    [ctx.isFridayRoutine, "is-friday", "Sexta de Vagas"],
+    [Boolean(ctx.bootcampChallenge), "is-bootcamp", "Desafio"],
+    [ctx.isFridayRoutine, "is-friday", "Sexta"],
   ];
   const badges = [
     ...(statusBadge ? [statusBadge] : []),
@@ -117,6 +106,29 @@ export function DaySummaryBadges({
   return <div className="evo-day-badges">{badges.map((b) => <span key={b.label} className={`evo-badge ${b.cls}`}>{b.label}</span>)}</div>;
 }
 
+function DayResourceHeader({ day }: { day: RoadmapDay }) {
+  if (day.studyGuide) return <RoadmapStudyGuideCard guide={day.studyGuide} phaseTitle={day.phaseTitle} />;
+  if (day.note && day.kind !== "project") {
+    return (
+      <div className="evo-ondemand-guide-note">
+        <strong>Guia PDF calibrado sob demanda</strong>
+        <p>{day.note}</p>
+      </div>
+    );
+  }
+  if (!day.courses?.length) return null;
+  return (
+    <div className="evo-day-courses">
+      {day.courses.map((course) => (
+        <article key={course.id} className="evo-course-bar">
+          <div><span className="evo-course-kicker">{day.phaseTitle}</span><h3>{course.title}</h3></div>
+          <a href={course.url} target="_blank" rel="noreferrer">Abrir curso <ExternalLink size={12} /></a>
+        </article>
+      ))}
+    </div>
+  );
+}
+
 export function DayBodyContent({
   day,
   ctx,
@@ -124,7 +136,6 @@ export function DayBodyContent({
   copiedId,
   onToggle,
   onCopy,
-  track,
   taskPrefix,
 }: {
   day: RoadmapDay;
@@ -133,7 +144,6 @@ export function DayBodyContent({
   copiedId: string | null;
   onToggle: (id: string, checked: boolean) => void;
   onCopy: (id: string, value: string) => void;
-  track: EvolutionTrackId;
   taskPrefix: string;
 }) {
   return (
@@ -141,7 +151,7 @@ export function DayBodyContent({
       <div className="evo-day-block">
         <div className="evo-day-block-head">
           <BookOpen size={15} />
-          <span>{day.kind === "project" ? "PROJETO DE HOJE" : "AULAS DE HOJE"}</span>
+          <span>{day.kind === "project" ? "PROJETO DE HOJE" : "ESTUDO & PRÁTICA DE HOJE"}</span>
         </div>
 
         {day.kind === "project" && day.projectSlug ? (
@@ -149,27 +159,22 @@ export function DayBodyContent({
             <BriefcaseBusiness size={18} />
             <div>
               <strong>{day.note}</strong>
-              <small>Baixe os arquivos sintéticos e siga o roteiro de execução na página do projeto.</small>
+              <small>Regra Anti-Cognitive Surrender: arquitetura na mão primeiro → IA depois → Defesa Sem Consulta no chat.</small>
             </div>
-            <Link href={trackHref(`/admin/evolucao/datascience/projetos/${day.projectSlug}`, track)}>Abrir projeto →</Link>
+            <Link href={`/admin/evolucao/datascience/projetos/${day.projectSlug}`}>Abrir projeto →</Link>
           </div>
         ) : null}
 
-        {day.studyGuide ? (
-          <RoadmapStudyGuideCard guide={day.studyGuide} phaseTitle={day.phaseTitle} />
-        ) : day.courses?.length ? (
-          <div className="evo-day-courses">
-            {day.courses.map((course) => (
-              <article key={course.id} className="evo-course-bar">
-                <div>
-                  <span className="evo-course-kicker">{day.phaseTitle}</span>
-                  <h3>{course.title}</h3>
-                </div>
-                <a href={course.url} target="_blank" rel="noreferrer">
-                  Abrir curso <ExternalLink size={12} />
-                </a>
-              </article>
-            ))}
+        <DayResourceHeader day={day} />
+
+        {day.spiralReview ? (
+          <div className="evo-spiral-callout">
+            <RefreshCw size={15} />
+            <div>
+              <strong>Prática Espiral · {day.spiralReview.topic}</strong>
+              <p>{day.spiralReview.task}</p>
+              {day.spiralReview.ritual ? <small>{day.spiralReview.ritual}</small> : null}
+            </div>
           </div>
         ) : null}
 
@@ -187,27 +192,11 @@ export function DayBodyContent({
         ))}
       </div>
 
-      <LinkedInDayBlock
-        bioUpdates={ctx.bioUpdates}
-        skills={ctx.skills}
-        posts={ctx.posts}
-        completed={completed}
-        copiedId={copiedId}
-        onToggle={onToggle}
-        onCopy={onCopy}
-      />
-      {ctx.jobMilestone ? (
-        <JobMilestoneDayBlock dayNumber={day.dayNumber} job={ctx.jobMilestone} completed={completed} copiedId={copiedId} onToggle={onToggle} onCopy={onCopy} />
-      ) : null}
-      {ctx.bootcampChallenge ? (
-        <BootcampChallengeBlock challenge={ctx.bootcampChallenge} completed={completed} onToggle={onToggle} />
-      ) : null}
-      {ctx.freelanceMilestone ? (
-        <FreelanceDayBlock milestone={ctx.freelanceMilestone} completed={completed} copiedId={copiedId} onToggle={onToggle} onCopy={onCopy} servicesHref={trackHref("/admin/evolucao/datascience/servicos", track)} />
-      ) : null}
-      {ctx.isFridayRoutine && ctx.activeJobStage ? (
-        <FridayJobsBlock dayNumber={day.dayNumber} date={day.date} stage={ctx.activeJobStage} completed={completed} copiedId={copiedId} onToggle={onToggle} onCopy={onCopy} taskPrefix={taskPrefix} />
-      ) : null}
+      <LinkedInDayBlock bioUpdates={ctx.bioUpdates} skills={ctx.skills} posts={ctx.posts} completed={completed} copiedId={copiedId} onToggle={onToggle} onCopy={onCopy} />
+      {ctx.jobMilestone ? <JobMilestoneDayBlock dayNumber={day.dayNumber} job={ctx.jobMilestone} completed={completed} copiedId={copiedId} onToggle={onToggle} onCopy={onCopy} /> : null}
+      {ctx.bootcampChallenge ? <BootcampChallengeBlock challenge={ctx.bootcampChallenge} completed={completed} onToggle={onToggle} /> : null}
+      {ctx.freelanceMilestone ? <FreelanceDayBlock milestone={ctx.freelanceMilestone} completed={completed} copiedId={copiedId} onToggle={onToggle} onCopy={onCopy} servicesHref="/admin/evolucao/datascience/servicos" /> : null}
+      {ctx.isFridayRoutine && ctx.activeJobStage ? <FridayJobsBlock dayNumber={day.dayNumber} date={day.date} stage={ctx.activeJobStage} completed={completed} copiedId={copiedId} onToggle={onToggle} onCopy={onCopy} taskPrefix={taskPrefix} /> : null}
     </div>
   );
 }
@@ -220,15 +209,9 @@ function getFeaturedPillState(input: {
   isCompleted: boolean;
 }) {
   const { selectedIndex, todayIndex, isExactToday, overdueRemaining, isCompleted } = input;
-  if (overdueRemaining > 0) {
-    return { cls: "is-overdue", label: `ATRASADO · FALTAM ${overdueRemaining}`, icon: AlertTriangle };
-  }
-  if (isCompleted) {
-    return { cls: "is-done", label: selectedIndex === todayIndex ? "HOJE · CONCLUÍDO" : "DIA CONCLUÍDO", icon: CheckCircle2 };
-  }
-  if (selectedIndex === todayIndex) {
-    return { cls: "is-today", label: isExactToday ? "HOJE" : "PRÓXIMO DIA · FOLGA HOJE", icon: CalendarCheck2 };
-  }
+  if (overdueRemaining > 0) return { cls: "is-overdue", label: `ATRASADO · FALTAM ${overdueRemaining}`, icon: AlertTriangle };
+  if (isCompleted) return { cls: "is-done", label: selectedIndex === todayIndex ? "HOJE · CONCLUÍDO" : "DIA CONCLUÍDO", icon: CheckCircle2 };
+  if (selectedIndex === todayIndex) return { cls: "is-today", label: isExactToday ? "FOCO DE HOJE" : "PRÓXIMO DIA · FOLGA HOJE", icon: CalendarCheck2 };
   return { cls: "", label: selectedIndex < todayIndex ? "DIA ANTERIOR" : "DIA POSTERIOR", icon: CalendarCheck2 };
 }
 
@@ -248,7 +231,6 @@ export function RoadmapFeaturedDay({
   onJumpToDay,
   onToggle,
   onCopy,
-  track,
   taskPrefix,
 }: {
   day: RoadmapDay;
@@ -266,52 +248,31 @@ export function RoadmapFeaturedDay({
   onJumpToDay: () => void;
   onToggle: (id: string, checked: boolean) => void;
   onCopy: (id: string, value: string) => void;
-  track: EvolutionTrackId;
   taskPrefix: string;
 }) {
   const studyTasks = day.sections.flatMap((section) => section.tasks);
   const totalDayTasks = studyTasks.length + ctx.careerTaskIds.length;
-  const doneDayTasks = studyTasks.filter((t) => completed.has(t.id)).length
-    + ctx.careerTaskIds.filter((id) => completed.has(id)).length;
+  const doneDayTasks = studyTasks.filter((t) => completed.has(t.id)).length + ctx.careerTaskIds.filter((id) => completed.has(id)).length;
   const isCompleted = totalDayTasks > 0 && doneDayTasks === totalDayTasks;
   const isViewingToday = selectedIndex === todayIndex;
   const pill = getFeaturedPillState({ selectedIndex, todayIndex, isExactToday, overdueRemaining, isCompleted });
   const PillIcon = pill.icon;
 
   return (
-    <section
-      className={`evo-featured-day${day.kind === "project" ? " is-project" : ""}${overdueRemaining > 0 ? " is-overdue" : ""}`}
-      aria-label="Card principal do dia em foco"
-    >
+    <section className={`evo-featured-day${day.kind === "project" ? " is-project" : ""}${overdueRemaining > 0 ? " is-overdue" : ""}`} aria-label="Card principal do dia em foco">
       <div className="evo-featured-toolbar">
         <div className="evo-featured-status">
-          <span className={`evo-featured-pill ${pill.cls}`}>
-            <PillIcon size={13} />
-            {pill.label}
-          </span>
+          <span className={`evo-featured-pill ${pill.cls}`}><PillIcon size={13} />{pill.label}</span>
           <span className="evo-featured-counter">{doneDayTasks}/{totalDayTasks} concluídas</span>
         </div>
 
         <div className="evo-featured-controls">
           <div className="evo-featured-nav" role="group" aria-label="Navegar entre dias do plano">
-            <button type="button" onClick={onPrev} disabled={selectedIndex <= 0} aria-label="Dia anterior" title="Dia anterior">
-              <ChevronLeft size={16} />
-            </button>
-            <button
-              type="button"
-              className={`evo-featured-today-btn${isViewingToday ? " is-current" : ""}`}
-              onClick={onToday}
-              title="Voltar para o dia de hoje"
-            >
-              Hoje
-            </button>
-            <button type="button" onClick={onNext} disabled={selectedIndex >= totalDays - 1} aria-label="Próximo dia" title="Próximo dia">
-              <ChevronRight size={16} />
-            </button>
+            <button type="button" onClick={onPrev} disabled={selectedIndex <= 0} aria-label="Dia anterior" title="Dia anterior"><ChevronLeft size={16} /></button>
+            <button type="button" className={`evo-featured-today-btn${isViewingToday ? " is-current" : ""}`} onClick={onToday} title="Voltar para o dia de hoje">Hoje</button>
+            <button type="button" onClick={onNext} disabled={selectedIndex >= totalDays - 1} aria-label="Próximo dia" title="Próximo dia"><ChevronRight size={16} /></button>
           </div>
-          <button type="button" className="evo-featured-jump-btn" onClick={onJumpToDay}>
-            Ir para esse dia <ArrowDown size={14} />
-          </button>
+          <button type="button" className="evo-featured-jump-btn" onClick={onJumpToDay}>Ver no calendário <ArrowDown size={14} /></button>
         </div>
       </div>
 
@@ -326,16 +287,7 @@ export function RoadmapFeaturedDay({
         </div>
       </div>
 
-      <DayBodyContent
-        day={day}
-        ctx={ctx}
-        completed={completed}
-        copiedId={copiedId}
-        onToggle={onToggle}
-        onCopy={onCopy}
-        track={track}
-        taskPrefix={taskPrefix}
-      />
+      <DayBodyContent day={day} ctx={ctx} completed={completed} copiedId={copiedId} onToggle={onToggle} onCopy={onCopy} taskPrefix={taskPrefix} />
     </section>
   );
 }

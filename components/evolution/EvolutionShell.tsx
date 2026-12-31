@@ -3,13 +3,13 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
-import { Activity, BarChart3, BrainCircuit, BriefcaseBusiness, Clapperboard, Database, Dumbbell, House, LayoutGrid, Library, ListChecks, Menu, Radar, Settings, Sparkles, Trophy, UserRound, UsersRound } from "lucide-react";
+import { BarChart3, BrainCircuit, BriefcaseBusiness, Clapperboard, Database, Dumbbell, House, LayoutGrid, Library, ListChecks, Menu, Radar, Settings, ShieldCheck, Sparkles, Trophy, UserRound, UsersRound } from "lucide-react";
 import { EVO_THEME_EVENT, readStoredEvolutionTheme, type EvolutionTheme } from "./EvolutionThemeToggle";
 
 const base = "/admin/evolucao";
 const navigation = [
   { href: base, label: "Visão geral", icon: House },
-  { href: `${base}/datascience`, label: "IA & Cibersegurança", icon: BrainCircuit },
+  { href: `${base}/datascience`, label: "Cibersegurança & AWS", icon: ShieldCheck },
   { href: `${base}/rocha-tech`, label: "Canal Rocha Tech", icon: Clapperboard },
   { href: `${base}/carlos-rocha`, label: "Canal Carlos Rocha", icon: UserRound },
   { href: `${base}/insta-shape`, label: "Insta / Shape", icon: Dumbbell },
@@ -26,8 +26,8 @@ const rochaTechNavigation = [
   { href: `${base}/rocha-tech/configuracoes`, label: "Configurações", icon: Settings },
 ];
 
-const dataScienceNavigation = [
-  { href: `${base}/datascience`, label: "Plano de estudos", icon: ListChecks },
+const cyberNavigation = [
+  { href: `${base}/datascience`, label: "Plano & Perfil", icon: ListChecks },
   { href: `${base}/datascience/servicos`, label: "Freelance & Serviços", icon: BriefcaseBusiness },
 ];
 
@@ -41,8 +41,7 @@ const carlosRochaNavigation = [
 export function EvolutionShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const trackSuffix = searchParams.get("track") === "cyber" ? "?track=cyber" : "";
-  const [theme, setTheme] = useState<EvolutionTheme>("light");
+  const [theme, setTheme] = useState<EvolutionTheme>("dark");
 
   useEffect(() => {
     const sync = () => setTheme(readStoredEvolutionTheme());
@@ -64,7 +63,7 @@ export function EvolutionShell({ children }: { children: React.ReactNode }) {
     <div className="evo-shell" data-evo-theme={theme}>
       <aside className="evo-sidebar">
         <Link className="evo-brand" href={base}>
-          <span><Activity size={20} /></span>
+          <span><ShieldCheck size={20} /></span>
           <div>Central de <strong>Evolução</strong></div>
         </Link>
         <p className="evo-nav-label">SEU SISTEMA</p>
@@ -76,9 +75,9 @@ export function EvolutionShell({ children }: { children: React.ReactNode }) {
                 <Link href={href} className={`evo-nav-item${active ? " is-active" : ""}`} aria-current={pathname === href ? "page" : undefined}>
                   <Icon size={18} /><span>{label}</span>
                 </Link>
-                {href.endsWith("/datascience") && active ? <div className="evo-subnav">{dataScienceNavigation.map(({ href: childHref, label: childLabel, icon: ChildIcon }) => {
+                {href.endsWith("/datascience") && active ? <div className="evo-subnav">{cyberNavigation.map(({ href: childHref, label: childLabel, icon: ChildIcon }) => {
                   const childActive = childHref === `${base}/datascience` ? pathname === childHref : pathname.startsWith(childHref);
-                  return <Link key={childHref} href={`${childHref}${trackSuffix}`} className={childActive ? "is-active" : ""} aria-current={childActive ? "page" : undefined}><ChildIcon size={14} /><span>{childLabel}</span></Link>;
+                  return <Link key={childHref} href={childHref} className={childActive ? "is-active" : ""} aria-current={childActive ? "page" : undefined}><ChildIcon size={14} /><span>{childLabel}</span></Link>;
                 })}</div> : null}
                 {href.endsWith("/rocha-tech") && active ? <div className="evo-subnav">{rochaTechNavigation.map(({ href: childHref, label: childLabel, icon: ChildIcon }) => {
                   const childActive = childHref.includes("?") ? pathname === `${base}/rocha-tech` && searchParams.get("view") === "inteligencia" : childHref === `${base}/rocha-tech` ? pathname === childHref && !searchParams.get("view") : pathname.startsWith(childHref);
@@ -98,10 +97,10 @@ export function EvolutionShell({ children }: { children: React.ReactNode }) {
         </div>
       </aside>
       <header className="evo-mobile-nav">
-        <Link className="evo-brand" href={base}><span><Activity size={18} /></span><div>Central de <strong>Evolução</strong></div></Link>
+        <Link className="evo-brand" href={base}><span><ShieldCheck size={18} /></span><div>Central de <strong>Evolução</strong></div></Link>
         <details>
           <summary aria-label="Abrir menu"><Menu size={21} /></summary>
-          <nav>{navigation.map(({ href, label }) => <Link key={href} href={href}>{label}</Link>)}{dataScienceNavigation.map(({ href, label }) => <Link className="is-child" key={href} href={href}>↳ {label}</Link>)}{rochaTechNavigation.map(({ href, label }) => <Link className="is-child" key={href} href={href}>↳ {label}</Link>)}{carlosRochaNavigation.map(({ href, label }) => <Link className="is-child" key={href} href={href}>↳ {label}</Link>)}</nav>
+          <nav>{navigation.map(({ href, label }) => <Link key={href} href={href}>{label}</Link>)}{cyberNavigation.map(({ href, label }) => <Link className="is-child" key={href} href={href}>↳ {label}</Link>)}{rochaTechNavigation.map(({ href, label }) => <Link className="is-child" key={href} href={href}>↳ {label}</Link>)}{carlosRochaNavigation.map(({ href, label }) => <Link className="is-child" key={href} href={href}>↳ {label}</Link>)}</nav>
         </details>
       </header>
       <div className="evo-main">{children}</div>

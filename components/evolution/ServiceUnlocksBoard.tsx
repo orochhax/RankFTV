@@ -3,10 +3,9 @@
 import Link from "next/link";
 import { useState, useTransition } from "react";
 import { ArrowRight, Check, LockKeyhole, ShieldCheck } from "lucide-react";
-import { assessServiceUnlocks, serviceConfirmationId, serviceUnlockStages, type ServiceUnlockStage } from "@/lib/evolution/service-unlocks";
-import type { FreelancePlatformSetup, ProposalTemplate } from "@/lib/evolution/freelance-profiles";
-import { trackHref, type EvolutionTrackId } from "@/lib/evolution/tracks";
-import type { RoadmapSnapshot } from "@/lib/evolution/types";
+import { cyberFreelancePlatformSetups, cyberFreelanceProposalTemplates, cyberServiceUnlockStages } from "@/lib/evolution/cyber-freelance";
+import { assessServiceUnlocks, serviceConfirmationId, type ServiceUnlockStage } from "@/lib/evolution/service-unlocks";
+import type { FreelancePlatformSetup, ProposalTemplate, RoadmapSnapshot } from "@/lib/evolution/types";
 import { FreelanceProfilesPanel } from "./FreelanceProfilesPanel";
 
 const statusLabels = {
@@ -20,19 +19,17 @@ export function ServiceUnlocksBoard({
   roadmap,
   initialCompleted,
   onToggle,
-  track = "ai",
-  platformSetups,
-  proposalTemplates,
-  stages: customStages = serviceUnlockStages,
-  confirmationPrefix = "",
-  summaryText = "Cada bloco técnico de serviços corporativos só é liberado depois das aulas do marco na Curva C e das três evidências confirmadas.",
-  ladderEyebrow,
-  ladderTitle,
+  platformSetups = cyberFreelancePlatformSetups,
+  proposalTemplates = cyberFreelanceProposalTemplates,
+  stages: customStages = cyberServiceUnlockStages,
+  confirmationPrefix = "cyber-",
+  summaryText = "Cada bloco de serviços de Cibersegurança & Cloud só é liberado depois das aulas do marco correspondente e das três evidências confirmadas.",
+  ladderEyebrow = "EVOLUÇÃO SINCRONIZADA COM A TRILHA CYBER",
+  ladderTitle = "Escada de Serviços, Bios e Reajuste de Preço (5 Marcos)",
 }: {
   roadmap: RoadmapSnapshot;
   initialCompleted: string[];
   onToggle: (taskId: string, completed: boolean) => Promise<void>;
-  track?: EvolutionTrackId;
   platformSetups?: FreelancePlatformSetup[];
   proposalTemplates?: ProposalTemplate[];
   stages?: ServiceUnlockStage[];
@@ -99,7 +96,7 @@ export function ServiceUnlocksBoard({
           })}</div>
         </div>
         {stage.prerequisites.length ? <small className="evo-unlock-prerequisite">Pré-requisito: {stage.prerequisites.map((item) => item.toUpperCase()).join(", ")}</small> : null}
-        <Link href={trackHref("/admin/evolucao/datascience", track)}>Abrir atividades até o dia {stage.unlockDay}<ArrowRight size={15} /></Link>
+        <Link href="/admin/evolucao/datascience">Abrir atividades até o dia {stage.unlockDay}<ArrowRight size={15} /></Link>
       </article>)}
     </div>
   </div>;

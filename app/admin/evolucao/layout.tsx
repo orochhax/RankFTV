@@ -4,6 +4,7 @@ import { requireEvolutionOwner } from "@/lib/evolution/access";
 import { isEvolutionLocalPreview } from "@/lib/evolution/local-preview";
 import "../youtube/youtube.css";
 import "./evolution.css";
+import "./evolution-carbon.css";
 
 export const metadata: Metadata = {
   title: "Central de Evolução",
