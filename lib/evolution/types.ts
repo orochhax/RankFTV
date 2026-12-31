@@ -250,21 +250,32 @@ export type ProposalTemplate = {
   body: string;
 };
 
+export type StudentMetricTrend = "up" | "down" | "flat";
+
 export type StudentProfileSnapshot = {
   updatedAt: string;
   currentRole: string;
   targetRole: string;
   stageBadge: string;
+  alertBanner?: string | null;
   metrics: {
     technicalNoNotesPct: number;
     technicalDetail: string;
+    technicalTrend?: StudentMetricTrend;
+    technicalDelta?: string;
     executiveCommsScore: number;
     executiveCommsDetail: string;
+    executiveCommsTrend?: StudentMetricTrend;
+    executiveCommsDelta?: string;
     englishLevel: string;
     englishDetail: string;
+    englishTrend?: StudentMetricTrend;
+    englishDelta?: string;
     labsFirstTryLabel: string;
     labsFirstTryDetail: string;
+    labsFirstTryTrend?: StudentMetricTrend;
+    labsFirstTryDelta?: string;
   };
   careerNodes: Array<{ id: string; label: string; sub: string; day: number }>;
-  spiralTopics: Array<{ id: string; label: string; status: "revisar" | "consolidando" | "dominado" | "proximo"; level: number }>;
+  spiralTopics: Array<{ id: string; label: string; status: "regrediu" | "revisar" | "consolidando" | "dominado" | "proximo"; level: number }>;
 };

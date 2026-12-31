@@ -17,23 +17,23 @@ function loadStudentProfile(): StudentProfileSnapshot {
   return JSON.parse(fs.readFileSync(path.resolve(process.cwd(), "data/evolution/student-profile.json"), "utf8")) as StudentProfileSnapshot;
 }
 
-test("trilha Cyber 2027: 249 dias úteis (09/12/2026 a 17/12/2027), 5 fases, 3 provas AWS e IDs únicos", () => {
+test("trilha Cyber 2027: 249 dias úteis (09/12/2026 a 20/12/2027), 5 fases, 3 provas AWS e IDs únicos", () => {
   const cyberSnapshot = loadCyberRoadmap();
   assert.equal(cyberSnapshot.period.start, "2026-12-09");
-  assert.equal(cyberSnapshot.period.end, "2027-12-17");
+  assert.equal(cyberSnapshot.period.end, "2027-12-20");
   assert.equal(cyberSnapshot.totalBusinessDays, 249);
   assert.equal(cyberSnapshot.days.length, 249);
   assert.equal(cyberSnapshot.phases?.length, 5);
 
-  // Datas-chave preservadas nas Fases 1-3 + SCS-C02 na Fase 5
+  // Datas-chave preservadas nas Fases 1-3 + retomada Dia 07 em 31/12 + SCS-C02 na Fase 5
   assert.equal(cyberSnapshot.days[4].date, "2026-12-17");
   assert.equal(cyberSnapshot.days[5].date, "2026-12-18");
-  assert.equal(cyberSnapshot.days[6].date, "2026-12-30");
-  assert.equal(cyberSnapshot.days[7].date, "2026-12-31");
-  assert.equal(cyberSnapshot.days[8].date, "2027-01-04");
-  assert.equal(cyberSnapshot.days[37].date, "2027-02-12"); // CLF-C02
-  assert.equal(cyberSnapshot.days[82].date, "2027-04-22"); // SAA-C03
-  assert.equal(cyberSnapshot.days[225].date, "2027-11-16"); // SCS-C02
+  assert.equal(cyberSnapshot.days[6].date, "2026-12-31");
+  assert.equal(cyberSnapshot.days[7].date, "2027-01-04");
+  assert.equal(cyberSnapshot.days[8].date, "2027-01-05");
+  assert.equal(cyberSnapshot.days[37].date, "2027-02-15"); // CLF-C02
+  assert.equal(cyberSnapshot.days[82].date, "2027-04-23"); // SAA-C03
+  assert.equal(cyberSnapshot.days[225].date, "2027-11-17"); // SCS-C02
   assert.ok(cyberSnapshot.days[225].sections[0].tasks[0].label.includes("SCS-C02"));
   assert.equal(cyberSnapshot.days.some((d) => d.date === "2027-01-01"), false, "01/01 deve ficar livre");
 
@@ -143,22 +143,19 @@ test("barra dinâmica de carreira (Visual B) avança proporcionalmente de NOC 24
 
 test("resolveTodayDayIndex e findOverdueDays mantêm comportamento exato em dias ativos, plantão 12/12 e folgas", () => {
   const cyberSnapshot = loadCyberRoadmap();
-  const exact = resolveTodayDayIndex(cyberSnapshot.days, "2026-12-30");
-  assert.equal(exact.isExactToday, true);
-  assert.equal(cyberSnapshot.days[exact.index].date, "2026-12-30");
-
   const dec31 = resolveTodayDayIndex(cyberSnapshot.days, "2026-12-31");
   assert.equal(dec31.isExactToday, true);
   assert.equal(cyberSnapshot.days[dec31.index].date, "2026-12-31");
+  assert.equal(cyberSnapshot.days[dec31.index].dayNumber, 7);
 
   const holiday = resolveTodayDayIndex(cyberSnapshot.days, "2027-01-01");
   assert.equal(holiday.isExactToday, false);
   assert.equal(cyberSnapshot.days[holiday.index].date, "2027-01-04");
 
   const doneFirst4 = new Set(cyberSnapshot.days.slice(0, 4).flatMap((d) => d.sections.flatMap((s) => s.tasks.map((t) => t.id))));
-  const overdue = findOverdueDays(cyberSnapshot.days, "2026-12-30", doneFirst4);
+  const overdue = findOverdueDays(cyberSnapshot.days, "2026-12-31", doneFirst4);
   assert.deepEqual(overdue.map((item) => item.day.date), ["2026-12-17", "2026-12-18"]);
-  assert.equal(resolveInitialFocusIndex(cyberSnapshot.days, "2026-12-30", doneFirst4, overdue), overdue[0].index);
+  assert.equal(resolveInitialFocusIndex(cyberSnapshot.days, "2026-12-31", doneFirst4, overdue), overdue[0].index);
 });
 
 test("todos os 65 guias PDF das Fases 1–3 existem em public/ e preservam progresso dos Dias 01–05", () => {

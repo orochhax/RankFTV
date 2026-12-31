@@ -34,7 +34,7 @@ export default async function CyberRoadmapPage() {
       <div className="evo-top-bar">
         <div className="evo-top-bar-title">
           <span className="evo-track-tag"><ShieldCheck size={14} /> Rota Cibersegurança &amp; Arquitetura AWS</span>
-          <small>09/12/2026 a 17/12/2027 · 3 Provas AWS · Prática Espiral</small>
+          <small>09/12/2026 a 20/12/2027 · 3 Provas AWS · Prática Espiral</small>
         </div>
         <EvolutionThemeToggle />
       </div>
