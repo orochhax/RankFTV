@@ -1,8 +1,0 @@
-{
-  "projeto": "5A · Suite LLMOps: Evals Automatizados, Guardrails OWASP/LGPD & Observabilidade (Langfuse)",
-  "padroes_conformidade": [
-    "OWASP Top 10 for LLM Applications",
-    "LGPD / GDPR PII Redaction",
-    "OpenTelemetry & Langfuse Tracing"
-  ]
-}

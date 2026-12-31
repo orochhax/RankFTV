@@ -2,14 +2,8 @@
 
 import { useState } from "react";
 import { AlertTriangle, Check, Copy, ExternalLink, FileText, Globe2, Sparkles } from "lucide-react";
-import {
-  freelancePlatformSetups,
-  freelanceProposalTemplates,
-  type FreelancePlatformId,
-  type FreelancePlatformSetup,
-  type ProposalTemplate,
-} from "@/lib/evolution/freelance-profiles";
-import type { RoadmapFreelanceMilestone } from "@/lib/evolution/types";
+import { cyberFreelancePlatformSetups, cyberFreelanceProposalTemplates } from "@/lib/evolution/cyber-freelance";
+import type { FreelancePlatformId, FreelancePlatformSetup, ProposalTemplate, RoadmapFreelanceMilestone } from "@/lib/evolution/types";
 
 function FreelanceLadderSection({
   milestones,
@@ -71,10 +65,10 @@ export function FreelanceProfilesPanel({
   milestones,
   completed,
   onToggle,
-  platformSetups = freelancePlatformSetups,
-  proposalTemplates = freelanceProposalTemplates,
-  ladderEyebrow = "EVOLUÇÃO SINCRONIZADA COM A CURVA C",
-  ladderTitle = "Escada de Serviços, Bios e Reajuste de Preço (7 Marcos)",
+  platformSetups = cyberFreelancePlatformSetups,
+  proposalTemplates = cyberFreelanceProposalTemplates,
+  ladderEyebrow = "EVOLUÇÃO SINCRONIZADA COM A TRILHA CYBER 2027",
+  ladderTitle = "Escada de Serviços, Bios e Reajuste de Preço (5 Marcos)",
 }: {
   milestones: RoadmapFreelanceMilestone[];
   completed: Set<string>;

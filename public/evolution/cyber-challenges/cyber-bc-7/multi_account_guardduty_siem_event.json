@@ -1,0 +1,28 @@
+{
+  "incidentId": "GD-MULTI-2027-091",
+  "account": "workloads-prod (444455556666)",
+  "findings": [
+    {
+      "service": "GuardDuty",
+      "type": "UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS",
+      "severity": 8.9,
+      "detail": "Role ec2-payment-api used from external IP 185.220.101.42 outside AWS.",
+      "mitre": "TA0006 Credential Access / T1552.005 Cloud Instance Metadata API"
+    },
+    {
+      "service": "SecurityHub",
+      "controlId": "EC2.8",
+      "status": "FAILED",
+      "detail": "Instance i-0a9f8812c still allows IMDSv1 (http_tokens = optional)."
+    },
+    {
+      "service": "SIEM-Elastic",
+      "event": "K8s Pod spawned /bin/sh and queried 169.254.169.254/latest/meta-data/iam/security-credentials/"
+    }
+  ],
+  "soc2EvidenceRequired": [
+    "Timeline RCA (< 15 min containment)",
+    "Proof of session revocation (AWSRevokeOlderSessions)",
+    "Terraform PR enforcing IMDSv2 + SCP guardrail preventing recurrence"
+  ]
+}

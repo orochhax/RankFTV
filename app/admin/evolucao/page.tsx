@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { AlertTriangle, ArrowRight, BookOpen, CheckCircle2, CircleGauge, Clapperboard, Dumbbell, Trophy } from "lucide-react";
+import { AlertTriangle, ArrowRight, CheckCircle2, CircleGauge, Clapperboard, Dumbbell, ShieldCheck, Trophy } from "lucide-react";
+import { EvolutionThemeToggle } from "@/components/evolution/EvolutionThemeToggle";
 import { evolutionProjects } from "@/lib/evolution/projects";
 import { formatDatePtBr } from "@/lib/evolution/date";
 import { formatMinutes } from "@/lib/evolution/metrics";
@@ -30,6 +31,12 @@ export default async function EvolutionHomePage() {
 
   return (
     <main className="evo-page">
+      <div className="evo-top-bar">
+        <div className="evo-top-bar-title">
+          <span className="evo-track-tag"><ShieldCheck size={14} /> Central de Evolução · 2027</span>
+        </div>
+        <EvolutionThemeToggle />
+      </div>
       <header className="evo-hero">
         <div><p className="evo-eyebrow">CENTRAL DE EVOLUÇÃO · {formatDatePtBr(data.today)}</p><h1>Seu plano só vale quando vira <em>evidência.</em></h1><p>Uma visão única de estudo, autoridade, saúde e execução — com cobrança baseada no que você realmente fez.</p></div>
         <div className="evo-score-ring" style={{ "--score": `${data.score.total * 3.6}deg` } as React.CSSProperties}><strong>{data.score.total}</strong><small>/100 esta semana</small></div>
@@ -38,7 +45,7 @@ export default async function EvolutionHomePage() {
       {!data.databaseReady ? <div className="evo-setup-banner"><AlertTriangle size={18} /><div><strong>Modo de demonstração local</strong><p>As telas estão prontas, mas os registros serão liberados somente depois de você aprovar a aplicação da migração no Supabase.</p></div></div> : null}
 
       <section className="evo-score-grid" aria-label="Composição do score semanal">
-        <article><span className="is-blue"><BookOpen size={18} /></span><div><p>Engenharia de IA</p><strong>{data.score.dataScience}<small>/50</small></strong><em>{formatMinutes(data.study.totalMinutes)} de 10h</em></div></article>
+        <article><span className="is-blue"><ShieldCheck size={18} /></span><div><p>Cibersegurança &amp; AWS</p><strong>{data.score.dataScience}<small>/50</small></strong><em>{formatMinutes(data.study.totalMinutes)} de 10h</em></div></article>
         <article><span className="is-red"><Clapperboard size={18} /></span><div><p>Rocha Tech</p><strong>{data.score.rochaTech}<small>/30</small></strong><em>{videoStatus}</em></div></article>
         <article><span className="is-purple"><Dumbbell size={18} /></span><div><p>Insta / Shape</p><strong>{data.score.instaShape}<small>/20</small></strong><em>{data.training.length} treinos registrados</em></div></article>
         <article className="is-view-only"><span><Trophy size={18} /></span><div><p>RankFTV</p><strong>{data.rank.progress.percent}%</strong><em>Visão, sem peso no score</em></div></article>
@@ -48,7 +55,7 @@ export default async function EvolutionHomePage() {
         <article className="evo-panel evo-focus-panel">
           <div className="evo-panel-heading"><div><p className="evo-eyebrow">HOJE</p><h2>{studyStarted ? "O mínimo que precisa sair" : "Início amanhã"}</h2></div><CircleGauge size={21} /></div>
           {studyStarted ? <div className="evo-focus-list">
-            <Link href="/admin/evolucao/datascience"><span className={todayStudy >= 120 ? "is-complete" : ""}>{todayStudy >= 120 ? <CheckCircle2 /> : <BookOpen />}</span><div><strong>Estudar por pelo menos 2 horas</strong><small>{formatMinutes(todayStudy)} registradas hoje</small></div><ArrowRight /></Link>
+            <Link href="/admin/evolucao/datascience"><span className={todayStudy >= 120 ? "is-complete" : ""}>{todayStudy >= 120 ? <CheckCircle2 /> : <ShieldCheck />}</span><div><strong>Estudar por pelo menos 2 horas</strong><small>{formatMinutes(todayStudy)} registradas hoje</small></div><ArrowRight /></Link>
             <Link href="/admin/evolucao/insta-shape"><span className={trainedToday ? "is-complete" : ""}>{trainedToday ? <CheckCircle2 /> : <Dumbbell />}</span><div><strong>Confirmar treino no Hevy</strong><small>{trainedToday ? "Treino registrado" : "Informe apenas a parte do corpo"}</small></div><ArrowRight /></Link>
             <Link href="/admin/evolucao/rocha-tech"><span className={data.video?.published_at ? "is-complete" : ""}>{data.video?.published_at ? <CheckCircle2 /> : <Clapperboard />}</span><div><strong>Avançar o vídeo da semana</strong><small>{data.video?.title_snapshot ?? "Escolha uma ideia no ranking do Pulso.AI"}</small></div><ArrowRight /></Link>
           </div> : <p>Hoje é apenas preparação. Nenhuma pendência ou cobrança será contabilizada.</p>}

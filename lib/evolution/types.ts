@@ -76,6 +76,12 @@ export type RoadmapStudyGuide = {
   udemyFirstLectureUrl?: string;
 };
 
+export type RoadmapSpiralReview = {
+  topic: string;
+  task: string;
+  ritual?: string;
+};
+
 export type RoadmapDay = {
   id: string;
   dayNumber: number;
@@ -85,6 +91,7 @@ export type RoadmapDay = {
   sections: Array<{ title: string; tasks: RoadmapTask[] }>;
   courses: RoadmapCourse[];
   studyGuide?: RoadmapStudyGuide;
+  spiralReview?: RoadmapSpiralReview;
   phaseId?: string;
   phaseTitle?: string;
   kind?: "study" | "project" | "linkedin" | "holiday";
@@ -186,4 +193,78 @@ export type RankSnapshot = {
   updatedAt: string | null;
   progress: { percent: number; completed: number; total: number; remaining: number };
   items: RankPendingItem[];
+};
+
+export type StudyProject = {
+  slug: string;
+  code: string;
+  date: string;
+  title: string;
+  summary: string;
+  clientShowcase: {
+    commercialTitle: string;
+    painSolved: string;
+    businessImpact: string;
+    visualDemo: string;
+    seriesNote?: string;
+  };
+  scenario: string;
+  objective: string;
+  tools: string[];
+  skills: string[];
+  downloads: Array<{ label: string; description: string; href: string }>;
+  steps: Array<{ title: string; items: string[] }>;
+  deliverables: string[];
+  acceptance: string[];
+  linkedin: string[];
+};
+
+export type FreelancePlatformId = "99freelas" | "workana" | "upwork";
+
+export type FreelanceProfileField = {
+  id: string;
+  label: string;
+  value: string;
+  hint?: string;
+  multiline?: boolean;
+};
+
+export type FreelancePlatformSetup = {
+  id: FreelancePlatformId;
+  name: string;
+  statusLabel: string;
+  unlockNote: string;
+  profileUrl: string;
+  warning?: string;
+  suggestedRate: string;
+  projectTicket: string;
+  checklist: Array<{ id: string; label: string }>;
+  fields: FreelanceProfileField[];
+  skills: string[];
+};
+
+export type ProposalTemplate = {
+  id: string;
+  title: string;
+  whenToUse: string;
+  body: string;
+};
+
+export type StudentProfileSnapshot = {
+  updatedAt: string;
+  currentRole: string;
+  targetRole: string;
+  stageBadge: string;
+  metrics: {
+    technicalNoNotesPct: number;
+    technicalDetail: string;
+    executiveCommsScore: number;
+    executiveCommsDetail: string;
+    englishLevel: string;
+    englishDetail: string;
+    labsFirstTryLabel: string;
+    labsFirstTryDetail: string;
+  };
+  careerNodes: Array<{ id: string; label: string; sub: string; day: number }>;
+  spiralTopics: Array<{ id: string; label: string; status: "revisar" | "consolidando" | "dominado" | "proximo"; level: number }>;
 };

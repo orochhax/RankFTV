@@ -10,9 +10,9 @@ export type EvolutionTheme = "light" | "dark";
 
 export function readStoredEvolutionTheme(): EvolutionTheme {
   try {
-    return window.localStorage.getItem(EVO_THEME_STORAGE_KEY) === "dark" ? "dark" : "light";
+    return window.localStorage.getItem(EVO_THEME_STORAGE_KEY) === "light" ? "light" : "dark";
   } catch {
-    return "light";
+    return "dark";
   }
 }
 
@@ -26,7 +26,7 @@ export function writeEvolutionTheme(theme: EvolutionTheme) {
 }
 
 export function EvolutionThemeToggle() {
-  const [theme, setTheme] = useState<EvolutionTheme>("light");
+  const [theme, setTheme] = useState<EvolutionTheme>("dark");
 
   useEffect(() => {
     const sync = () => setTheme(readStoredEvolutionTheme());
@@ -57,10 +57,10 @@ export function EvolutionThemeToggle() {
       className={`evo-theme-toggle${isDark ? " is-dark" : ""}`}
       onClick={toggle}
       aria-pressed={isDark}
-      title={isDark ? "Mudar para modo claro" : "Ativar modo noturno"}
+      title={isDark ? "Mudar para modo claro" : "Ativar modo noturno Carbon"}
     >
       <span>{isDark ? <Sun size={15} /> : <Moon size={15} />}</span>
-      <strong>{isDark ? "Modo claro" : "Modo noturno"}</strong>
+      <strong>{isDark ? "Modo claro" : "Carbon Dark"}</strong>
     </button>
   );
 }

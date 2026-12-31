@@ -1,4 +1,5 @@
-import type { StudyProject } from "./study-projects";
+import type { StudyProject } from "./types";
+import { cyberStudyProjects2027 } from "./cyber-projects-2027";
 
 const cyberDownload = (slug: string, label: string, description: string) => ({
   label,
@@ -77,6 +78,7 @@ export const cyberStudyProjects: StudyProject[] = [
       "Banco de dados isolado em subnet privada aceitando tráfego exclusivamente do Security Group da camada de aplicação.",
       "Arquivo sshd_config corrigido bloqueia login de root e autenticação por senha.",
       "Uma pessoa não-técnica entende em menos de 60 segundos na página visual qual era o perigo e como foi resolvido.",
+      "Regra Anti-Cognitive Surrender: arquitetura desenhada na mão antes de usar IA + 1 auditoria de trecho gerado por IA + Defesa Sem Consulta no chat.",
     ],
     linkedin: [
       "Como identificar e corrigir os 5 erros de rede mais perigosos em contas AWS iniciantes",
@@ -154,6 +156,7 @@ export const cyberStudyProjects: StudyProject[] = [
       "Imagem Docker executa com usuário não-root e sem credenciais hardcoded.",
       "Pull Request com configuração vulnerável falha automaticamente no GitHub Actions.",
       "Pull Request corrigido passa em todos os gates (Terraform + Container + SAST) com status verde.",
+      "Regra Anti-Cognitive Surrender: auditoria documentada de 1 trecho Terraform/Dockerfile gerado por IA + Mini-Business Case + Defesa Sem Consulta no chat.",
     ],
     linkedin: [
       "Shift-Left na prática: como impedir falhas críticas de nuvem antes mesmo do merge no GitHub",
@@ -230,6 +233,7 @@ export const cyberStudyProjects: StudyProject[] = [
       "Detecta 100% dos achados críticos injetados (root sem MFA, '*:*', chave > 90d, S3 público e DeleteTrail).",
       "Testes automatizados validam cenários vulneráveis, corrigidos e tratamento de arquivo malformado.",
       "Relatório HTML gerado traduz cada falha técnica em impacto compreensível por um gestor leigo.",
+      "Regra Anti-Cognitive Surrender: lógica central das regras escrita na mão + revisão crítica de saída IA + Defesa Sem Consulta no chat.",
     ],
     linkedin: [
       "Por que entregáveis técnicos precisam falar a língua da diretoria: criei um Mini-CSPM em Python com Nota de Saúde (0–100)",
@@ -306,6 +310,7 @@ export const cyberStudyProjects: StudyProject[] = [
       "Arquitetura AWS elimina pontos únicos de falha (Multi-AZ), protege borda (WAF), isola dados (subnets privadas + KMS) e controla custos (FinOps).",
       "ADR justifica tecnicamente e financeiramente a recomendação dentro do orçamento do briefing.",
       "Apresentação visual permite que um CEO/recrutador leigo compreenda o valor do trabalho em até 90 segundos.",
+      "Regra Anti-Cognitive Surrender: STRIDE e ADR-001 estruturados na mão + auditoria crítica de IA + Defesa Oral/Escrita no chat.",
     ],
     linkedin: [
       "O papel do Arquiteto de Segurança não é dizer 'não' — é viabilizar projetos críticos na nuvem sem vazar dados",
@@ -314,6 +319,7 @@ export const cyberStudyProjects: StudyProject[] = [
       "Portfólio completo da série NovaPay Cloud Security (4 projetos) disponível no GitHub",
     ],
   },
+  ...cyberStudyProjects2027,
 ];
 
 export const getCyberStudyProject = (slug: string) => cyberStudyProjects.find((project) => project.slug === slug);

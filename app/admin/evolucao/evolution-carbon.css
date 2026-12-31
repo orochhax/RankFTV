@@ -1,0 +1,710 @@
+/* ============================================================================
+   VISUAL B — CARBON EDITORIAL & ÂMBAR ARQUITETURAL (CENTRAL DE EVOLUÇÃO)
+   Aplicado em toda a Central de Evolução (Dark Carbon padrão + Light limpo)
+   ============================================================================ */
+
+/* ----- TOKENS GLOBAIS (LIGHT MODE LIMPO ALABASTER & AMBER) ----- */
+.evo-shell {
+  --cb-bg: #f6f5f1;
+  --cb-surface: #ffffff;
+  --cb-surface-2: #f1efe9;
+  --cb-border: #e4e1d8;
+  --cb-border-strong: #d4cfc3;
+  --cb-ink: #18181b;
+  --cb-text: #3f3f46;
+  --cb-muted: #71717a;
+  --cb-subtle: #a1a1aa;
+  --cb-amber: #d97706;
+  --cb-amber-bright: #f59e0b;
+  --cb-amber-soft: rgba(217, 119, 6, 0.11);
+  --cb-amber-border: rgba(217, 119, 6, 0.34);
+  --cb-sage: #16a34a;
+  --cb-sage-soft: rgba(22, 163, 74, 0.12);
+  --cb-danger: #dc2626;
+  --evo-blue: #d97706;
+  --evo-blue-hover: #b45309;
+  --evo-blue-soft: rgba(217, 119, 6, 0.11);
+  --evo-ink: var(--cb-ink);
+  --evo-text: var(--cb-text);
+  --evo-muted: var(--cb-muted);
+  --evo-subtle: var(--cb-subtle);
+  --evo-line: var(--cb-border);
+  --evo-line-strong: var(--cb-border-strong);
+  --evo-soft: var(--cb-bg);
+  --evo-panel: var(--cb-surface);
+  --evo-shadow: 0 10px 28px rgba(24, 24, 27, 0.05);
+  background: var(--cb-bg);
+  color: var(--cb-ink);
+}
+
+/* ----- TOKENS DARK CARBON EDITORIAL & ÂMBAR ARQUITETURAL (PADRÃO) ----- */
+.evo-shell[data-evo-theme="dark"] {
+  --cb-bg: #0e0e10;
+  --cb-surface: #16161a;
+  --cb-surface-2: #1f1f26;
+  --cb-border: #272730;
+  --cb-border-strong: #353542;
+  --cb-ink: #fafafa;
+  --cb-text: #d4d4d8;
+  --cb-muted: #a1a1aa;
+  --cb-subtle: #71717a;
+  --cb-amber: #f59e0b;
+  --cb-amber-bright: #fbbf24;
+  --cb-amber-soft: rgba(245, 158, 11, 0.13);
+  --cb-amber-border: rgba(245, 158, 11, 0.36);
+  --cb-sage: #22c55e;
+  --cb-sage-soft: rgba(34, 197, 94, 0.13);
+  --cb-danger: #f87171;
+  --evo-blue: #f59e0b;
+  --evo-blue-hover: #fbbf24;
+  --evo-blue-soft: rgba(245, 158, 11, 0.13);
+  --evo-ink: var(--cb-ink);
+  --evo-text: var(--cb-text);
+  --evo-muted: var(--cb-muted);
+  --evo-subtle: var(--cb-subtle);
+  --evo-line: var(--cb-border);
+  --evo-line-strong: var(--cb-border-strong);
+  --evo-soft: var(--cb-bg);
+  --evo-soft-strong: var(--cb-surface-2);
+  --evo-panel: var(--cb-surface);
+  --evo-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+  --yt-bg: #0e0e10;
+  --yt-panel: #16161a;
+  --yt-panel-2: #1f1f26;
+  --yt-line: #272730;
+  --yt-muted: #a1a1aa;
+  --yt-text: #fafafa;
+  --yt-blue: #f59e0b;
+  background: var(--cb-bg);
+  color: var(--cb-ink);
+  color-scheme: dark;
+}
+
+/* ----- SIDEBAR CARBON & ÂMBAR (SEMPRE SOFISTICADA) ----- */
+.evo-shell .evo-sidebar {
+  background: #111114;
+  border-right: 1px solid #22222a;
+  color: #e4e4e7;
+}
+.evo-shell .evo-brand > span {
+  background: linear-gradient(145deg, #f59e0b, #b45309);
+  color: #0e0e10;
+  box-shadow: 0 8px 24px rgba(245, 158, 11, 0.25);
+}
+.evo-shell .evo-brand strong { color: #fbbf24; }
+.evo-shell .evo-nav-label { color: #71717a; }
+.evo-shell .evo-nav-item { color: #a1a1aa; }
+.evo-shell .evo-nav-item:hover { color: #fafafa; background: #1c1c22; }
+.evo-shell .evo-nav-item.is-active {
+  color: #fafafa;
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.16), rgba(245, 158, 11, 0.03));
+}
+.evo-shell .evo-nav-item.is-active svg { color: #f59e0b; }
+.evo-shell .evo-nav-item.is-active::before { background: #f59e0b; }
+.evo-shell .evo-subnav { border-left-color: #272730; }
+.evo-shell .evo-subnav a { color: #8b8b96; }
+.evo-shell .evo-subnav a:hover { color: #f4f4f5; background: #1c1c22; }
+.evo-shell .evo-subnav a.is-active { color: #fbbf24; background: rgba(245, 158, 11, 0.12); }
+.evo-shell .evo-sidebar-foot { border-top-color: #22222a; color: #71717a; }
+.evo-shell .evo-sidebar-foot strong { color: #d4d4d8; }
+.evo-shell .evo-mobile-nav { background: #111114; border-bottom: 1px solid #22222a; color: #fafafa; }
+
+/* ----- TOP BAR & HEADER LIMPO (SEM SOBREPOSIÇÃO!) ----- */
+.evo-shell .evo-page { padding: 28px 34px 72px; max-width: 1280px; margin: 0 auto; }
+.evo-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--cb-border);
+}
+.evo-top-bar-title { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.evo-top-bar-title small { color: var(--cb-muted); font-size: 11px; font-weight: 500; }
+.evo-track-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--cb-amber-border);
+  background: var(--cb-amber-soft);
+  color: var(--cb-amber-bright);
+  font-size: 11px;
+  font-weight: 750;
+}
+.evo-shell[data-evo-theme="light"] .evo-track-tag { color: #b45309; }
+.evo-shell .evo-theme-toggle {
+  border: 1px solid var(--cb-border-strong);
+  background: var(--cb-surface);
+  color: var(--cb-text);
+  border-radius: 9px;
+  padding: 6px 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.evo-shell .evo-theme-toggle:hover { border-color: var(--cb-amber); color: var(--cb-ink); }
+.evo-shell .evo-theme-toggle span { display: inline-flex; color: var(--cb-amber); }
+
+.evo-shell .evo-eyebrow { color: var(--cb-amber); letter-spacing: .12em; }
+.evo-shell .evo-page-header { margin-bottom: 22px; }
+.evo-shell .evo-page-header h1 { color: var(--cb-ink); font-size: clamp(28px, 3vw, 38px); }
+.evo-shell .evo-page-header > svg { color: var(--cb-amber); }
+.evo-section-flush { margin-top: 0; margin-bottom: 28px; }
+
+/* ----- PERFIL & EVOLUÇÃO HERO BENTO (VISUAL B EXATO) ----- */
+.evo-carbon-profile {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.evo-carbon-card {
+  padding: 20px 22px;
+  border: 1px solid var(--cb-border);
+  border-radius: 16px;
+  background: var(--cb-surface);
+  box-shadow: var(--evo-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.evo-carbon-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.evo-carbon-card-head h2 { margin: 0; font-size: 16px; color: var(--cb-ink); letter-spacing: -.02em; }
+.evo-carbon-card-head small { display: block; margin-top: 2px; color: var(--cb-muted); font-size: 11px; }
+.evo-carbon-card-head > svg { color: var(--cb-amber); flex: 0 0 auto; }
+.evo-carbon-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--cb-amber-border);
+  background: var(--cb-amber-soft);
+  color: var(--cb-amber-bright);
+  font-size: 11px;
+  font-weight: 750;
+}
+.evo-shell[data-evo-theme="light"] .evo-carbon-pill { color: #b45309; }
+.evo-carbon-days-count { color: var(--cb-muted); font-size: 11px; font-weight: 650; }
+
+/* Linha Progressiva de Carreira (NOC -> CLF -> SAA -> SCS -> Architect) */
+.evo-career-track { position: relative; padding: 10px 6px 4px; }
+.evo-career-track-rail {
+  position: relative;
+  height: 4px;
+  margin: 0 22px;
+  border-radius: 999px;
+  background: var(--cb-border-strong);
+  overflow: hidden;
+}
+.evo-career-track-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #d97706, #f59e0b, #fbbf24);
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.45);
+  transition: width 0.35s ease;
+}
+.evo-career-nodes {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-top: -9px;
+  position: relative;
+  z-index: 2;
+}
+.evo-career-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 5px;
+}
+.evo-career-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--cb-border-strong);
+  background: var(--cb-surface);
+  transition: all 0.25s ease;
+}
+.evo-career-node.is-reached .evo-career-dot {
+  border-color: var(--cb-amber);
+  background: var(--cb-amber);
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.22);
+}
+.evo-career-node.is-current .evo-career-dot {
+  border-color: #fde68a;
+  background: #f59e0b;
+  box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.32);
+}
+.evo-career-node strong { font-size: 11px; color: var(--cb-muted); font-weight: 700; line-height: 1.2; }
+.evo-career-node.is-reached strong { color: var(--cb-ink); }
+.evo-career-node small { font-size: 9.5px; color: var(--cb-subtle); }
+
+/* 4 Metric Tiles */
+.evo-carbon-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.evo-carbon-metrics > div {
+  padding: 12px 13px;
+  border: 1px solid var(--cb-border);
+  border-radius: 11px;
+  background: var(--cb-surface-2);
+  display: grid;
+  gap: 3px;
+}
+.evo-carbon-metrics span { color: var(--cb-muted); font-size: 10px; font-weight: 650; }
+.evo-carbon-metrics strong { color: var(--cb-ink); font-size: 20px; letter-spacing: -.03em; line-height: 1.1; }
+.evo-carbon-metrics small { color: var(--cb-subtle); font-size: 9.5px; line-height: 1.3; }
+
+/* Radar de Revisão Espiral & Heatmap Âmbar */
+.evo-spiral-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+.evo-spiral-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--cb-border-strong);
+  background: var(--cb-surface-2);
+  color: var(--cb-text);
+  font-size: 10.5px;
+  font-weight: 650;
+}
+.evo-spiral-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--cb-subtle); }
+.evo-spiral-pill.is-revisar {
+  border-color: var(--cb-amber-border);
+  background: var(--cb-amber-soft);
+  color: var(--cb-amber-bright);
+}
+.evo-shell[data-evo-theme="light"] .evo-spiral-pill.is-revisar { color: #b45309; }
+.evo-spiral-pill.is-revisar .evo-spiral-dot { background: var(--cb-amber); }
+.evo-spiral-pill.is-consolidando,
+.evo-spiral-pill.is-dominado {
+  border-color: rgba(34, 197, 94, 0.32);
+  background: var(--cb-sage-soft);
+  color: var(--cb-sage);
+}
+.evo-spiral-pill.is-proximo { opacity: 0.78; }
+
+.evo-heatmap-wrap { margin-top: auto; display: grid; gap: 10px; }
+.evo-heatmap-grid {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  gap: 5px;
+}
+.evo-heatmap-cell {
+  aspect-ratio: 1;
+  border-radius: 4px;
+  background: var(--cb-surface-2);
+  border: 1px solid var(--cb-border);
+}
+.evo-heatmap-cell.is-partial {
+  background: rgba(245, 158, 11, 0.38);
+  border-color: rgba(245, 158, 11, 0.55);
+}
+.evo-heatmap-cell.is-done {
+  background: #f59e0b;
+  border-color: #fbbf24;
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.25);
+}
+.evo-heatmap-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 10.5px;
+  color: var(--cb-muted);
+}
+.evo-heatmap-foot strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--cb-amber-bright);
+  font-weight: 750;
+}
+.evo-shell[data-evo-theme="light"] .evo-heatmap-foot strong { color: #b45309; }
+
+/* ----- BARRA DE PROGRESSO LIMPA (NÃO-STICKY = ZERO SOBREPOSIÇÃO!) ----- */
+.evo-shell .evo-roadmap-summary {
+  position: static !important;
+  margin-bottom: 16px;
+  padding: 14px 18px;
+  border: 1px solid var(--cb-border);
+  border-radius: 13px;
+  background: var(--cb-surface);
+  box-shadow: none;
+}
+.evo-shell .evo-roadmap-summary > div:first-child { color: var(--cb-text); font-weight: 600; }
+.evo-shell .evo-roadmap-summary strong { color: var(--cb-amber-bright); }
+.evo-shell[data-evo-theme="light"] .evo-roadmap-summary strong { color: #b45309; }
+.evo-shell .evo-progress { height: 7px; background: var(--cb-surface-2); border-radius: 999px; }
+.evo-shell .evo-progress span,
+.evo-shell .evo-page.is-cyber-track .evo-progress span {
+  background: linear-gradient(90deg, #d97706, #f59e0b, #fbbf24) !important;
+}
+
+/* ----- CARD FOCO DE HOJE (CARBON ZINC + FAIXA ÂMBAR ESQUERDA) ----- */
+.evo-shell .evo-featured-day,
+.evo-shell .evo-page.is-cyber-track .evo-featured-day {
+  margin-bottom: 22px;
+  border: 1px solid var(--cb-border-strong) !important;
+  border-left: 3.5px solid var(--cb-amber) !important;
+  border-radius: 16px;
+  background: var(--cb-surface) !important;
+  box-shadow: var(--evo-shadow) !important;
+  overflow: hidden;
+}
+.evo-shell .evo-featured-toolbar {
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--cb-surface-2) !important;
+  border-bottom: 1px solid var(--cb-border) !important;
+}
+.evo-shell .evo-featured-pill,
+.evo-shell .evo-featured-pill.is-today,
+.evo-shell .evo-page.is-cyber-track .evo-featured-pill.is-today {
+  background: var(--cb-amber-soft) !important;
+  border: 1px solid var(--cb-amber-border) !important;
+  color: var(--cb-amber-bright) !important;
+  font-weight: 800;
+}
+.evo-shell[data-evo-theme="light"] .evo-featured-pill.is-today { color: #b45309 !important; }
+.evo-shell .evo-featured-pill.is-done,
+.evo-shell .evo-page.is-cyber-track .evo-featured-pill.is-done {
+  background: var(--cb-sage-soft) !important;
+  border-color: rgba(34, 197, 94, 0.35) !important;
+  color: var(--cb-sage) !important;
+}
+.evo-shell .evo-featured-nav {
+  background: var(--cb-surface) !important;
+  border: 1px solid var(--cb-border-strong) !important;
+  border-radius: 9px;
+}
+.evo-shell .evo-featured-nav button { color: var(--cb-text) !important; }
+.evo-shell .evo-featured-nav button:hover:not(:disabled) { background: var(--cb-surface-2) !important; color: var(--cb-ink) !important; }
+.evo-shell .evo-featured-today-btn { background: transparent !important; color: var(--cb-amber-bright) !important; font-weight: 750; }
+.evo-shell[data-evo-theme="light"] .evo-featured-today-btn { color: #b45309 !important; }
+.evo-shell .evo-featured-jump-btn,
+.evo-shell .evo-page.is-cyber-track .evo-featured-jump-btn {
+  background: var(--cb-surface) !important;
+  border: 1px solid var(--cb-border-strong) !important;
+  color: var(--cb-text) !important;
+  border-radius: 9px;
+}
+.evo-shell .evo-featured-jump-btn:hover,
+.evo-shell .evo-page.is-cyber-track .evo-featured-jump-btn:hover {
+  border-color: var(--cb-amber) !important;
+  color: var(--cb-amber-bright) !important;
+}
+.evo-shell .evo-featured-head { padding: 16px 20px 6px; }
+.evo-shell .evo-day-number,
+.evo-shell .evo-page.is-cyber-track .evo-day-number {
+  background: var(--cb-amber-soft) !important;
+  border: 1px solid var(--cb-amber-border);
+  color: var(--cb-amber-bright) !important;
+  border-radius: 9px;
+}
+.evo-shell[data-evo-theme="light"] .evo-day-number { color: #b45309 !important; }
+
+/* ----- GUIA PDF PRINCIPAL & PRÁTICA ESPIRAL (INSET ZINC + BOTÃO ÂMBAR) ----- */
+.evo-shell .evo-study-guide-primary {
+  padding: 16px 18px;
+  border: 1px solid var(--cb-border-strong) !important;
+  border-left: 3px solid var(--cb-amber) !important;
+  border-radius: 12px;
+  background: var(--cb-surface-2) !important;
+}
+.evo-shell .evo-study-guide-pill {
+  background: var(--cb-amber-soft) !important;
+  border: 1px solid var(--cb-amber-border);
+  color: var(--cb-amber-bright) !important;
+}
+.evo-shell[data-evo-theme="light"] .evo-study-guide-pill { color: #b45309 !important; }
+.evo-shell .evo-study-guide-pill.is-lab {
+  background: rgba(251, 191, 36, 0.2) !important;
+  color: #fde68a !important;
+}
+.evo-shell[data-evo-theme="light"] .evo-study-guide-pill.is-lab { color: #92400e !important; }
+.evo-shell .evo-study-guide-primary h3 { color: var(--cb-ink) !important; font-size: 15px; }
+.evo-shell .evo-study-guide-primary p { color: var(--cb-text) !important; }
+.evo-shell .evo-study-guide-primary small { color: var(--cb-muted) !important; }
+.evo-shell .evo-study-guide-btn {
+  background: #f59e0b !important;
+  border: 1px solid #f59e0b !important;
+  color: #0e0e10 !important;
+  font-weight: 800;
+  border-radius: 9px;
+}
+.evo-shell .evo-study-guide-btn:hover { background: #fbbf24 !important; border-color: #fbbf24 !important; }
+.evo-shell .evo-study-guide-dl {
+  background: var(--cb-surface) !important;
+  border: 1px solid var(--cb-border-strong) !important;
+  color: var(--cb-text) !important;
+  border-radius: 8px;
+}
+.evo-shell .evo-study-guide-dl:hover { border-color: var(--cb-amber) !important; color: var(--cb-ink) !important; }
+.evo-shell .evo-study-guide-secondary {
+  background: transparent !important;
+  border: 1px dashed var(--cb-border-strong) !important;
+  color: var(--cb-muted) !important;
+}
+.evo-shell .evo-study-guide-secondary-info strong { color: var(--cb-text) !important; }
+.evo-shell .evo-study-guide-secondary a {
+  background: var(--cb-surface-2) !important;
+  border-color: var(--cb-border-strong) !important;
+  color: var(--cb-text) !important;
+}
+.evo-shell .evo-study-guide-secondary a:hover { border-color: var(--cb-amber) !important; color: var(--cb-amber-bright) !important; }
+
+.evo-ondemand-guide-note,
+.evo-spiral-callout {
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--cb-border-strong);
+  border-radius: 11px;
+  background: var(--cb-surface-2);
+}
+.evo-ondemand-guide-note strong { display: block; color: var(--cb-amber-bright); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; }
+.evo-ondemand-guide-note p { margin: 4px 0 0; color: var(--cb-muted); font-size: 11.5px; line-height: 1.5; }
+.evo-spiral-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  border-color: var(--cb-amber-border);
+  background: var(--cb-amber-soft);
+}
+.evo-spiral-callout svg { color: var(--cb-amber); flex: 0 0 auto; margin-top: 2px; }
+.evo-spiral-callout strong { display: block; color: var(--cb-ink); font-size: 12px; }
+.evo-spiral-callout p { margin: 3px 0 0; color: var(--cb-text); font-size: 11.5px; line-height: 1.45; }
+.evo-spiral-callout small { display: block; margin-top: 5px; color: var(--cb-amber-bright); font-size: 10.5px; font-weight: 600; }
+.evo-shell[data-evo-theme="light"] .evo-spiral-callout small { color: #b45309; }
+
+/* Checkboxes Âmbar Limpos */
+.evo-shell .evo-check {
+  background: var(--cb-surface-2) !important;
+  border-color: var(--cb-border-strong) !important;
+}
+.evo-shell .evo-day-content label.is-done .evo-check,
+.evo-shell .evo-page.is-cyber-track .evo-day-content label.is-done .evo-check {
+  background: #f59e0b !important;
+  border-color: #f59e0b !important;
+  color: #0e0e10 !important;
+}
+.evo-shell .evo-day-content label { color: var(--cb-text) !important; font-size: 12px; padding: 7px 0; }
+.evo-shell .evo-day-content label.is-done { color: var(--cb-subtle) !important; }
+.evo-shell .evo-day-block-head { color: var(--cb-amber); }
+
+/* ----- CALENDÁRIO COMPACTO EM 1 LINHA (ZERO BARRAS HORIZONTAIS EMPILHADAS!) ----- */
+.evo-roadmap-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 10px 0 12px;
+}
+.evo-roadmap-list-head > span { color: var(--cb-muted); font-size: 11px; font-weight: 800; letter-spacing: .09em; }
+.evo-phase-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.evo-phase-filters button {
+  padding: 5px 11px;
+  border: 1px solid var(--cb-border-strong);
+  border-radius: 999px;
+  background: var(--cb-surface);
+  color: var(--cb-muted);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+.evo-phase-filters button:hover { border-color: var(--cb-amber); color: var(--cb-ink); }
+.evo-phase-filters button.is-active {
+  background: #f59e0b;
+  border-color: #f59e0b;
+  color: #0e0e10;
+}
+
+.evo-shell .evo-roadmap-days { gap: 7px; }
+.evo-shell .evo-roadmap-days details {
+  background: var(--cb-surface) !important;
+  border: 1px solid var(--cb-border) !important;
+  border-radius: 12px;
+}
+.evo-shell .evo-roadmap-days details:hover { border-color: var(--cb-border-strong) !important; }
+.evo-shell .evo-roadmap-days details.is-current {
+  border-color: var(--cb-amber) !important;
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.18) !important;
+}
+.evo-shell .evo-roadmap-days details.is-completed-day .evo-day-number {
+  background: var(--cb-sage-soft) !important;
+  border-color: rgba(34, 197, 94, 0.3);
+  color: var(--cb-sage) !important;
+}
+.evo-shell .evo-roadmap-days summary {
+  padding: 12px 15px;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+}
+.evo-shell .evo-roadmap-days summary .evo-day-summary-main { display: grid; gap: 3px; min-width: 0; }
+.evo-shell .evo-roadmap-days summary .evo-day-title-row {
+  display: flex !important;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+  flex-wrap: nowrap;
+}
+.evo-shell .evo-roadmap-days summary .evo-day-title-row strong {
+  color: var(--cb-ink);
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.evo-day-topic-snippet {
+  color: var(--cb-muted);
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.evo-day-right {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+.evo-shell .evo-day-badges {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+.evo-shell .evo-badge {
+  display: inline-flex !important;
+  width: auto !important;
+  padding: 2.5px 8px !important;
+  border-radius: 999px !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  line-height: 1.3;
+  white-space: nowrap;
+  background: var(--cb-surface-2) !important;
+  border: 1px solid var(--cb-border-strong) !important;
+  color: var(--cb-muted) !important;
+}
+.evo-shell .evo-badge.is-done {
+  background: var(--cb-sage-soft) !important;
+  border-color: rgba(34, 197, 94, 0.34) !important;
+  color: var(--cb-sage) !important;
+}
+.evo-shell .evo-badge.is-pdf,
+.evo-shell .evo-badge.is-pdf-lab,
+.evo-shell .evo-badge.is-spiral,
+.evo-shell .evo-badge.is-project {
+  background: var(--cb-amber-soft) !important;
+  border-color: var(--cb-amber-border) !important;
+  color: var(--cb-amber-bright) !important;
+}
+.evo-shell[data-evo-theme="light"] .evo-badge.is-pdf,
+.evo-shell[data-evo-theme="light"] .evo-badge.is-pdf-lab,
+.evo-shell[data-evo-theme="light"] .evo-badge.is-spiral,
+.evo-shell[data-evo-theme="light"] .evo-badge.is-project { color: #b45309 !important; }
+.evo-shell .evo-badge.is-overdue {
+  background: rgba(239, 68, 68, 0.14) !important;
+  border-color: rgba(248, 113, 113, 0.4) !important;
+  color: var(--cb-danger) !important;
+}
+.evo-shell .evo-day-done {
+  padding: 2.5px 8px;
+  border-radius: 7px;
+  background: var(--cb-surface-2);
+  border: 1px solid var(--cb-border);
+  color: var(--cb-muted);
+  font-size: 10.5px;
+  font-weight: 750;
+}
+
+/* ----- CARDS GERAIS (VISÃO GERAL, FASES, PROJETOS, SERVIÇOS, OUTRAS ABAS) ----- */
+.evo-shell .evo-panel,
+.evo-shell .evo-ds-overview article,
+.evo-shell .evo-phase-grid article,
+.evo-shell .evo-project-card,
+.evo-shell .evo-score-grid article,
+.evo-shell .evo-stat-row article,
+.evo-shell .evo-unlock-card,
+.evo-shell .evo-unlock-summary {
+  background: var(--cb-surface) !important;
+  border: 1px solid var(--cb-border) !important;
+  color: var(--cb-ink);
+  box-shadow: var(--evo-shadow);
+}
+.evo-shell .evo-ds-overview svg,
+.evo-shell .evo-phase-grid article > span,
+.evo-shell .evo-project-card small,
+.evo-shell .evo-project-card > span,
+.evo-shell .evo-unlock-code,
+.evo-shell .evo-unlock-card > a,
+.evo-shell .evo-rank-strip > a { color: var(--cb-amber-bright); }
+.evo-shell[data-evo-theme="light"] .evo-phase-grid article > span,
+.evo-shell[data-evo-theme="light"] .evo-project-card small,
+.evo-shell[data-evo-theme="light"] .evo-project-card > span,
+.evo-shell[data-evo-theme="light"] .evo-unlock-code { color: #b45309; }
+.evo-shell .evo-project-card:hover { border-color: var(--cb-amber) !important; }
+.evo-shell .evo-project-card h3,
+.evo-shell .evo-phase-grid h3,
+.evo-shell .evo-panel h2,
+.evo-shell .evo-section h2,
+.evo-shell .evo-hero h1 { color: var(--cb-ink) !important; }
+.evo-shell .evo-project-card p,
+.evo-shell .evo-phase-grid p,
+.evo-shell .evo-ds-overview span,
+.evo-shell .evo-ds-overview small { color: var(--cb-muted) !important; }
+.evo-shell .evo-skill-tags em {
+  background: var(--cb-surface-2) !important;
+  border: 1px solid var(--cb-border-strong);
+  color: var(--cb-text) !important;
+}
+.evo-shell .evo-rank-strip > a { background: #f59e0b !important; color: #0e0e10 !important; }
+.evo-shell .evo-unlock-progress span { background: linear-gradient(90deg, #d97706, #fbbf24) !important; }
+.evo-shell .evo-score-ring {
+  background: radial-gradient(circle at center, var(--cb-surface) 63%, transparent 64%), conic-gradient(#f59e0b var(--score), var(--cb-border-strong) 0) !important;
+}
+.evo-shell .evo-roadmap-project-callout {
+  background: var(--cb-amber-soft) !important;
+  border-color: var(--cb-amber-border) !important;
+}
+.evo-shell .evo-roadmap-project-callout > svg,
+.evo-shell .evo-roadmap-project-callout a { color: var(--cb-amber-bright) !important; }
+.evo-shell[data-evo-theme="light"] .evo-roadmap-project-callout a { color: #b45309 !important; }
+
+/* ----- RESPONSIVO ----- */
+@media (max-width: 1020px) {
+  .evo-carbon-profile { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .evo-shell .evo-page { padding: 18px 14px 56px; }
+  .evo-carbon-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .evo-heatmap-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .evo-shell .evo-roadmap-days summary { grid-template-columns: 32px minmax(0, 1fr); }
+  .evo-day-right { grid-column: 1 / -1; justify-content: space-between; }
+  .evo-shell .evo-roadmap-days summary .evo-day-title-row { flex-wrap: wrap; }
+}

@@ -1,4 +1,4 @@
-import type { FreelancePlatformSetup, ProposalTemplate } from "./freelance-profiles";
+import type { FreelancePlatformSetup, ProposalTemplate } from "./types";
 import type { ServiceUnlockStage } from "./service-unlocks";
 
 export const cyberFreelancePlatformSetups: FreelancePlatformSetup[] = [
